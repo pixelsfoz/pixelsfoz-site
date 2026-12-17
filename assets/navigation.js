@@ -3,6 +3,16 @@
   const button=document.querySelector('header [data-pixels-toggle]');
   const links=document.querySelector('header [data-pixels-nav]');
   if(!button||!links)return;
+  // O catálogo de presentes aparece em todos os menus compartilhados.
+  if(!Array.from(links.querySelectorAll('a[href]')).some(a=>new URL(a.href,location.href).pathname.replace(/\/$/,'').split('/').pop().replace(/\.html$/,'')==='presentes')){
+    const item=document.createElement('li');
+    const gift=document.createElement('a');
+    gift.href='/presentes.html';
+    gift.textContent='PRESENTES';
+    item.appendChild(gift);
+    const ads=Array.from(links.querySelectorAll('li')).find(li=>li.querySelector('a[href*="anuncios-pixels"]'));
+    if(ads)links.insertBefore(item,ads);else links.appendChild(item);
+  }
   const header=button.closest('header');
   const mobile=matchMedia('(max-width:1180px)');
   const setOpen=open=>{
@@ -31,3 +41,4 @@
   if('ResizeObserver' in window)new ResizeObserver(measure).observe(header);
   measure();
 })();
+
