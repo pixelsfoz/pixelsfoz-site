@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentes e variedades | Pixels Real Acessórios</title>
+<meta name="description" content="Escolha presentes geek, jogos, utilidades e peças 3D. Monte sua lista e consulte a Pixels em Foz do Iguaçu pelo WhatsApp.">
+<link rel="stylesheet" href="assets/pixels-standard.css?v=20261109">
+<link rel="stylesheet" href="assets/pixels-fonts.css?v=20261109">
+<link rel="stylesheet" href="assets/game-selection.css?v=1">
+<script defer src="assets/navigation.js?v=20261109"></script>
+<script defer src="assets/game-selection.js?v=2" data-platform="Presentes" data-kind="gifts" data-cards="article" data-catalog="#vitrine"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071127;color:#fff;font:16px/1.45 Rubik,system-ui,sans-serif}
+main{width:min(1180px,94%);margin:24px auto 60px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffbd66;outline-offset:3px}
+[hidden]{display:none!important}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#102c68 12%,#1155c0 65%,#0093e5);border-radius:18px;border:1px solid #338fe2;padding:36px 4%}
+.hero svg{position:absolute;right:0;bottom:0;width:46%;height:100%;z-index:-1}
+.kicker,#clock b{font:12px/1.6 'Press Start 2P',monospace;color:#ffcb73}
+h1{margin:10px 0;font-size:clamp(32px,4.2vw,58px);line-height:1.04;letter-spacing:-.035em}
+.hero p{margin:12px 0 20px;max-width:51%}
+#clock,.tools,#filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#clock span{display:grid;text-align:center;padding:9px 10px;background:#071b48;border:1px solid #5188cc;border-radius:9px;font-size:12px}
+#clock b{font-size:20px;color:white}
+.tools{justify-content:space-between;margin:26px 0 16px}
+#filters button,input{background:#102246;border:1px solid #34537f;border-radius:24px;padding:10px 16px;min-height:44px}
+#filters button[aria-pressed=true]{background:#f9a232;color:#071127;font-weight:bold;border-color:#f9a232}
+input{width:min(100%,310px)}
+input::placeholder{color:#bbd1ec}
+#vitrine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+article{background:#102246;border:1px solid #294975;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+article:has([aria-pressed=true]){border-color:#f9a232}
+.photo{padding:0;border:0;position:relative;background:#050e21;cursor:zoom-in}
+.photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.photo.ad img{object-fit:contain}
+.photo:after{content:'⤢';position:absolute;bottom:8px;right:8px;background:#071127de;border-radius:7px;font-size:20px;width:32px}
+.info{padding:16px;display:flex;flex-direction:column;flex:1}
+.info small{color:#78d6ff;font-weight:bold}
+h3{margin:5px 0 10px;line-height:1.25;flex:1;overflow-wrap:anywhere}
+#zoom{background:#071127;color:white;border:1px solid #418ede;border-radius:12px;padding:12px;max-width:94vw}
+#zoom::backdrop{background:#01091de6}
+#zoom img{display:block;max-width:85vw;max-height:72dvh;margin:auto}
+#zoom button{background:#1155c0;border:0;border-radius:6px;padding:10px 14px}
+#zoom form{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+#result,footer{color:#b6cbea;font-size:14px}
+footer{margin-top:28px}footer a{color:white}
+@media(max-width:900px){#vitrine{grid-template-columns:repeat(3,minmax(0,1fr))}.hero svg{width:42%}input{width:100%}}
+@media(max-width:680px){#vitrine{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}h3{font-size:16px}.hero{padding:20px 14px}.hero svg{width:43%;height:auto;bottom:auto;top:0}.hero p{max-width:none;font-size:14px;margin-top:22px}.kicker{font-size:9px}h1{font-size:clamp(23px,6vw,34px)}#clock{gap:5px}#clock b{font-size:16px}#clock span{flex:1;padding:7px 3px}#filters{gap:6px}#filters button{font-size:14px;padding:8px 11px}.info .pixels-game-select{font-size:14px;padding:6px 2px}}
+</style></head>
+<body>
+<header class="pixels-site-header"><div class="pixels-header-inner"><a class="pixels-brand" href="index.html" aria-label="Pixels — página inicial"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="Pixels Real Acessórios" width="320" height="320" fetchpriority="high" decoding="async"></a><button class="menu" id="menu" type="button" data-pixels-toggle aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menu"><span aria-hidden="true">☰</span> MENU</button><ul id="navLinks" class="nav-links" data-pixels-nav aria-label="Navegação principal"><li><a href="index.html#sobre">Sobre</a></li><li><a href="index.html#historia">Nossa história</a></li><li><a href="catalogo-pixels.html">ACTION FIGURES</a></li><li><a href="catalogo-ps2.html">JOGOS PS2</a></li><li><a href="catalogo-ps4.html">JOGOS PS4</a></li><li><a href="catalogo-xbox360.html">XBOX 360</a></li><li><a href="catalogo-nintendo-switch-pixels.html">NINTENDO SWITCH</a></li><li><a href="catalogo-nintendo-wii.html">NINTENDO WII</a></li><li><a href="catalogo-nintendo-3ds.html">NINTENDO 3DS</a></li><li><a href="catalogo-3d.html">IMPRESSÕES 3D</a></li><li><a href="solucoes.html">SOLUÇÕES</a></li><li><a href="presentes.html" aria-current="page">PRESENTES</a></li><li><a href="anuncios-pixels.html">ANÚNCIOS</a></li><li><a href="index.html#contato">Contato</a></li><li><a href="central-rifas.html">Central de Rifas</a></li></ul></div></header>
+<main>
+<section class="hero">
+<div class="kicker" id="season">NATAL PIXELS</div>
+<h1>Presentes<br>e variedades</h1>
+<p>Escolha os presentes e envie sua lista pelo WhatsApp para consultar preços e disponibilidade.</p>
+<div id="timer">Faltam para o Natal<div id="clock" role="timer"></div></div>
+<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges">
+<defs>
+<pattern id="snow" width="67" height="63" patternUnits="userSpaceOnUse"><path fill="#fff" d="M7 13h3v3H7zM39 45h2v2h-2zM47 7h2v2h-2z"/><path fill="#aeeaff" d="M21 31h3v9h-3zM18 34h9v3h-9z"/></pattern>
+<g id="gift"><path fill="currentColor" d="M0 0h60v12H0zM4 12h52v40H4zM9-14h16v5H9zM5-10h6V0H5zM21-10h6V0h-6zM35-14h16v5H35zM49-10h6V0h-6zM33-10h6V0h-6z"/><path fill="#421537" opacity=".3" d="M4 12h52v6H4zM46 18h10v34H46z"/><path fill="#ffdf82" d="M25 0h10v52H25z"/></g>
+</defs>
+<g id="holiday"><path fill="url(#snow)" d="M0 0h320v220H0z"/>
+<path fill="#096456" d="M158 36h16v14h11v14h13v14h12v12h-15v12h16v14h14v14h-20v12h19v14h16v16h-148v-16h16v-14h19v-12h-20v-14h14v-14h16V90h-15V78h12V64h13V50h11z"/>
+<path fill="#13bb8b" d="M158 36h16v14h11v14h13v12h-33v11h-43v-9h12V64h13V50h11zM137 90h42v12h17v10h-30v10h-59v-6h14v-14h16zM127 130h55v12h18v9h-39v12H92v-7h16v-14h19z"/>
+<path fill="#ffce54" d="M161 13h10v9h13v8h-8v12h-8v-5h-5v5h-8V30h-8v-8h14zM146 68h8v8h-8zM190 110h9v9h-9zM137 144h9v9h-9z"/>
+<path fill="#ff5263" d="M170 62h9v9h-9zM136 106h10v10h-10zM181 140h10v10h-10z"/>
+<path fill="#c9edff" d="M0 214h43v-10h58v-10h96v6h61v-8h62v28H0z"/></g>
+<use href="#gift" transform="translate(75 153)" color="#ed3237"/>
+<use href="#gift" transform="translate(181 143) scale(1.22)" color="#ed3237"/>
+<use href="#gift" transform="translate(130 168) scale(.8)" color="#0093e5"/>
+<use href="#gift" transform="translate(238 169) scale(.77)" color="#f9a232"/>
+</svg></section>
+<div class="tools">
+<div id="filters" role="group" aria-label="Categorias"><button type="button" data-filter="0" aria-pressed="true">Todos</button><button type="button" data-filter="1" aria-pressed="false">Personalizados</button><button type="button" data-filter="2" aria-pressed="false">Utilidades</button><button type="button" data-filter="3" aria-pressed="false">Decoração</button><button type="button" data-filter="4" aria-pressed="false">Games</button></div>
+<input type="search" id="search" placeholder="Buscar presente…" aria-label="Buscar presente">
+</div>
+<p id="result" role="status"></p>
+<section id="vitrine" aria-label="Presentes">
+<article data-id="3d-41" data-cat="1">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-41.jpg" aria-label="Ampliar Chaveiros Pokébola"><img src="assets/catalogo-3d/mini-41.webp" alt="Chaveiros Pokébola"></button>
+<div class="info"><small>Personalizados · 3D</small><h3>Chaveiros Pokébola</h3></div></article>
+<article data-id="3d-46" data-cat="2">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-46.jpg" aria-label="Ampliar Suporte de controle PlayStation"><img src="assets/catalogo-3d/mini-46.webp" alt="Suporte de controle PlayStation"></button>
+<div class="info"><small>Utilidades · 3D</small><h3>Suporte de controle PlayStation</h3></div></article>
+<article data-id="3d-04" data-cat="3">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-04.jpg" aria-label="Ampliar Mario em blocos"><img src="assets/catalogo-3d/mini-04.webp" alt="Mario em blocos"></button>
+<div class="info"><small>Decoração · 3D</small><h3>Mario em blocos</h3></div></article>
+<article data-id="3d-33" data-cat="1">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-33.jpg" aria-label="Ampliar Plaquinha personalizada"><img src="assets/catalogo-3d/mini-33.webp" alt="Plaquinha personalizada"></button>
+<div class="info"><small>Personalizados · 3D</small><h3>Plaquinha personalizada</h3></div></article>
+<article data-id="ad-46" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/optimized/d76b8f590514a347191b0d4c.webp" aria-label="Ampliar Portátil Retrô R36S"><img loading="lazy" src="assets/optimized/d76b8f590514a347191b0d4c.webp" alt="Portátil Retrô R36S"></button>
+<div class="info"><small>Games</small><h3>Portátil Retrô R36S</h3></div></article>
+<article data-id="ad-57" data-cat="2">
+<button type="button" class="photo ad" data-large="assets/optimized/60001dc433bee3e3f3e6028f.webp" aria-label="Ampliar Kit teclado e mouse SATE Wireless Retro"><img loading="lazy" src="assets/optimized/60001dc433bee3e3f3e6028f.webp" alt="Kit teclado e mouse SATE Wireless Retro"></button>
+<div class="info"><small>Utilidades</small><h3>Kit teclado e mouse SATE Wireless Retro</h3></div></article>
+<article data-id="ad-23" data-cat="2">
+<button type="button" class="photo ad" data-large="assets/optimized/ab7206828d87f95997e2673d.webp" aria-label="Ampliar Mochila Redragon Traveller GB-93"><img loading="lazy" src="assets/optimized/ab7206828d87f95997e2673d.webp" alt="Mochila Redragon Traveller GB-93"></button>
+<div class="info"><small>Utilidades</small><h3>Mochila Redragon Traveller GB-93</h3></div></article>
+<article data-id="ad-39" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/optimized/0f5bdae385749fbcc0e7aa26.webp" aria-label="Ampliar Mouse Pulsar X2 V2 Kamado Nezuko"><img loading="lazy" src="assets/optimized/0f5bdae385749fbcc0e7aa26.webp" alt="Mouse Pulsar X2 V2 Kamado Nezuko"></button>
+<div class="info"><small>Games</small><h3>Mouse Pulsar X2 V2 Kamado Nezuko</h3></div></article>
+<article data-id="3d-24" data-cat="3">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-24.jpg" aria-label="Ampliar Dragão vermelho"><img loading="lazy" src="assets/catalogo-3d/mini-24.webp" alt="Dragão vermelho"></button>
+<div class="info"><small>Decoração · 3D</small><h3>Dragão vermelho</h3></div></article>
+<article data-id="3d-49" data-cat="2">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-49.jpg" aria-label="Ampliar Suporte para Nintendo Switch"><img loading="lazy" src="assets/catalogo-3d/mini-49.webp" alt="Suporte para Nintendo Switch"></button>
+<div class="info"><small>Utilidades · 3D</small><h3>Suporte para Nintendo Switch</h3></div></article>
+<article data-id="3d-23" data-cat="3">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-23.jpg" aria-label="Ampliar Creeper"><img loading="lazy" src="assets/catalogo-3d/mini-23.webp" alt="Creeper"></button>
+<div class="info"><small>Decoração · 3D</small><h3>Creeper</h3></div></article>
+<article data-id="3d-36" data-cat="3">
+<button type="button" class="photo" data-large="assets/catalogo-3d/foto-36.jpg" aria-label="Ampliar Bulldog francês"><img loading="lazy" src="assets/catalogo-3d/mini-36.webp" alt="Bulldog francês"></button>
+<div class="info"><small>Decoração · 3D</small><h3>Bulldog francês</h3></div></article>
+<article data-id="ad-25" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/optimized/8dfa1ff43c2fa70b6370f860.webp" aria-label="Ampliar Headset Gamer INOVA KV-8639"><img loading="lazy" src="assets/optimized/8dfa1ff43c2fa70b6370f860.webp" alt="Headset Gamer INOVA KV-8639"></button>
+<div class="info"><small>Games</small><h3>Headset Gamer INOVA KV-8639</h3></div></article>
+<article data-id="ad-54" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/optimized/aa75a7af7fc235fd05d55e29.webp" aria-label="Ampliar Arcade Para 2 Jogadores"><img loading="lazy" src="assets/optimized/aa75a7af7fc235fd05d55e29.webp" alt="Arcade Para 2 Jogadores"></button>
+<div class="info"><small>Games</small><h3>Arcade Para 2 Jogadores</h3></div></article>
+<article data-id="ad-28" data-cat="2">
+<button type="button" class="photo ad" data-large="assets/optimized/889474128bafb348332bd23c.webp" aria-label="Ampliar Mouse Kapbom KA-601"><img loading="lazy" src="assets/optimized/889474128bafb348332bd23c.webp" alt="Mouse Kapbom KA-601"></button>
+<div class="info"><small>Utilidades</small><h3>Mouse Kapbom KA-601</h3></div></article>
+<article data-id="ad-45" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/optimized/3e45c2b9de2c5e1b72fd739e.webp" aria-label="Ampliar Gamesir Kaleid Flux"><img loading="lazy" src="assets/optimized/3e45c2b9de2c5e1b72fd739e.webp" alt="Gamesir Kaleid Flux"></button>
+<div class="info"><small>Games</small><h3>Gamesir Kaleid Flux</h3></div></article>
+</section>
+<footer>Pixels Real Acessórios · Foz do Iguaçu, PR · <a href="https://wa.me/5545991364519">WhatsApp</a> · <a href="https://instagram.com/pixelsrealacessorios">@pixelsrealacessorios</a></footer>
+</main>
+<dialog id="zoom" aria-labelledby="caption"><img alt=""><form method="dialog"><strong id="caption"></strong><button autofocus>Fechar</button></form></dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+function natal(now){
+  const local = new Date(now - 10800000);
+  if(local.getUTCMonth() !== 11 || local.getUTCDate()>25) return null;
+  return Math.max(0,Math.floor((Date.UTC(local.getUTCFullYear(),11,25,3)-now)/1000));
+}
+function tick(){
+  const seconds = natal(Date.now());
+  $('#holiday').style.display = seconds===null ? 'none' : '';
+  $('#season').textContent = seconds===null ? 'PIXELS' : seconds===0 ? 'FELIZ NATAL!' : 'NATAL PIXELS';
+  $('#timer').hidden = !seconds;
+  if(seconds){
+    const values=[Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+    $('#clock').innerHTML=values.map((v,i)=>'<span><b>'+String(v).padStart(2,'0')+'</b>'+['dias','horas','min','seg'][i]+'</span>').join('');
+  }
+}
+tick();
+setInterval(tick,1000);
+const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let cat='0';
+function filter(){
+  const term=normalize($('#search').value);
+  let total=0;
+  for(const card of document.querySelectorAll('#vitrine article')){
+    card.hidden=(cat!=='0' && card.dataset.cat!==cat) || !normalize(card.querySelector('h3').textContent+' '+card.querySelector('small').textContent).includes(term);
+    if(!card.hidden)total++;
+  }
+  $('#result').textContent=total ? total+(total===1?' presente':' presentes') : 'Nenhum presente encontrado. Tente outro nome ou categoria.';
+}
+$('#filters').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  cat=button.dataset.filter;
+  for(const b of document.querySelectorAll('#filters button'))b.setAttribute('aria-pressed',String(b===button));
+  filter();
+};
+$('#search').oninput=filter;
+filter();
+$('#vitrine').addEventListener('click',e=>{
+  const button=e.target.closest('.photo');
+  if(!button)return;
+  const img=$('#zoom img');
+  img.alt=$('#caption').textContent=button.querySelector('img').alt;
+  img.onerror=()=>{img.onerror=null;img.src=button.querySelector('img').src};
+  img.src=button.dataset.large;
+  $('#zoom').showModal();
+});
+</script>
+</body></html>
