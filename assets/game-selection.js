@@ -3,6 +3,7 @@
 
   const config = document.currentScript.dataset;
   const platform = config.platform;
+  const gifts = config.kind === 'gifts';
   const useStorageSizes = platform === 'PS4';
   const cardSelector = config.cards;
   const catalog = document.querySelector(config.catalog);
@@ -49,10 +50,10 @@
   dialog.className = 'pixels-selection';
   dialog.setAttribute('aria-labelledby', 'pixels-selection-title');
   dialog.innerHTML = `<div class="pixels-selection-heading">
-    <h2 id="pixels-selection-title">Minha lista de jogos</h2>
+    <h2 id="pixels-selection-title">Minha lista de ${gifts ? 'presentes' : 'jogos'}</h2>
     <form method="dialog"><button autofocus>Fechar</button></form>
   </div>
-  <p>Revise os jogos escolhidos e consulte a disponibilidade com a PIXELS.</p>
+  <p>Revise os ${gifts ? 'presentes escolhidos e consulte preços e disponibilidade' : 'jogos escolhidos e consulte a disponibilidade'} com a PIXELS.</p>
   <ul data-items></ul>
   <div class="pixels-selection-storage" ${useStorageSizes ? '' : 'hidden'}>
     <strong data-total></strong>
@@ -65,7 +66,7 @@
     <a data-send target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp</a>
     <button type="button" data-copy>Copiar lista</button>
   </div>
-  <textarea readonly hidden aria-label="Lista de jogos para copiar"></textarea>
+  <textarea readonly hidden aria-label="Lista de ${gifts ? 'presentes' : 'jogos'} para copiar"></textarea>
   <p data-status role="status"></p>`;
 
   const count = bar.querySelector('[data-count]');
@@ -145,6 +146,7 @@
       const sizeText = useStorageSizes ? ` (${size ? formatSize(size) + ' aprox.' : 'tamanho a confirmar'})` : '';
       return `${index + 1}. ${label}${sizeText}`;
     });
+    if (gifts) return `Olá, PIXELS! Gostaria de consultar preços e disponibilidade para minha lista de presentes:\n\n${rows.join('\n')}\n\nTotal: ${selection.size} ${selection.size === 1 ? 'item' : 'itens'}.`;
     const storage = useStorageSizes ? `\n${totalText(measure())}.` : '';
     return `Olá, PIXELS! Gostaria de consultar a disponibilidade destes jogos do catálogo ${platform}:\n\n${rows.join('\n')}\n\nTotal: ${selection.size} ${selection.size === 1 ? 'jogo' : 'jogos'}.${storage}`;
   }
@@ -186,7 +188,7 @@
 
   function refresh() {
     const qty = selection.size;
-    count.textContent = `${qty} ${qty === 1 ? 'jogo selecionado' : 'jogos selecionados'}`;
+    count.textContent = gifts ? `${qty} ${qty === 1 ? 'presente selecionado' : 'presentes selecionados'}` : `${qty} ${qty === 1 ? 'jogo selecionado' : 'jogos selecionados'}`;
     barSize.textContent = useStorageSizes ? totalText(measure()) : '';
     bar.hidden = qty === 0;
     document.documentElement.classList.toggle('pixels-has-selection-bar', qty > 0);
