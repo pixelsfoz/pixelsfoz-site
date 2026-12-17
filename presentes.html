@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Presentes e variedades | Pixels Real Acessórios</title>
-<meta name="description" content="Escolha presentes geek, jogos, utilidades e peças 3D. Monte sua lista e consulte a Pixels em Foz do Iguaçu pelo WhatsApp.">
+<meta name="description" content="Escolha jogos, brinquedos, eletrônicos, decoração e utilidades. Monte sua lista e consulte a Pixels em Foz do Iguaçu pelo WhatsApp.">
 <link rel="stylesheet" href="assets/pixels-standard.css?v=20261109">
 <link rel="stylesheet" href="assets/pixels-fonts.css?v=20261109">
 <link rel="stylesheet" href="assets/game-selection.css?v=1">
@@ -50,6 +50,13 @@ h3{margin:5px 0 10px;line-height:1.25;flex:1;overflow-wrap:anywhere}
 footer{margin-top:28px}footer a{color:white}
 @media(max-width:900px){#vitrine{grid-template-columns:repeat(3,minmax(0,1fr))}.hero svg{width:42%}input{width:100%}}
 @media(max-width:680px){#vitrine{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.info{padding:10px}h3{font-size:16px}.hero{padding:20px 14px}.hero svg{width:43%;height:auto;bottom:auto;top:0}.hero p{max-width:none;font-size:14px;margin-top:22px}.kicker{font-size:9px}h1{font-size:clamp(23px,6vw,34px)}#clock{gap:5px}#clock b{font-size:16px}#clock span{flex:1;padding:7px 3px}#filters{gap:6px}#filters button{font-size:14px;padding:8px 11px}.info .pixels-game-select{font-size:14px;padding:6px 2px}}
+.detail{font-size:.9rem;color:#c3d8f2;margin-bottom:12px}
+.info .px-edition{font-size:1.3rem;color:#ffcb73;margin-top:auto}
+.info h3{flex:0 0 auto}
+article{border-top:3px solid #0093e5}
+article[data-cat="3"]{border-top-color:#ffac45}
+article[data-cat="4"]{border-top-color:#fd6d82}
+article[data-cat="5"]{border-top-color:#27c699}
 </style></head>
 <body>
 <header class="pixels-site-header"><div class="pixels-header-inner"><a class="pixels-brand" href="index.html" aria-label="Pixels — página inicial"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="Pixels Real Acessórios" width="320" height="320" fetchpriority="high" decoding="async"></a><button class="menu" id="menu" type="button" data-pixels-toggle aria-controls="navLinks" aria-expanded="false" aria-label="Abrir menu"><span aria-hidden="true">☰</span> MENU</button><ul id="navLinks" class="nav-links" data-pixels-nav aria-label="Navegação principal"><li><a href="index.html#sobre">Sobre</a></li><li><a href="index.html#historia">Nossa história</a></li><li><a href="catalogo-pixels.html">ACTION FIGURES</a></li><li><a href="catalogo-ps2.html">JOGOS PS2</a></li><li><a href="catalogo-ps4.html">JOGOS PS4</a></li><li><a href="catalogo-xbox360.html">XBOX 360</a></li><li><a href="catalogo-nintendo-switch-pixels.html">NINTENDO SWITCH</a></li><li><a href="catalogo-nintendo-wii.html">NINTENDO WII</a></li><li><a href="catalogo-nintendo-3ds.html">NINTENDO 3DS</a></li><li><a href="catalogo-3d.html">IMPRESSÕES 3D</a></li><li><a href="solucoes.html">SOLUÇÕES</a></li><li><a href="presentes.html" aria-current="page">PRESENTES</a></li><li><a href="anuncios-pixels.html">ANÚNCIOS</a></li><li><a href="index.html#contato">Contato</a></li><li><a href="central-rifas.html">Central de Rifas</a></li></ul></div></header>
@@ -57,7 +64,7 @@ footer{margin-top:28px}footer a{color:white}
 <section class="hero">
 <div class="kicker" id="season">NATAL PIXELS</div>
 <h1>Presentes<br>e variedades</h1>
-<p>Consulte preços e disponibilidade pelo WhatsApp da Pixels.</p>
+<p>Escolha os presentes e envie sua lista pelo WhatsApp para consultar preços e disponibilidade.</p>
 <div id="timer">Faltam para o Natal<div id="clock" role="timer"></div></div>
 <svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true" shape-rendering="crispEdges">
 <defs>
@@ -75,11 +82,128 @@ footer{margin-top:28px}footer a{color:white}
 <use href="#gift" transform="translate(130 168) scale(.8)" color="#0093e5"/>
 <use href="#gift" transform="translate(238 169) scale(.77)" color="#f9a232"/>
 </svg></section>
-<p id="result" role="status">Em breve, novos presentes por aqui.</p>
-<section id="vitrine" aria-label="Presentes"></section>
+<div class="tools">
+<div id="filters" role="group" aria-label="Categorias"><button type="button" data-filter="0" aria-pressed="true">Todos</button><button type="button" data-filter="1" aria-pressed="false">Jogos</button><button type="button" data-filter="2" aria-pressed="false">Áudio e TV</button><button type="button" data-filter="3" aria-pressed="false">Decoração</button><button type="button" data-filter="4" aria-pressed="false">Brinquedos</button><button type="button" data-filter="5" aria-pressed="false">Utilidades</button></div>
+<input type="search" id="search" placeholder="Buscar presente…" aria-label="Buscar presente">
+</div>
+<p id="result" role="status"></p>
+<section id="vitrine" aria-label="Presentes">
+<article data-id="banco_imobiliario" data-cat="1">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/banco_imobiliario.webp" aria-label="Ampliar anúncio de Banco Imobiliário"><img alt="Banco Imobiliário" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Banco Imobiliário</h3><span class="detail">Jogo de tabuleiro de compra e venda de imóveis</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="unitv_final" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/unitv_final.webp" aria-label="Ampliar anúncio de Receptor de TV UniTV S1"><img alt="Receptor de TV UniTV S1" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Receptor de TV UniTV S1</h3><span class="detail">Conexão Wi-Fi</span><strong class="px-edition">R$ 550,00</strong></div>
+</article>
+<article data-id="radio_livstar_final" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/radio_livstar_final.webp" aria-label="Ampliar anúncio de Rádio de bolso Livstar CNN-1012"><img alt="Rádio de bolso Livstar CNN-1012" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Rádio de bolso Livstar CNN-1012</h3><span class="detail">AM e FM, com alimentação externa ou bateria</span><strong class="px-edition">R$ 70,00</strong></div>
+</article>
+<article data-id="caixa_som_8w_final" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/caixa_som_8w_final.webp" aria-label="Ampliar anúncio de Caixa de som Bluetooth AL-1028"><img alt="Caixa de som Bluetooth AL-1028" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Bluetooth AL-1028</h3><span class="detail">8 W, LED colorido e bateria recarregável</span><strong class="px-edition">R$ 100,00</strong></div>
+</article>
+<article data-id="ecopower_final" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/ecopower_final.webp" aria-label="Ampliar anúncio de Caixa de som retrô EcoPower EP-F334"><img alt="Caixa de som retrô EcoPower EP-F334" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som retrô EcoPower EP-F334</h3><span class="detail">Rádio, Bluetooth, USB e carregamento solar</span><strong class="px-edition">R$ 220,00</strong></div>
+</article>
+<article data-id="laser_natal_final" data-cat="3">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/laser_natal_final.webp" aria-label="Ampliar anúncio de Laser decorativo de Natal"><img alt="Laser decorativo de Natal" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Laser decorativo de Natal</h3><span class="detail">Projeção de pontos vermelhos e verdes</span><strong class="px-edition">R$ 110,00</strong></div>
+</article>
+<article data-id="abajur_infantil_final" data-cat="3">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/abajur_infantil_final.webp" aria-label="Ampliar anúncio de Abajur infantil de nuvem"><img alt="Abajur infantil de nuvem" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Abajur infantil de nuvem</h3><span class="detail">Luz suave, toque sensível e bateria recarregável</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="xadrez" data-cat="1">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/xadrez.webp" aria-label="Ampliar anúncio de Xadrez magnético"><img alt="Xadrez magnético" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Xadrez magnético</h3><span class="detail">Tabuleiro com peças magnéticas</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="bingo_final" data-cat="1">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/bingo_final.webp" aria-label="Ampliar anúncio de Bingo"><img alt="Bingo" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Bingo</h3><span class="detail">Para 2 a 4 jogadores, a partir de 3 anos</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="dardos_final" data-cat="1">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/dardos_final.webp" aria-label="Ampliar anúncio de Jogo de dardos magnéticos"><img alt="Jogo de dardos magnéticos" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Jogo de dardos magnéticos</h3><span class="detail">Alvo e dardos magnéticos</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="abajur_3d" data-cat="3">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/abajur_3d.webp" aria-label="Ampliar anúncio de Abajur 3D de violão"><img alt="Abajur 3D de violão" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Abajur 3D de violão</h3><span class="detail">Três cores de luz e intensidade ajustável</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="ambulancia" data-cat="4">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/ambulancia.webp" aria-label="Ampliar anúncio de Ambulância de controle remoto"><img alt="Ambulância de controle remoto" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Ambulância de controle remoto</h3><span class="detail">A partir de 8 anos</span><strong class="px-edition">R$ 85,00</strong></div>
+</article>
+<article data-id="caixa_musica" data-cat="3">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/caixa_musica.webp" aria-label="Ampliar anúncio de Caixa de música e porta-joias"><img alt="Caixa de música e porta-joias" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Caixa de música e porta-joias</h3><span class="detail">Com bailarina giratória</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="calibrador" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/calibrador.webp" aria-label="Ampliar anúncio de Calibrador de pneus portátil"><img alt="Calibrador de pneus portátil" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Calibrador de pneus portátil</h3><span class="detail">Bateria recarregável e lanterna LED</span><strong class="px-edition">R$ 185,00</strong></div>
+</article>
+<article data-id="carro_controle" data-cat="4">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/carro_controle.webp" aria-label="Ampliar anúncio de Carro de controle remoto"><img alt="Carro de controle remoto" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Carro de controle remoto</h3><span class="detail">Escala 1:18 e controle de 2,4 GHz</span><strong class="px-edition">R$ 85,00</strong></div>
+</article>
+<article data-id="cronometro" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/cronometro.webp" aria-label="Ampliar anúncio de Cronômetro digital Ewtto ET-K9325"><img alt="Cronômetro digital Ewtto ET-K9325" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Cronômetro digital Ewtto ET-K9325</h3><span class="detail">Para treinos e competições</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="gear_light_gun" data-cat="4">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/gear_light_gun.webp" aria-label="Ampliar anúncio de Gear Light Gun de brinquedo"><img alt="Gear Light Gun de brinquedo" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Gear Light Gun de brinquedo</h3><span class="detail">Luzes, sons e engrenagens, a partir de 6 anos</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="bonecos_final" data-cat="4">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/bonecos_final.webp" aria-label="Ampliar anúncio de Bonecos Vingadores"><img alt="Bonecos Vingadores" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Bonecos Vingadores</h3><span class="detail">Consulte os personagens disponíveis</span><strong class="px-edition">R$ 100,00</strong></div>
+</article>
+<article data-id="caixa_som_microfone" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/caixa_som_microfone.webp" aria-label="Ampliar anúncio de Caixa de som Bluetooth LUO LU-3152"><img alt="Caixa de som Bluetooth LUO LU-3152" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Bluetooth LUO LU-3152</h3><span class="detail">Microfone para karaokê, rádio FM e bateria recarregável</span><strong class="px-edition">R$ 175,00</strong></div>
+</article>
+<article data-id="domino" data-cat="1">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/domino.webp" aria-label="Ampliar anúncio de Dominó em caixa de madeira"><img alt="Dominó em caixa de madeira" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Dominó em caixa de madeira</h3><span class="detail">Estojo com fecho</span><strong class="px-edition">R$ 150,00</strong></div>
+</article>
+<article data-id="luminaria_mesa" data-cat="3">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/luminaria_mesa.webp" aria-label="Ampliar anúncio de Luminária de mesa Lelong LE-5834"><img alt="Luminária de mesa Lelong LE-5834" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Luminária de mesa Lelong LE-5834</h3><span class="detail">LED, haste flexível e presilha</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="magic_ball_v2" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/magic_ball_v2.webp" aria-label="Ampliar anúncio de Caixa de som LED Magic Ball"><img alt="Caixa de som LED Magic Ball" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som LED Magic Ball</h3><span class="detail">Bluetooth, USB e iluminação colorida</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="radio_relogio" data-cat="2">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/radio_relogio.webp" aria-label="Ampliar anúncio de Rádio-relógio digital Inova RAD-12569"><img alt="Rádio-relógio digital Inova RAD-12569" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Rádio-relógio digital Inova RAD-12569</h3><span class="detail">Alarme duplo, Bluetooth e FM</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="bomba_garrafao-45" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/bomba_garrafao.webp" aria-label="Ampliar anúncio de Bomba elétrica para garrafão de 20 L"><img alt="Bomba elétrica para garrafão de 20 L" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Bomba elétrica para garrafão de 20 L</h3><span class="detail">Recarregável via USB</span><strong class="px-edition">R$ 45,00</strong></div>
+</article>
+<article data-id="bomba_garrafao-30" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/bomba_garrafao.webp" aria-label="Ampliar anúncio de Bomba mecânica para garrafão de 20 L"><img alt="Bomba mecânica para garrafão de 20 L" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Bomba mecânica para garrafão de 20 L</h3><span class="detail">Acionamento manual</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="difusor_400ml" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/difusor_400ml.webp" aria-label="Ampliar anúncio de Difusor de aromas SATE 400 ml"><img alt="Difusor de aromas SATE 400 ml" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Difusor de aromas SATE 400 ml</h3><span class="detail">Luz LED e temporizador</span><strong class="px-edition">R$ 150,00</strong></div>
+</article>
+<article data-id="difusor_panda" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/difusor_panda.webp" aria-label="Ampliar anúncio de Difusor Panda 250 ml"><img alt="Difusor Panda 250 ml" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Difusor Panda 250 ml</h3><span class="detail">Umidificador em formato de panda</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="umidificador" data-cat="5">
+<button type="button" hidden class="photo ad" data-large="assets/presentes/umidificador.webp" aria-label="Ampliar anúncio de Umidificador Inova HUMID-8531"><img alt="Umidificador Inova HUMID-8531" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Umidificador Inova HUMID-8531</h3><span class="detail">Formato de lâmpada, LED e alimentação USB</span><strong class="px-edition">R$ 45,00</strong></div>
+</article>
+</section>
 <footer>Pixels Real Acessórios · Foz do Iguaçu, PR · <a href="https://wa.me/5545991364519">WhatsApp</a> · <a href="https://instagram.com/pixelsrealacessorios">@pixelsrealacessorios</a></footer>
 </main>
-
+<dialog id="zoom" aria-labelledby="caption"><img alt=""><form method="dialog"><strong id="caption"></strong><button autofocus>Fechar</button></form></dialog>
 <script>
 const $ = selector => document.querySelector(selector);
 function natal(now){
@@ -99,5 +223,39 @@ function tick(){
 }
 tick();
 setInterval(tick,1000);
+for(const button of document.querySelectorAll('#vitrine .photo')){
+  const art=button.querySelector('img');
+  art.onload=()=>{button.hidden=false};
+  art.src=button.dataset.large;
+}
+const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let cat='0';
+function filter(){
+  const term=normalize($('#search').value);
+  let total=0;
+  for(const card of document.querySelectorAll('#vitrine article')){
+    card.hidden=(cat!=='0' && card.dataset.cat!==cat) || !normalize(card.querySelector('h3').textContent+' '+card.querySelector('small').textContent+' '+card.querySelector('.detail').textContent+' '+card.querySelector('.px-edition').textContent).includes(term);
+    if(!card.hidden)total++;
+  }
+  $('#result').textContent=total ? total+(total===1?' presente':' presentes') : 'Nenhum presente encontrado. Tente outro nome ou categoria.';
+}
+$('#filters').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  cat=button.dataset.filter;
+  for(const b of document.querySelectorAll('#filters button'))b.setAttribute('aria-pressed',String(b===button));
+  filter();
+};
+$('#search').oninput=filter;
+filter();
+$('#vitrine').addEventListener('click',e=>{
+  const button=e.target.closest('.photo');
+  if(!button)return;
+  const img=$('#zoom img');
+  img.alt=$('#caption').textContent=button.querySelector('img').alt;
+  img.onerror=()=>{img.onerror=null;img.src=button.querySelector('img').src};
+  img.src=button.dataset.large;
+  $('#zoom').showModal();
+});
 </script>
 </body></html>
