@@ -41,7 +41,7 @@ main{max-width:1120px;padding:clamp(16px,4vw,36px)}
 </style></head><body>
 <header><div class="top"><a class="brand" href="index.html"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="">PIXELS REAL ACESSÓRIOS</a><a href="index.html">Início</a></div></header>
 <main>
-<div class="archive-heading"><p class="eyebrow">Pixels · Biblioteca retrô</p><h1>Acervo de Revistas</h1><p>Escolha um álbum para explorar a coleção. Demon Slayer abre no leitor Kimetsu.</p></div>
+<div class="archive-heading"><p class="eyebrow">Pixels · Biblioteca retrô</p><h1>Acervo de Revistas</h1><p>Escolha um álbum para explorar a coleção. Demon Slayer abre no leitor Kimetsu. Diários de uma Apotecária está organizado por volume.</p></div>
 <section id="album-home" aria-label="Álbuns"><div class="album-grid" id="albums"></div></section>
 <section id="album-view" hidden><div class="album-top"><button class="quiet" id="back-albums">‹ Álbuns</button><h2 id="album-title"></h2></div>
 <div class="filters"><input id="q" type="search" placeholder="Pesquisar edição ou capítulo" aria-label="Pesquisar neste álbum"></div>
@@ -58,7 +58,7 @@ const catalog=[{"name":"PlayStation Oficial Brasil","files":[{"name":"PlayStatio
 
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-catalog.push({name:'Diários de uma Apotecária',files:[],reference:true});
+catalog.push({name:'Diários de uma Apotecária',files:[],personal:true,volumes:[1,2,3,4,5,6,7,10]});
 const colors=['#55b9ff','#f9a232','#ed657c','#65d5ba','#d0a3ff'];
 const keys=['playstation-oficial','playstation-magazine','heroi','demon-slayer','diarios-de-uma-apotecaria'];
 let current=-1;
@@ -69,20 +69,30 @@ function albums(){
  catalog.forEach((g,i)=>{
   const button=document.createElement('button');button.type='button';button.className='album';button.style.setProperty('--accent',colors[i%colors.length]);
   const art=document.createElement('span');art.className='album-art';art.setAttribute('aria-hidden','true');
-  if(g.reference){const badge=document.createElement('span');badge.className='reference-art';badge.textContent='藥';art.append(badge);}else{
+  if(g.personal){const badge=document.createElement('span');badge.className='reference-art';badge.textContent='藥';art.append(badge);}else{
   const back=document.createElement('span');back.className='tile back';tile(back,offsets[i]+Math.min(1,g.files.length-1));
   const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);}
   const info=document.createElement('span');info.className='album-info';
   const title=document.createElement('strong');title.textContent=g.name;
-  const count=document.createElement('small');count.textContent=g.reference?'Catálogo · Panini':g.files.length+(i===3?' capítulos':' revistas');
-  const enter=document.createElement('span');enter.className='enter';enter.textContent=g.reference?'Consultar catálogo →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
+  const count=document.createElement('small');count.textContent=g.personal?'Acervo pessoal · 8 volumes':g.files.length+(i===3?' capítulos':' revistas');
+  const enter=document.createElement('span');enter.className='enter';enter.textContent=g.personal?'Abrir álbum →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
   info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
  });
 }
 function render(){
  const grid=$('grid');grid.replaceChildren();if(current<0)return;
  const g=catalog[current],q=norm($('q').value.trim());let total=0;
- if(g.reference){$('count').textContent='Catálogo de referência';const box=document.createElement('article');box.className='reference-box';const p=document.createElement('p');p.textContent='Mangá de Natsu Hyuuga, Itsuki Nanao e Nekokurage. Publicado no Brasil pela Panini. Ainda não há arquivos de leitura adicionados a este álbum.';const link=document.createElement('a');link.className='folder';link.href='https://panini.com.br/assinatura-diarios-de-uma-apotecaria-17-volumes-30-desc-sub6859';link.textContent='Consultar coleção na Panini';link.target='_blank';link.rel='noopener noreferrer';box.append(p,link);grid.append(box);return;}
+ if(g.personal){
+   $('count').textContent='8 volumes identificados no Drive';
+   const box=document.createElement('article');box.className='reference-box';
+   const p=document.createElement('p');p.textContent='Acervo pessoal organizado por volume. Para ler nesta página, selecione um PDF já salvo no seu aparelho. Os arquivos do Drive permanecem com suas permissões atuais.';
+   const select=document.createElement('input');select.type='file';select.accept='.pdf,application/pdf';select.hidden=true;
+   const read=document.createElement('button');read.className='folder';read.textContent='Selecionar PDF para leitura';
+   read.onclick=()=>select.click();select.onchange=async()=>{const file=select.files[0];if(file&&window.openLocalPixelsReader)await window.openLocalPixelsReader(file);else if(file)alert('O leitor ainda está carregando. Tente novamente.');select.value='';};
+   box.append(p,read,select);grid.append(box);
+   for(const n of g.volumes){const card=document.createElement('article');card.className='card';const title=document.createElement('strong');title.textContent='Volume '+String(n).padStart(2,'0');const label=document.createElement('small');label.textContent='Organizado na pasta pessoal';card.append(title,label);grid.append(card);}
+   const note=document.createElement('p');note.className='archive-note';note.textContent='Há também um PDF sem número identificado. As versões alternativas foram preservadas.';grid.append(note);return;
+ }
  g.files.forEach((f,j)=>{
   if(!norm(g.name+' '+f.name).includes(q))return;total++;
   const card=document.createElement('article');card.className='card';
@@ -105,4 +115,4 @@ function route(){
 }
 $('back-albums').onclick=()=>{location.hash='';};$('q').oninput=render;
 window.addEventListener('hashchange',route);albums();route();
-</script><script type="module" src="viewer/reader.js?v=6"></script></body></html>
+</script><script type="module" src="viewer/reader.js?v=7"></script></body></html>
