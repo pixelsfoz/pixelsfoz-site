@@ -65,23 +65,32 @@ function go(n){if(!total)return;page=Math.max(1,Math.min(total,Number(n)||1));dr
 async function open(id,title,type){
  await cleanup();let gen=generation;
  $('reader-title').textContent=title; $('reader-tools').hidden=true;$('fallback').hidden=true;
- $('drive-link').href='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
- $('local-file').value='';if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…');
+if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…');
+
+ $('retry-reader').onclick=()=>open(id,title,type);
+ if(type==='pdf'){
+   const frame=document.createElement('iframe');
+   frame.title='Visualizador de PDF';
+   frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
+   frame.allow='fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
+   stage.replaceChildren(frame);
+   message('Prévia incorporada do PDF. O Google pode solicitar acesso.');
+   return;
+ }
  controller=new AbortController();
  try{
-   const r=await fetch(driveURL(id),{signal:controller.signal,credentials:'omit'});
-   if(!r.ok)throw Error('Acesso indisponível');
+   const r=await fetch(driveURL(id),{signal:controller.signal,credentials:'omit',cache:'no-store'});
+   if(!r.ok)throw Error('HTTP '+r.status);
    const blob=await r.blob();const sig=new Uint8Array(await blob.slice(0,8).arrayBuffer());
-   const valid=type==='pdf'?String.fromCharCode(...sig).includes('%PDF'):((sig[0]===80&&sig[1]===75)||(sig[0]===82&&sig[1]===97&&sig[2]===114));
-   if(!valid)throw Error('O Drive não retornou o arquivo.');
+   const valid=(sig[0]===80&&sig[1]===75)||(sig[0]===82&&sig[1]===97&&sig[2]===114);
+   if(!valid)throw Error('O Drive não retornou um arquivo CBR válido.');
    await openBlob(blob,type,title,gen);
  }catch(e){
    if(gen!==generation)return;
-   message(type==='pdf'?'O Drive pode exigir login. Tente a prévia do Google Drive.':'Não foi possível acessar o CBR. Verifique a permissão do arquivo no Drive.');
-   $('fallback').hidden=false;$('preview-drive').hidden=type!=='pdf';
-   $('preview-drive').onclick=()=>{let frame=document.createElement('iframe');frame.title='Prévia do Google Drive';frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';stage.replaceChildren(frame);message('Prévia do Google Drive');};
-   $('local-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{message('Abrindo arquivo…');await openBlob(f,type,title,gen);}catch(err){message('Não foi possível abrir este arquivo.');}};
+   message('Não foi possível carregar o CBR. O navegador ou o Google Drive pode estar bloqueando a leitura direta.');
+   $('fallback').hidden=false;
  }
+
 }
 $('close-reader').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{cleanup();});
