@@ -37,6 +37,7 @@ main{max-width:1120px;padding:clamp(16px,4vw,36px)}
 @media(max-width:680px){.album-grid{grid-template-columns:1fr;gap:12px}.album{min-height:135px;padding:13px;gap:15px}.album-art{flex-basis:76px}.archive-heading{padding-top:4px;margin-bottom:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #forget-local[hidden]{display:none}.remember{display:flex;align-items:center;gap:5px}.remember input{accent-color:#0093e5}
 .google-settings{margin-top:22px;padding:16px;background:#0e1b3f;border:1px solid #345079;border-radius:12px}.google-settings summary{cursor:pointer;font-weight:800;color:#82caff}.google-settings label{display:block;margin:10px 0}.google-settings input{display:block;width:100%;margin-top:4px}.google-actions{display:flex;gap:8px;flex-wrap:wrap}.google-settings code{overflow-wrap:anywhere}.google-settings li{margin:6px 0}#google-status{font-size:.88rem}
+.reference-art{display:grid;place-items:center;position:absolute;inset:4px;background:linear-gradient(135deg,#40305d,#17345b);border:2px solid #b69ae8;border-radius:7px;color:#f2d4a0;font-size:2.4rem;box-shadow:4px 4px 0 #101a38}.reference-box{grid-column:1/-1;background:#0e1b3f;border:1px solid #345079;border-radius:12px;padding:20px}.reference-box p{margin:0 0 18px}.reference-box a{display:inline-block}
 </style></head><body>
 <header><div class="top"><a class="brand" href="index.html"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="">PIXELS REAL ACESSÓRIOS</a><a href="index.html">Início</a></div></header>
 <main>
@@ -57,8 +58,9 @@ const catalog=[{"name":"PlayStation Oficial Brasil","files":[{"name":"PlayStatio
 
 const $=id=>document.getElementById(id);
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const colors=['#55b9ff','#f9a232','#ed657c','#65d5ba'];
-const keys=['playstation-oficial','playstation-magazine','heroi','demon-slayer'];
+catalog.push({name:'Diários de uma Apotecária',files:[],reference:true});
+const colors=['#55b9ff','#f9a232','#ed657c','#65d5ba','#d0a3ff'];
+const keys=['playstation-oficial','playstation-magazine','heroi','demon-slayer','diarios-de-uma-apotecaria'];
 let current=-1;
 const offsets=[];let running=0;catalog.forEach(g=>{offsets.push(running);running+=g.files.length;});
 function tile(el,idx){el.style.backgroundImage='url(viewer/sheet'+Math.floor(idx/64)+'.webp)';el.style.backgroundPosition=(idx%8*100/7)+'% '+(Math.floor(idx%64/8)*100/7)+'%';}
@@ -67,18 +69,20 @@ function albums(){
  catalog.forEach((g,i)=>{
   const button=document.createElement('button');button.type='button';button.className='album';button.style.setProperty('--accent',colors[i%colors.length]);
   const art=document.createElement('span');art.className='album-art';art.setAttribute('aria-hidden','true');
+  if(g.reference){const badge=document.createElement('span');badge.className='reference-art';badge.textContent='藥';art.append(badge);}else{
   const back=document.createElement('span');back.className='tile back';tile(back,offsets[i]+Math.min(1,g.files.length-1));
-  const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);
+  const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);}
   const info=document.createElement('span');info.className='album-info';
   const title=document.createElement('strong');title.textContent=g.name;
-  const count=document.createElement('small');count.textContent=g.files.length+(i===3?' capítulos':' revistas');
-  const enter=document.createElement('span');enter.className='enter';enter.textContent=i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
+  const count=document.createElement('small');count.textContent=g.reference?'Catálogo · Panini':g.files.length+(i===3?' capítulos':' revistas');
+  const enter=document.createElement('span');enter.className='enter';enter.textContent=g.reference?'Consultar catálogo →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
   info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
  });
 }
 function render(){
  const grid=$('grid');grid.replaceChildren();if(current<0)return;
  const g=catalog[current],q=norm($('q').value.trim());let total=0;
+ if(g.reference){$('count').textContent='Catálogo de referência';const box=document.createElement('article');box.className='reference-box';const p=document.createElement('p');p.textContent='Mangá de Natsu Hyuuga, Itsuki Nanao e Nekokurage. Publicado no Brasil pela Panini. Ainda não há arquivos de leitura adicionados a este álbum.';const link=document.createElement('a');link.className='folder';link.href='https://panini.com.br/assinatura-diarios-de-uma-apotecaria-17-volumes-30-desc-sub6859';link.textContent='Consultar coleção na Panini';link.target='_blank';link.rel='noopener noreferrer';box.append(p,link);grid.append(box);return;}
  g.files.forEach((f,j)=>{
   if(!norm(g.name+' '+f.name).includes(q))return;total++;
   const card=document.createElement('article');card.className='card';
