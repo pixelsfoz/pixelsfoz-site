@@ -21,6 +21,28 @@ function controls(){
  $('zoom-out').disabled=zoom<=0.75;$('zoom-in').disabled=zoom>=3;
 }
 function message(s){status.textContent=s;}
+
+function cacheOperation(mode,action){
+ return new Promise((resolve,reject)=>{
+   if(!('indexedDB' in window)){reject(Error('Armazenamento indisponível.'));return;}
+   const request=indexedDB.open('pixels-acervo-local',1);
+   request.onupgradeneeded=()=>request.result.createObjectStore('chapters');
+   request.onerror=()=>reject(request.error);
+   request.onsuccess=()=>{
+     const db=request.result;let tx;
+     try{tx=db.transaction('chapters',mode);const op=action(tx.objectStore('chapters'));let value;
+       op.onsuccess=()=>{value=op.result;};
+       tx.oncomplete=()=>{db.close();resolve(value);};
+       tx.onerror=()=>{db.close();reject(tx.error);};
+       tx.onabort=()=>{db.close();reject(tx.error||Error('Operação cancelada.'));};
+     }catch(e){db.close();reject(e);}
+   };
+ });
+}
+const savedChapter=id=>cacheOperation('readonly',s=>s.get(id)).catch(()=>null);
+const rememberChapter=(id,file)=>cacheOperation('readwrite',s=>s.put(file,id));
+const forgetChapter=id=>cacheOperation('readwrite',s=>s.delete(id));
+
 function driveURL(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t';}
 async function openBlob(blob, type, title, gen){
  if(gen!==generation)return;
@@ -64,6 +86,7 @@ async function draw(){
 function go(n){if(!total)return;page=Math.max(1,Math.min(total,Number(n)||1));draw();}
 async function open(id,title,type){
  await cleanup();let gen=generation;
+ $('forget-local').hidden=true;$('forget-local').dataset.id=id;$('remember-local').checked=false;
  $('reader-title').textContent=title; $('reader-tools').hidden=true;$('fallback').hidden=true;
 if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…');
 
@@ -77,6 +100,14 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
    message('Prévia incorporada do PDF. O Google pode solicitar acesso.');
    return;
  }
+ if(type==='comic'){
+   const saved=await savedChapter(id);
+   if(gen!==generation)return;
+   if(saved){
+     try{$('forget-local').hidden=false;await openBlob(saved,'comic',title,gen);return;}
+     catch(e){message('O CBR salvo neste aparelho não pôde ser aberto.');$('fallback').hidden=false;$('local-cbr').value='';bindLocal(id,title,gen);return;}
+   }
+ }
  controller=new AbortController();
  try{
    const r=await fetch(driveURL(id),{signal:controller.signal,credentials:'omit',cache:'no-store'});
@@ -89,15 +120,28 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
    if(gen!==generation)return;
    message('Não foi possível carregar o CBR. O navegador ou o Google Drive pode estar bloqueando a leitura direta.');
    $('fallback').hidden=false;
-   $('local-cbr').value='';
-   $('local-cbr').onchange=async e=>{
-     const file=e.target.files[0];if(!file)return;
-     try{message('Abrindo arquivo local…');await openBlob(file,'comic',title,gen);}
-     catch(err){message('Não foi possível abrir o arquivo selecionado.');}
-   };
+   $('local-cbr').value='';bindLocal(id,title,gen);
  }
 
 }
+function bindLocal(id,title,gen){
+ $('local-cbr').onchange=async e=>{
+   const file=e.target.files[0];if(!file)return;
+   try{
+     message('Abrindo arquivo local…');await openBlob(file,'comic',title,gen);
+     if(gen!==generation)return;
+     if($('remember-local').checked){
+       try{await rememberChapter(id,file);$('forget-local').hidden=false;}
+       catch(err){message('Arquivo aberto. Não foi possível guardá-lo neste aparelho.');}
+     }
+   }catch(err){message('Não foi possível abrir o arquivo selecionado.');}
+ };
+}
+$('forget-local').onclick=async()=>{
+ const id=$('forget-local').dataset.id;if(!id)return;
+ try{await forgetChapter(id);$('forget-local').hidden=true;message('Cópia local removida.');}
+ catch(e){message('Não foi possível remover a cópia local.');}
+};
 $('close-reader').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{cleanup();});
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
