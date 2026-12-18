@@ -1,0 +1,95 @@
+import {Archive} from './libarchive.js';
+Archive.init({workerUrl: new URL('./worker-bundle.js', import.meta.url)});
+const $=id=>document.getElementById(id);
+const dialog=$('reader'), stage=$('stage'), status=$('reader-status');
+let controller, archive, pdf, entries=[], page=1, total=0, zoom=1, kind='', task, imageURL='', generation=0, drawGeneration=0, resizeTimer;
+const images=/\.(jpe?g|png|webp|gif|avif|bmp)$/i;
+const natural=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+function clearImage(){if(imageURL){URL.revokeObjectURL(imageURL);imageURL='';}}
+async function cleanup(){
+  generation++;drawGeneration++;controller?.abort();controller=null;
+  try{task?.cancel();}catch{} task=null;
+  if(pdf){try{await pdf.destroy();}catch{}pdf=null;}
+  if(archive){try{await archive.close();}catch{}archive=null;}
+  entries=[];total=0;page=1;zoom=1;kind='';clearImage();stage.replaceChildren();
+}
+function controls(){
+ $('prev').disabled=page<=1;$('next').disabled=page>=total;
+ $('page-number').value=total?page:1;$('page-number').max=total||1;
+ $('page-total').textContent=' / '+(total||'—');
+ $('zoom-label').textContent=Math.round(zoom*100)+'%';
+ $('zoom-out').disabled=zoom<=0.75;$('zoom-in').disabled=zoom>=3;
+}
+function message(s){status.textContent=s;}
+function driveURL(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t';}
+async function openBlob(blob, type, title, gen){
+ if(gen!==generation)return;
+ if(type==='pdf'){
+   const lib=await import('./pdf.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',import.meta.url).href;
+   const doc=await lib.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;
+   if(gen!==generation){await doc.destroy();return;}pdf=doc;total=pdf.numPages;kind='pdf';
+ }else{
+   const f=new File([blob],title,{type:'application/octet-stream'});
+   const a=await Promise.race([Archive.open(f),new Promise((_,reject)=>setTimeout(()=>reject(Error('Arquivo não reconhecido ou protegido.')),45000))]);
+   if(gen!==generation){await a.close();return;}archive=a;
+   const all=await archive.getFilesArray();
+   entries=all.filter(x=>images.test(x.file.name)).sort((a,b)=>natural(a.path+a.file.name,b.path+b.file.name));
+   if(!entries.length)throw Error('Nenhuma imagem encontrada no arquivo.');
+   total=entries.length;kind='comic';
+ }
+ page=1;zoom=1;$('reader-tools').hidden=false;$('fallback').hidden=true;controls();await draw();
+}
+async function draw(){
+ if(!total)return;
+ let gen=++drawGeneration;try{
+   if(task){try{task.cancel();}catch{}task=null;}
+   message('Carregando página '+page+'…');controls();stage.replaceChildren();clearImage();
+   const maxWidth=Math.max(180,stage.clientWidth-24);
+   if(kind==='pdf'){
+     const p=await pdf.getPage(page);if(gen!==drawGeneration)return;
+     let base=p.getViewport({scale:1});let scale=Math.min(maxWidth/base.width,1.8)*zoom;
+     let v=p.getViewport({scale});let ratio=Math.min(window.devicePixelRatio||1,2,4096/Math.max(v.width,v.height));
+     let canvas=document.createElement('canvas');canvas.width=Math.ceil(v.width*ratio);canvas.height=Math.ceil(v.height*ratio);
+     canvas.style.width=v.width+'px';canvas.style.height=v.height+'px';canvas.setAttribute('aria-label','Página '+page);
+     stage.append(canvas);task=p.render({canvasContext:canvas.getContext('2d'),viewport:v,transform:ratio===1?null:[ratio,0,0,ratio,0,0]});
+     await task.promise;task=null;
+   }else{
+     const f=await entries[page-1].file.extract();if(gen!==drawGeneration)return;
+     imageURL=URL.createObjectURL(f);let img=new Image();img.alt='Página '+page;img.src=imageURL;
+     img.style.width=Math.round(maxWidth*zoom)+'px';img.style.maxWidth='none';stage.append(img);await img.decode();
+   }
+   if(gen!==drawGeneration)return;stage.scrollTop=0;stage.scrollLeft=0;message('Página '+page+' de '+total);
+ }catch(e){if(gen===drawGeneration)message('Não foi possível mostrar esta página.');}
+}
+function go(n){if(!total)return;page=Math.max(1,Math.min(total,Number(n)||1));draw();}
+async function open(id,title,type){
+ await cleanup();let gen=generation;
+ $('reader-title').textContent=title; $('reader-tools').hidden=true;$('fallback').hidden=true;
+ $('drive-link').href='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+ $('local-file').value='';if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…');
+ controller=new AbortController();
+ try{
+   const r=await fetch(driveURL(id),{signal:controller.signal,credentials:'omit'});
+   if(!r.ok)throw Error('Acesso indisponível');
+   const blob=await r.blob();const sig=new Uint8Array(await blob.slice(0,8).arrayBuffer());
+   const valid=type==='pdf'?String.fromCharCode(...sig).includes('%PDF'):((sig[0]===80&&sig[1]===75)||(sig[0]===82&&sig[1]===97&&sig[2]===114));
+   if(!valid)throw Error('O Drive não retornou o arquivo.');
+   await openBlob(blob,type,title,gen);
+ }catch(e){
+   if(gen!==generation)return;
+   message(type==='pdf'?'O Drive pode exigir login. Tente a prévia do Google Drive.':'Não foi possível acessar o CBR. Verifique a permissão do arquivo no Drive.');
+   $('fallback').hidden=false;$('preview-drive').hidden=type!=='pdf';
+   $('preview-drive').onclick=()=>{let frame=document.createElement('iframe');frame.title='Prévia do Google Drive';frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';stage.replaceChildren(frame);message('Prévia do Google Drive');};
+   $('local-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{message('Abrindo arquivo…');await openBlob(f,type,title,gen);}catch(err){message('Não foi possível abrir este arquivo.');}};
+ }
+}
+$('close-reader').onclick=()=>dialog.close();
+dialog.addEventListener('close',()=>{cleanup();});
+$('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
+$('page-number').onchange=e=>go(e.target.value);
+$('zoom-in').onclick=()=>{zoom=Math.min(3,zoom+.25);draw();};
+$('zoom-out').onclick=()=>{zoom=Math.max(.75,zoom-.25);draw();};
+$('fit').onclick=()=>{zoom=1;draw();};
+document.addEventListener('keydown',e=>{if(!dialog.open||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){e.preventDefault();go(page+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(page-1);}});
+window.addEventListener('resize',()=>{if(dialog.open&&total){clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,220);}});
+window.openPixelsReader=open;
