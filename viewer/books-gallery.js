@@ -46,7 +46,7 @@ export async function mountBooks(grid,query=''){
  }
  for(const item of driveBooks){
   const original=books[item.index];
-  const book=original||{title:item.filename.replace(/\.[^.]+$/,''),author:'',description:'Livro disponível na biblioteca do Drive.',group:item.group};
+  const book=original||{title:item.title||item.filename.replace(/\.[^.]+$/,''),author:item.author||'',description:item.description||'Livro disponível na biblioteca do Drive.',group:item.group};
   if(query&&!normalize(book.title+' '+book.author+' '+book.description).includes(normalize(query)))continue;
   count++;const group=item.group||'Livros e textos';
   if(group!==lastGroup){lastGroup=group;grid.append(el('h3','book-group-heading',group));}
