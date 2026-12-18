@@ -40,6 +40,7 @@ main{max-width:1120px;padding:clamp(16px,4vw,36px)}
 .reference-art{display:grid;place-items:center;position:absolute;inset:4px;background:linear-gradient(135deg,#40305d,#17345b);border:2px solid #b69ae8;border-radius:7px;color:#f2d4a0;font-size:2.4rem;box-shadow:4px 4px 0 #101a38}.reference-box{grid-column:1/-1;background:#0e1b3f;border:1px solid #345079;border-radius:12px;padding:20px}.reference-box p{margin:0 0 18px}.reference-box a{display:inline-block}
 .personal-cover{width:100%;display:block;background:#152544;padding:0;border:0;overflow:hidden;aspect-ratio: .7;border-radius:7px}.personal-cover img{width:100%;height:100%;object-fit:contain;display:block}.personal-placeholder{aspect-ratio:.7;display:grid;place-items:center;background:linear-gradient(145deg,#352956,#143864);border:1px solid #715b9b;border-radius:7px;font-size:clamp(2rem,6vw,4rem);color:#d4b5ff;font-weight:800}.personal-filename{overflow-wrap:anywhere}.reference-box h3{color:#f9a232;margin:0 0 8px}.reference-box button{margin-top:4px}.reference-box .archive-note{color:#b8c7e0;margin:10px 0}
 .books-art svg{display:block;width:100%;height:100%;filter:drop-shadow(3px 4px 0 #071127)}#grid:has(.book-card){grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}.book-cover{display:block;width:100%;height:245px;padding:10px;background:linear-gradient(145deg,#17365e,#101d3a);border:1px solid #335584;border-radius:8px}.book-cover img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 4px 5px #0008)}.book-card strong{font-size:1.08rem;color:#f9a232}.book-description{font-size:.92rem;margin:2px 0 8px;line-height:1.45}.book-note{color:#f9a232!important}.book-status:empty{display:none}.book-card .read{margin-top:auto}.books-art{margin-right:6px}
+.book-group-heading{grid-column:1/-1;margin:12px 0 0;color:#f9a232;border-bottom:2px solid #1155c0;padding-bottom:8px;font-size:1.15rem}
 </style></head><body>
 <header><div class="top"><a class="brand" href="index.html"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="">PIXELS REAL ACESSÓRIOS</a><a href="index.html">Início</a></div></header>
 <main>
@@ -78,7 +79,7 @@ function albums(){
   const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);}
   const info=document.createElement('span');info.className='album-info';
   const title=document.createElement('strong');title.textContent=g.name;
-  const count=document.createElement('small');count.textContent=g.books?'Biblioteca · 8 títulos':g.personal?'Acervo pessoal · 8 volumes':g.files.length+(i===3?' capítulos':' revistas');
+  const count=document.createElement('small');count.textContent=g.books?'Biblioteca · 19 títulos':g.personal?'Acervo pessoal · 8 volumes':g.files.length+(i===3?' capítulos':' revistas');
   const enter=document.createElement('span');enter.className='enter';enter.textContent=g.books?'Explorar livros →':g.personal?'Abrir álbum →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
   info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
  });
@@ -88,7 +89,7 @@ function render(){
  const g=catalog[current],q=norm($('q').value.trim());let total=0;
  if(g.books){
    $('count').textContent='Biblioteca de livros';
-   import('./viewer/books-gallery.js?v=1').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
+   import('./viewer/books-gallery.js?v=2').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
  }
  if(g.personal){
    $('count').textContent='Acervo pessoal · escolha pela capa';
