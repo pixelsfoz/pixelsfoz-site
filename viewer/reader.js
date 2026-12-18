@@ -143,7 +143,6 @@ $('forget-local').onclick=async()=>{
  try{await forgetChapter(id);$('forget-local').hidden=true;message('Cópia local removida.');}
  catch(e){message('Não foi possível remover a cópia local.');}
 };
-$('connect-reader').onclick=()=>{dialog.close();window.openPixelsGoogleSettings?.();};
 $('close-reader').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{cleanup();});
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
