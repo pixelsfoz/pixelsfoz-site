@@ -72,7 +72,7 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
    const frame=document.createElement('iframe');
    frame.title='Visualizador de PDF';
    frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
-   frame.allow='fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
+   frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.allow='fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
    stage.replaceChildren(frame);
    message('Prévia incorporada do PDF. O Google pode solicitar acesso.');
    return;
@@ -89,6 +89,12 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
    if(gen!==generation)return;
    message('Não foi possível carregar o CBR. O navegador ou o Google Drive pode estar bloqueando a leitura direta.');
    $('fallback').hidden=false;
+   $('local-cbr').value='';
+   $('local-cbr').onchange=async e=>{
+     const file=e.target.files[0];if(!file)return;
+     try{message('Abrindo arquivo local…');await openBlob(file,'comic',title,gen);}
+     catch(err){message('Não foi possível abrir o arquivo selecionado.');}
+   };
  }
 
 }
