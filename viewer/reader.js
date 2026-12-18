@@ -43,7 +43,7 @@ const savedChapter=id=>cacheOperation('readonly',s=>s.get(id)).catch(()=>null);
 const rememberChapter=(id,file)=>cacheOperation('readwrite',s=>s.put(file,id));
 const forgetChapter=id=>cacheOperation('readwrite',s=>s.delete(id));
 
-function driveURL(id){return 'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download&confirm=t';}
+
 async function openBlob(blob, type, title, gen){
  if(gen!==generation)return;
  if(type==='pdf'){
@@ -110,7 +110,8 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
  }
  controller=new AbortController();
  try{
-   const r=await fetch(driveURL(id),{signal:controller.signal,credentials:'omit',cache:'no-store'});
+   if(!window.getPixelsDriveFile)throw Error('A conexão Google ainda não está disponível.');
+   const r=await window.getPixelsDriveFile(id,controller.signal);
    if(!r.ok)throw Error('HTTP '+r.status);
    const blob=await r.blob();const sig=new Uint8Array(await blob.slice(0,8).arrayBuffer());
    const valid=(sig[0]===80&&sig[1]===75)||(sig[0]===82&&sig[1]===97&&sig[2]===114);
@@ -118,7 +119,7 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
    await openBlob(blob,type,title,gen);
  }catch(e){
    if(gen!==generation)return;
-   message('Não foi possível carregar o CBR. O navegador ou o Google Drive pode estar bloqueando a leitura direta.');
+   message(e.message||'Não foi possível carregar o CBR.');
    $('fallback').hidden=false;
    $('local-cbr').value='';bindLocal(id,title,gen);
  }
@@ -142,6 +143,7 @@ $('forget-local').onclick=async()=>{
  try{await forgetChapter(id);$('forget-local').hidden=true;message('Cópia local removida.');}
  catch(e){message('Não foi possível remover a cópia local.');}
 };
+$('connect-reader').onclick=()=>{dialog.close();window.openPixelsGoogleSettings?.();};
 $('close-reader').onclick=()=>dialog.close();
 dialog.addEventListener('close',()=>{cleanup();});
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);
