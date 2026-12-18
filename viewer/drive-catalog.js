@@ -1,4 +1,4 @@
-// Inventário de arquivos públicos da pasta LIVROS.
+// Inventário de arquivos da pasta LIVROS.
 export const driveBooks = [
   {
     "id": "1IBsxK0suwkdE3MRfA2PTWADcDhOEqGkB",
@@ -137,18 +137,27 @@ export const driveBooks = [
     "id": "1QXdT7vMnWcSl8AygLP3MzWBu1K8EP5UK",
     "filename": "Etica e vergonha na cara - Mario Sergio Cortella.mobi",
     "group": "Livros e textos",
-    "format": "mobi"
+    "format": "mobi",
+    "title": "Ética e Vergonha na Cara!",
+    "author": "Mario Sergio Cortella e Clóvis de Barros Filho",
+    "description": "Uma conversa sobre ética, escolhas e responsabilidade no cotidiano."
   },
   {
     "id": "17WGswD59ZwAqnXQGqsssyWrbEh8wld26",
     "filename": "Por Que Fazemos O Que Fazemos_ - Mario Sergio Cortella.mobi",
     "group": "Livros e textos",
-    "format": "mobi"
+    "format": "mobi",
+    "title": "Por que fazemos o que fazemos?",
+    "author": "Mario Sergio Cortella",
+    "description": "Reflexões sobre motivação e sentido no trabalho e na vida."
   },
   {
     "id": "1n-CWf6faXW_3vam04I2H1SJ8U8m1SqdD",
     "filename": "Vôo Noturno – Antoine de Saint-Exupéry (revisado).doc",
     "group": "Livros e textos",
-    "format": "doc"
+    "format": "doc",
+    "title": "Voo Noturno",
+    "author": "Antoine de Saint-Exupéry",
+    "description": "Um romance sobre a aviação postal e os riscos das rotas noturnas."
   }
 ];
