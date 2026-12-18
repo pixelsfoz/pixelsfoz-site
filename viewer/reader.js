@@ -163,3 +163,15 @@ window.openLocalPixelsReader=async function(file){
  try{await openBlob(file,'pdf',file.name,gen);}
  catch(e){if(gen===generation)message('Não foi possível abrir este PDF. Verifique se o arquivo está íntegro.');}
 };
+
+
+
+window.openLocalPixelsComic=async function(file){
+ if(!file||!/\.(cbr|cbz)$/i.test(file.name)){alert('Selecione um CBR ou CBZ.');return;}
+ await cleanup();const gen=generation;
+ $('forget-local').hidden=true;$('reader-title').textContent=file.name;
+ $('reader-tools').hidden=true;$('fallback').hidden=true;
+ if(!dialog.open)dialog.showModal();message('Abrindo quadrinhos neste aparelho…');
+ try{await openBlob(file,'comic',file.name,gen);}
+ catch(e){if(gen===generation)message('Não foi possível abrir o arquivo. Verifique se está íntegro e sem senha.');}
+};
