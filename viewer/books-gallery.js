@@ -8,23 +8,54 @@ export async function mountBooks(grid,query=''){
  if(grid._booksMarker!==marker||!grid.isConnected)return;
  grid.replaceChildren();
  const intro=el('article','reference-box');intro.append(el('h3','','Biblioteca de Livros'),el('p','','Literatura, liderança, reflexões e mitologia em uma coleção pessoal. Escolha uma capa para consultar o livro.'));
- intro.append(el('p','archive-note','Para ler, selecione o PDF correspondente no aparelho na primeira visita. Ele será guardado apenas neste navegador quando houver espaço.'));
+ intro.append(el('p','archive-note','Leia PDF, EPUB, MOBI, CBR e CBZ nesta página. Os arquivos selecionados ficam somente neste navegador, quando houver espaço.'));
+ const add=el('button','read','Adicionar livros ao aparelho');
+ const picker=el('input');picker.type='file';picker.multiple=true;picker.accept='.pdf,.epub,.mobi,.cbr,.cbz';picker.hidden=true;
+ const notice=el('p','archive-note');notice.setAttribute('role','status');
+ add.onclick=()=>picker.click();
+ picker.onchange=async()=>{
+  const files=[...picker.files];let n=0,failed=0;
+  for(const file of files){
+   if(!/\.(pdf|epub|mobi|cbr|cbz)$/i.test(file.name)){failed++;continue;}
+   const key='import:'+file.name+':'+file.size+':'+file.lastModified;
+   try{await local(s=>s.put(file,key),'readwrite');n++;}catch{failed++;}
+  }
+  notice.textContent=n+' arquivo(s) guardado(s) neste navegador.'+(failed?' '+failed+' não puderam ser guardados.':'');
+  await mountBooks(grid,query);
+ };
+ intro.append(add,picker,notice);
  grid.append(intro);
  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  let count=0,lastGroup='';
+ for(const [key,file] of saved){
+  if(typeof key!=='string'||!key.startsWith('import:')||!file)continue;
+  const name=file.name.replace(/\.[^.]+$/,'');
+  if(query&&!normalize(name).includes(normalize(query)))continue;
+  if(lastGroup!=='Neste aparelho'){lastGroup='Neste aparelho';grid.append(el('h3','book-group-heading',lastGroup));}
+  count++;const card=el('article','card book-card');
+  const cover=el('button','book-cover');cover.setAttribute('aria-label','Ler '+name);
+  const art=el('span','local-book-cover');art.textContent=file.name.split('.').pop().toUpperCase()+' · '+name;
+  art.style.cssText='display:flex;align-items:center;justify-content:center;height:100%;padding:14px;color:#fff;background:linear-gradient(145deg,#1155c0,#152544 65%,#bd6e23);font-weight:800;overflow-wrap:anywhere';
+  cover.append(art);const read=el('button','read','Ler na página');
+  cover.onclick=read.onclick=()=>window.openAnyPixelsFile?.(file);
+  const remove=el('button','','Remover deste aparelho');
+  remove.onclick=async()=>{if(!confirm('Remover a cópia deste navegador?'))return;try{await local(s=>s.delete(key),'readwrite');await mountBooks(grid,query);}catch{remove.textContent='Não foi possível remover';}};
+  card.append(cover,el('strong','',name),el('small','',file.name.split('.').pop().toUpperCase()),read,remove);grid.append(card);
+ }
  books.forEach((book,i)=>{
   if(query&&!normalize(book.title+' '+book.author+' '+book.description).includes(normalize(query)))return;count++;const group=book.group||'Livros e textos';if(group!==lastGroup){lastGroup=group;grid.append(el('h3','book-group-heading',group));}
   const card=el('article','card book-card');
   const cover=el('button','book-cover');cover.setAttribute('aria-label','Abrir '+book.title);
   const img=el('img');img.src=book.cover;img.alt='Miniatura do PDF de '+book.title;cover.append(img);
   const title=el('strong','',book.title);const author=el('small','',book.author||'Texto de autoria não identificada');const desc=el('p','book-description',book.description);
-  const input=el('input');input.type='file';input.accept='.pdf,application/pdf';input.hidden=true;
-  const read=el('button','read',saved.get(i)?'Ler PDF local':'Selecionar PDF para ler');
-  const action=()=>{if(saved.get(i)&&window.openLocalPixelsReader)void window.openLocalPixelsReader(saved.get(i));else input.click();};
+  const input=el('input');input.type='file';input.accept='.pdf,.epub,.mobi,.cbr,.cbz';input.hidden=true;
+  const read=el('button','read',saved.get(i)?'Ler na página':'Selecionar arquivo para ler');
+  const action=()=>{if(saved.get(i)&&window.openAnyPixelsFile)void window.openAnyPixelsFile(saved.get(i));else input.click();};
   cover.onclick=read.onclick=action;
-  input.onchange=async()=>{const file=input.files[0];if(!file)return;input.value='';if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf'){status.textContent='Selecione um PDF.';return;}saved.set(i,file);read.textContent='Ler PDF local';try{await local(s=>s.put(file,i),'readwrite');status.textContent='PDF guardado neste navegador.';}catch{status.textContent='PDF disponível nesta sessão. Não foi possível guardá-lo.';}if(window.openLocalPixelsReader)await window.openLocalPixelsReader(file);else status.textContent='Leitor indisponível. Tente novamente.';};
+  input.onchange=async()=>{const file=input.files[0];if(!file)return;input.value='';if(!/\.(pdf|epub|mobi|cbr|cbz)$/i.test(file.name)){status.textContent='Formato não suportado.';return;}saved.set(i,file);read.textContent='Ler na página';try{await local(s=>s.put(file,i),'readwrite');status.textContent='Arquivo guardado neste navegador.';}catch{status.textContent='Arquivo disponível nesta sessão. Não foi possível guardá-lo.';}if(window.openAnyPixelsFile)await window.openAnyPixelsFile(file);else status.textContent='Leitor indisponível. Tente novamente.';};
   const status=el('small','book-status');status.setAttribute('role','status');
   card.append(cover,title,author,desc);if(book.note)card.append(el('small','book-note',book.note));card.append(read,input,status);grid.append(card);
  });
  const counter=document.getElementById('count');if(counter)counter.textContent=count+' livros e textos';
 }
+
