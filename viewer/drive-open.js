@@ -1,29 +1,32 @@
 import './format-reader.js';
-import { driveBooks } from './drive-catalog.js';
 
-export async function openDriveBook(item, status) {
- if(!driveBooks.some(b=>b.id===item.id))return;
- const preview=()=>window.openPixelsReader?.(item.id,item.filename,'pdf');
- if(item.format==='doc'||item.format==='docx'){preview();return;}
- if(status)status.textContent='Carregando do Drive…';
- try{
-  const response=await fetch('/api/drive/'+encodeURIComponent(item.id),{signal:AbortSignal.timeout(90000)});
-  if(!response.ok)throw Error('Drive indisponível');
-  const blob=await response.blob();
-  if(!blob.size)throw Error('Arquivo vazio');
-  if(item.format==='pdf'){
-   const head=await blob.slice(0,1024).text();
-   if(!head.includes('%PDF-'))throw Error('PDF não reconhecido');
-  }
-  if(!window.openAnyPixelsFile)throw Error('Leitor indisponível');
-  await window.openAnyPixelsFile(new File([blob],item.filename,{type:blob.type}));
-  if(status)status.textContent='';
- }catch{
-  if(item.format==='pdf'){
-   if(status)status.textContent='Abrindo prévia do Google Drive.';
-   preview();
-  }else if(status){
-   status.textContent='Não foi possível obter o arquivo do Drive. Verifique o acesso de leitura ou tente novamente.';
-  }
- }
+let panel, heading, frame, warning, picker;
+function setup(){
+ if(panel)return;
+ panel=document.createElement('dialog');panel.setAttribute('aria-label','Leitura do Drive');
+ panel.style.cssText='width:min(1100px,98vw);height:94dvh;max-width:98vw;max-height:94dvh;padding:0;background:#0e1b3f;color:white;border:1px solid #41618e;border-radius:12px;overflow:hidden';
+ const box=document.createElement('div');box.style.cssText='display:flex;flex-direction:column;height:100%';
+ const bar=document.createElement('div');bar.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px';
+ heading=document.createElement('strong');heading.style.cssText='flex:1;overflow-wrap:anywhere';
+ picker=document.createElement('input');picker.type='file';picker.accept='.pdf,.epub,.mobi,.cbr,.cbz';picker.hidden=true;
+ const select=document.createElement('button');select.textContent='Selecionar arquivo';select.onclick=()=>picker.click();
+ const close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>panel.close();
+ bar.append(heading,select,close,picker);
+ warning=document.createElement('p');warning.style.cssText='padding:0 14px;color:#f9a232';
+ frame=document.createElement('iframe');frame.title='Prévia do Google Drive';frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.style.cssText='width:100%;flex:1;border:0;background:white';
+ box.append(bar,warning,frame);panel.append(box);document.body.append(panel);
+ picker.onchange=async()=>{const file=picker.files[0];picker.value='';if(!file)return;panel.close();await window.openAnyPixelsFile?.(file);};
+ panel.addEventListener('close',()=>{frame.removeAttribute('src');});
+}
+export async function openDriveBook(item,status){
+ if(!/^[A-Za-z0-9_-]{20,100}$/.test(item.id))return;
+ setup();heading.textContent=item.title||item.filename;
+ const invalid=!!item.invalidPdf;
+ warning.hidden=!invalid;
+ warning.textContent=invalid?'O arquivo do Drive está sem estrutura PDF reconhecível. Substitua-o por uma cópia válida ou selecione outra cópia para ler.':'';
+ frame.hidden=invalid;
+ if(!invalid)frame.src='https://drive.google.com/file/d/'+encodeURIComponent(item.id)+'/preview';
+ else frame.removeAttribute('src');
+ if(status)status.textContent='';
+ if(!panel.open)panel.showModal();
 }
