@@ -89,7 +89,7 @@ function render(){
  const g=catalog[current],q=norm($('q').value.trim());let total=0;
  if(g.books){
    $('count').textContent='Biblioteca de livros';
-   import('./viewer/books-gallery.js?v=2').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
+   import('./viewer/books-gallery.js?v=3').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
  }
  if(g.personal){
    $('count').textContent='Acervo pessoal · escolha pela capa';
@@ -117,4 +117,4 @@ function route(){
 }
 $('back-albums').onclick=()=>{location.hash='';};$('q').oninput=render;
 window.addEventListener('hashchange',route);albums();route();
-</script><script type="module" src="viewer/reader.js?v=7"></script></body></html>
+</script><script type="module" src="viewer/reader.js?v=8"></script><script type="module" src="viewer/format-reader.js?v=1"></script></body></html>
