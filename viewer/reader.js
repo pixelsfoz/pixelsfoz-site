@@ -153,3 +153,13 @@ $('fit').onclick=()=>{zoom=1;draw();};
 document.addEventListener('keydown',e=>{if(!dialog.open||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){e.preventDefault();go(page+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(page-1);}});
 window.addEventListener('resize',()=>{if(dialog.open&&total){clearTimeout(resizeTimer);resizeTimer=setTimeout(draw,220);}});
 window.openPixelsReader=open;
+
+window.openLocalPixelsReader=async function(file){
+ if(!file||!(/\.pdf$/i.test(file.name)||file.type==='application/pdf')){alert('Selecione um PDF.');return;}
+ await cleanup();const gen=generation;
+ $('forget-local').hidden=true;$('reader-title').textContent=file.name;
+ $('reader-tools').hidden=true;$('fallback').hidden=true;
+ if(!dialog.open)dialog.showModal();message('Abrindo PDF neste aparelho…');
+ try{await openBlob(file,'pdf',file.name,gen);}
+ catch(e){if(gen===generation)message('Não foi possível abrir este PDF. Verifique se o arquivo está íntegro.');}
+};
