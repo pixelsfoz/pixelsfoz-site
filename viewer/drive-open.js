@@ -10,6 +10,7 @@ function setup(){
  heading=document.createElement('strong');heading.style.cssText='flex:1;overflow-wrap:anywhere';
  picker=document.createElement('input');picker.type='file';picker.accept='.pdf,.epub,.mobi,.cbr,.cbz';picker.hidden=true;
  const select=document.createElement('button');select.textContent='Selecionar arquivo';select.onclick=()=>picker.click();
+ select.textContent='Selecionar arquivo para ler';
  const close=document.createElement('button');close.textContent='Fechar';close.onclick=()=>panel.close();
  bar.append(heading,select,close,picker);
  warning=document.createElement('p');warning.style.cssText='padding:0 14px;color:#f9a232';
@@ -22,10 +23,11 @@ export async function openDriveBook(item,status){
  if(!/^[A-Za-z0-9_-]{20,100}$/.test(item.id))return;
  setup();heading.textContent=item.title||item.filename;
  const invalid=!!item.invalidPdf;
- warning.hidden=!invalid;
- warning.textContent=invalid?'O arquivo do Drive está sem estrutura PDF reconhecível. Substitua-o por uma cópia válida ou selecione outra cópia para ler.':'';
- frame.hidden=invalid;
- if(!invalid)frame.src='https://drive.google.com/file/d/'+encodeURIComponent(item.id)+'/preview';
+ const localOnly=['epub','mobi','cbr','cbz'].includes(item.format);
+ warning.hidden=!invalid&&!localOnly;
+ warning.textContent=invalid?'O arquivo do Drive está sem estrutura PDF reconhecível. Substitua-o por uma cópia válida ou selecione outra cópia para ler.':localOnly?'O Google Drive pode não exibir este formato. Selecione o arquivo no aparelho ou no Drive, caso ele apareça no seletor, para ler aqui no leitor Pixels.':'';
+ frame.hidden=invalid||localOnly;
+ if(!invalid&&!localOnly)frame.src='https://drive.google.com/file/d/'+encodeURIComponent(item.id)+'/preview';
  else frame.removeAttribute('src');
  if(status)status.textContent='';
  if(!panel.open)panel.showModal();
