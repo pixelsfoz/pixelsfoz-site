@@ -4,12 +4,19 @@ const books=[{"title":"Como se tornar um líder servidor","author":"James C. Hun
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('pixels-books-local-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 async function local(action,mode='readonly'){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction('files',mode),r=action(t.objectStore('files'));let value;r.onsuccess=()=>value=r.result;t.oncomplete=()=>{d.close();resolve(value);};t.onerror=()=>{d.close();reject(t.error);};t.onabort=()=>{d.close();reject(t.error);};});}
-export async function mountBooks(grid,query=''){
+const normalize=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function isTolkien(...values){
+ const s=normalize(values.join(' '));
+ return /tolkien|senhor dos aneis|\bhobbit\b|silmarillion|filhos de hurin|contos inacabados|mestre gil de ham|tom bombadil|roverandom/.test(s);
+}
+export async function mountBooks(grid,query='',collection='general'){
+ const tolkien=collection==='tolkien';
  const marker=Symbol();grid._booksMarker=marker;
  let saved=new Map();try{saved=new Map(await local(s=>s.getAllKeys()).then(async keys=>Promise.all(keys.map(async k=>[k,await local(s=>s.get(k))]))));}catch{}
  if(grid._booksMarker!==marker||!grid.isConnected)return;
  grid.replaceChildren();
- const intro=el('article','reference-box');intro.append(el('h3','','Biblioteca de Livros'),el('p','','Literatura, liderança, reflexões e mitologia em uma coleção pessoal. Escolha uma capa para consultar o livro.'));
+ const intro=el('article','reference-box');intro.append(el('h3','',tolkien?'Coleção de Tolkien':'Biblioteca de Livros'),el('p','',tolkien?'O Senhor dos Anéis e outras obras de J. R. R. Tolkien.':'Livros variados da biblioteca Pixels. Escolha uma capa para consultar o livro.'));
+ if(!tolkien){const link=el('a','read','Abrir coleção O Senhor dos Anéis →');link.href='senhor-dos-aneis.html';intro.append(link);}
  intro.append(el('p','archive-note','Escolha uma capa para ler do Google Drive nesta página. Também é possível adicionar arquivos locais PDF, EPUB, MOBI, CBR e CBZ.'));
  const add=el('button','read','Adicionar livros ao aparelho');
  const picker=el('input');picker.type='file';picker.multiple=true;picker.accept='.pdf,.epub,.mobi,.cbr,.cbz';picker.hidden=true;
@@ -23,7 +30,7 @@ export async function mountBooks(grid,query=''){
    try{await local(s=>s.put(file,key),'readwrite');n++;}catch{failed++;}
   }
   notice.textContent=n+' arquivo(s) guardado(s) neste navegador.'+(failed?' '+failed+' não puderam ser guardados.':'');
-  await mountBooks(grid,query);
+  await mountBooks(grid,query,collection);
  };
  intro.append(add,picker,notice);
  grid.append(intro);
@@ -32,6 +39,7 @@ export async function mountBooks(grid,query=''){
  for(const [key,file] of saved){
   if(typeof key!=='string'||!key.startsWith('import:')||!file)continue;
   const name=file.name.replace(/\.[^.]+$/,'');
+  if(isTolkien(name)!==tolkien)continue;
   if(query&&!normalize(name).includes(normalize(query)))continue;
   if(lastGroup!=='Neste aparelho'){lastGroup='Neste aparelho';grid.append(el('h3','book-group-heading',lastGroup));}
   count++;const card=el('article','card book-card');
@@ -41,12 +49,13 @@ export async function mountBooks(grid,query=''){
   cover.append(art);const read=el('button','read','Ler na página');
   cover.onclick=read.onclick=()=>window.openAnyPixelsFile?.(file);
   const remove=el('button','','Remover deste aparelho');
-  remove.onclick=async()=>{if(!confirm('Remover a cópia deste navegador?'))return;try{await local(s=>s.delete(key),'readwrite');await mountBooks(grid,query);}catch{remove.textContent='Não foi possível remover';}};
+  remove.onclick=async()=>{if(!confirm('Remover a cópia deste navegador?'))return;try{await local(s=>s.delete(key),'readwrite');await mountBooks(grid,query,collection);}catch{remove.textContent='Não foi possível remover';}};
   card.append(cover,el('strong','',name),el('small','',file.name.split('.').pop().toUpperCase()),read,remove);grid.append(card);
  }
  for(const item of driveBooks){
   const original=books[item.index];
   const book=original||{title:item.title||item.filename.replace(/\.[^.]+$/,''),author:item.author||'',description:item.description||'Livro disponível na biblioteca do Drive.',group:item.group};
+  if(isTolkien(item.group,item.filename,book.title,book.author)!==tolkien)continue;
   if(query&&!normalize(book.title+' '+book.author+' '+book.description).includes(normalize(query)))continue;
   count++;const group=item.group||'Livros e textos';
   if(group!==lastGroup){lastGroup=group;grid.append(el('h3','book-group-heading',group));}
@@ -62,5 +71,5 @@ export async function mountBooks(grid,query=''){
   cover.onclick=read.onclick=action;
   if(item.invalidPdf)card.append(cover,title,author,desc,el('small','book-note','PDF precisa ser substituído'));else card.append(cover,title,author,desc);card.append(read,status);grid.append(card);
  }
- const counter=document.getElementById('count');if(counter)counter.textContent=count+' livros e textos';
+ const counter=document.getElementById('count');if(counter)counter.textContent=count+(tolkien?' obras de Tolkien':' livros e textos');
 }
