@@ -1,0 +1,32 @@
+/* Navegação compartilhada da Pixels */
+.pxh,.pxh-footer{font-family:system-ui,-apple-system,sans-serif;box-sizing:border-box;color:#eaf3ff}
+.pxh *,.pxh-footer *{box-sizing:border-box}
+[data-pxh-legacy]{display:none!important}
+.pxh{position:relative;z-index:1000;background:#0a1733;border-bottom:3px solid #0093e5;box-shadow:0 3px 0 #112a50}
+.pxh-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.pxh-inner{max-width:1440px;margin:auto;padding:10px clamp(12px,3vw,32px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pxh-brand{display:flex;align-items:center;gap:9px;text-decoration:none!important;color:#fff!important;font-weight:900;line-height:1.08;letter-spacing:.04em}
+.pxh-brand img{display:block;width:54px;height:54px;object-fit:contain}
+.pxh-brand span{font-size:1.2rem}.pxh-brand small{display:block;font-size:.65rem;color:#f9a232;letter-spacing:.08em}
+.pxh-quick{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.pxh-quick a,.pxh-menu summary,.pxh-menu nav a,.pxh-footer a{font:700 .9rem/1.3 system-ui,sans-serif;text-decoration:none!important;color:#eaf3ff!important}
+.pxh-quick a,.pxh-menu summary{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;min-height:42px;border:1px solid #345582;border-radius:8px;background:#132848;cursor:pointer}
+.pxh-quick a:hover,.pxh-menu summary:hover,.pxh-menu nav a:hover,.pxh-footer a:hover{background:#1c4070;color:#fff!important}
+.pxh-icon{width:18px;height:18px;fill:currentColor;shape-rendering:crispEdges;color:#f9a232;flex:none}
+.pxh-menu{position:relative;margin:0}.pxh-menu summary{list-style:none;background:#1155c0;border-color:#3983da}.pxh-menu summary::-webkit-details-marker{display:none}
+.pxh-menu nav{position:absolute;right:0;top:calc(100% + 8px);width:min(620px,90vw);max-height:70dvh;overflow:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:16px;border:1px solid #3b6092;background:#0a1733;border-radius:10px;box-shadow:0 12px 28px #0008}
+.pxh-menu nav section{display:flex;flex-direction:column;gap:4px}.pxh-menu nav strong{color:#f9a232;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;padding:5px}
+.pxh-menu nav a{display:block;padding:8px;border-radius:6px;background:#122644;font-weight:600}
+.pxh a:focus-visible,.pxh summary:focus-visible,.pxh-footer a:focus-visible{outline:3px solid #f9a232;outline-offset:2px}
+.pxh-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px clamp(14px,4vw,40px);border-top:3px solid #0093e5;background:#0a1733}
+.pxh-footer strong,.pxh-footer span{display:block}.pxh-footer strong{color:#f9a232}.pxh-footer span{color:#b8c7e0;font-size:.9rem}
+.pxh-footer nav{display:flex;gap:7px;flex-wrap:wrap}.pxh-footer a{background:#132848;padding:8px 11px;border:1px solid #345582;border-radius:7px}
+@media(max-width:650px){.pxh-inner{gap:8px}.pxh-brand{margin-right:auto}.pxh-brand img{width:42px;height:42px}.pxh-quick{order:3;margin:0;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.pxh-quick a{flex-direction:column;padding:7px 3px;font-size:.75rem;gap:3px;min-height:44px}.pxh-menu nav{grid-template-columns:repeat(2,minmax(0,1fr));width:min(92vw,420px)}}
+/* Biblioteca retrô */
+.pxh-archive-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,280px);align-items:center;column-gap:20px;padding:clamp(18px,4vw,36px)!important;border:2px solid #2860a4!important;border-bottom:5px solid #f9a232!important;border-radius:12px;background:linear-gradient(135deg,#102650,#0b1834 68%,#193a6d);overflow:hidden;box-shadow:0 5px 0 #050d20}
+.pxh-archive-hero h1{color:#f9a232!important;text-shadow:2px 3px #071127;letter-spacing:-.025em!important}
+.pxh-archive-hero .pxh-hero-copy{grid-column:1;grid-row:1}
+.pxh-archive-hero .pxh-shelf{grid-column:2;grid-row:1;width:100%;height:auto;image-rendering:pixelated}
+.pxh-archive-hero .eyebrow{color:#6fcaff!important}
+.pxh-archive-hero p{color:#d2e1f5!important}
+@media(max-width:540px){.pxh-archive-hero{grid-template-columns:1fr 94px;gap:8px;padding:14px!important}.pxh-archive-hero h1{font-size:1.65rem!important}}
