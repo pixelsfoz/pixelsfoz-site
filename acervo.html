@@ -97,7 +97,7 @@ function render(){
  const g=catalog[current],q=norm($('q').value.trim());let total=0;
  if(g.manga){
    $('count').textContent='Acervo de mangás';
-   import('./viewer/manga-gallery.js?v=2').then(m=>{if(grid.isConnected)m.mountManga(grid,g.manga,q);}).catch(()=>{grid.textContent='Não foi possível abrir o álbum. Atualize a página.';});return;
+   import('./viewer/manga-gallery.js?v=3').then(m=>{if(grid.isConnected)m.mountManga(grid,g.manga,q);}).catch(()=>{grid.textContent='Não foi possível abrir o álbum. Atualize a página.';});return;
  }
  if(g.books){
    $('count').textContent='Biblioteca de livros';
