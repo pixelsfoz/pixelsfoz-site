@@ -55,7 +55,7 @@ body{background:radial-gradient(ellipse at top right,#34462e,#15291f 35%,#0b1815
 </dialog>
 <script type="module" src="viewer/reader.js?v=10"></script>
 <script type="module">
-import {mountBooks} from './viewer/books-gallery.js?v=8';
+import {mountBooks} from './viewer/books-separated.js?v=1';
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 const render=()=>mountBooks(grid,q.value.trim(),'tolkien').catch(()=>{grid.textContent='Não foi possível carregar a coleção.';});
 q.addEventListener('input',render);render();
