@@ -89,7 +89,7 @@ function albums(){
   const title=document.createElement('strong');title.textContent=g.name;
   const count=document.createElement('small');count.textContent=g.books?'Biblioteca · 19 títulos':g.personal?'Acervo pessoal · 8 volumes':g.manga?g.count+(g.count===1?' volume':' arquivos'):g.files.length+(i===3?' capítulos':' revistas');
   const enter=document.createElement('span');enter.className='enter';enter.textContent=g.books?'Explorar livros →':g.personal?'Abrir álbum →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
-  info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
+  info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(g.manga==='solo'){location.assign('solo-leveling.html');return;}if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
  });
 }
 function render(){
@@ -120,6 +120,7 @@ function render(){
 }
 function route(){
  const key=new URLSearchParams(location.hash.slice(1)).get('album');const index=keys.indexOf(key);
+ if(key==='solo-leveling'){location.replace('solo-leveling.html');return;}
  if(index===3){location.replace('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}
  const next=index>=0&&index<catalog.length?index:-1;
  if(next===current&&next>=0)return;
