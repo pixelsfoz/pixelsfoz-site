@@ -1,10 +1,13 @@
-import {manga} from './manga-catalog.js';
-import './format-reader.js';
+import {manga} from './manga-catalog.js?v=2';
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
-function db(){return new Promise((resolve,reject)=>{const r=indexedDB.open('pixels-manga-local-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function localFile(key,value){const d=await db();return new Promise((resolve,reject)=>{const tx=d.transaction('files',value?'readwrite':'readonly');const r=value?tx.objectStore('files').put(value,key):tx.objectStore('files').get(key);let result;r.onsuccess=()=>result=r.result;tx.oncomplete=()=>{d.close();resolve(result)};tx.onerror=()=>{d.close();reject(tx.error)}})}
-function choose(key,item){const dialog=make('dialog');dialog.setAttribute('aria-label','Selecionar arquivo do mangá');dialog.style.cssText='max-width: min(92vw,460px);border:1px solid #55b9ff;border-radius:16px;background:#101a39;color:white;padding:22px;z-index:9999';const title=make('h2',item.name.replace(/\.[^.]+$/,''));const p=make('p','Selecione o arquivo correspondente no seu dispositivo ou no Google Drive pelo seletor do aparelho. Ele será aberto neste leitor.');const input=make('input');input.type='file';input.accept='.pdf,.epub,.mobi,.cbr,.cbz';input.hidden=true;const label=make('label');const check=make('input');check.type='checkbox';check.checked=true;label.append(check,document.createTextNode(' Lembrar neste navegador'));const pick=make('button','Selecionar arquivo');pick.className='read';pick.onclick=()=>input.click();const cancel=make('button','Cancelar');cancel.style.cssText='margin:8px;padding:8px;color:inherit;background:transparent;border:1px solid #65759a;border-radius:8px';cancel.onclick=()=>dialog.close();const err=make('p');input.onchange=async()=>{const f=input.files[0];if(!f)return;if(!/\.(pdf|epub|mobi|cbr|cbz)$/i.test(f.name)){err.textContent='Formato não suportado.';return}if(check.checked){try{await localFile(key,f)}catch{err.textContent='Não foi possível guardar a cópia local.';}}dialog.close();await window.openAnyPixelsFile(f)};dialog.append(title,p,label,make('br'),pick,cancel,input,err);document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal()}
-async function open(key,item){try{const f=await localFile(key);if(f){await window.openAnyPixelsFile(f);return}}catch{}choose(key,item)}
+function open(item){
+ const d=make('dialog');d.setAttribute('aria-label','Leitura do capítulo');
+ d.style.cssText='width:min(92vw,460px);border:1px solid #55b9ff;border-radius:16px;background:#101a39;color:white;padding:22px';
+ const title=make('h2',item.name.replace(/\.[^.]+$/,''));
+ const status=make('p','Este arquivo está no Google Drive em um formato sem prévia integrada. Para leitura direta nesta página, é necessária uma versão PDF com prévia habilitada no Drive.');
+ const close=make('button','Fechar','read');close.onclick=()=>d.close();
+ d.append(title,status,close);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+}
 export function mountManga(grid,key,q=''){
  const data=manga[key];if(!data)return;
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -13,6 +16,19 @@ export function mountManga(grid,key,q=''){
  const info=make('div');info.append(make('h2',data.title),make('p',data.description));intro.append(info);grid.append(intro);
  if(!data.files.length){const p=make('p','A pasta ainda não contém arquivos para leitura.');p.style.gridColumn='1/-1';grid.append(p);return}
  const results=data.files.filter(f=>norm(data.title+' '+f.name).includes(norm(q)));
- for(const f of results){const card=make('article',null,'card');const cover=make('button',null,'cover');cover.setAttribute('aria-label','Ler '+f.name);if(key==='toy-story'&&data.cover){cover.style.cssText='background-size:cover;background-position:center';cover.style.backgroundImage='url('+data.cover+')'}else{cover.textContent=String(f.number).padStart(2,'0');cover.style.cssText='display:grid;place-items:center;background:linear-gradient(145deg,#1155c0,#18264a);color:#fff;font-size:clamp(24px,5vw,48px);font-weight:bold'}const title=make('strong',f.name.replace(/\.[^.]+$/,''));const btn=make('button','Ler no site','read');const action=()=>open(key+':'+f.number,f);cover.onclick=action;btn.onclick=action;card.append(cover,title,btn);grid.append(card)}
+ const groups=new Map();
+ for(const f of results){
+  const card=make('article',null,'card'),cover=make('button',null,'cover');cover.setAttribute('aria-label','Ler '+f.name);
+  cover.style.cssText='display:grid;place-items:center;overflow:hidden;background:#18264a;color:white;font-size:32px;font-weight:bold';
+  const img=make('img');img.alt='';img.style.cssText='width:100%;height:100%;object-fit:cover';img.loading='lazy';
+  if(key==='toy-story'&&data.cover){img.src=data.cover;cover.append(img)}
+  else if(Number.isInteger(f.thumbGroup)){
+   cover.textContent=String(f.number).padStart(2,'0');
+   if(!groups.has(f.thumbGroup))groups.set(f.thumbGroup,import('./manga-thumbs-'+f.thumbGroup+'.js?v=1').then(m=>m.default).catch(()=>({})));
+   groups.get(f.thumbGroup).then(thumbs=>{if(thumbs[f.number]){img.src=thumbs[f.number];cover.replaceChildren(img)}});
+  }
+  const title=make('strong',f.name.replace(/\.[^.]+$/,'')),btn=make('button','Ler no site','read');
+  const action=()=>open(f);cover.onclick=action;btn.onclick=action;card.append(cover,title,btn);grid.append(card);
+ }
  const count=document.getElementById('count');if(count)count.textContent=results.length+' de '+data.files.length+' arquivos';
 }
