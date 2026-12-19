@@ -1,3 +1,4 @@
+import {apothecaryCovers} from './apothecary-covers.js';
 import {apothecaryFiles} from './apothecary-catalog.js';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
@@ -17,7 +18,7 @@ export function mountApothecaryDrive(grid,query=''){
    grid.append(el('h3','book-group-heading',volume?'Volume '+String(volume).padStart(2,'0'):'PDF sem volume identificado'));
    list.forEach((f,i)=>{
     count++;const card=el('article','card book-card');const cover=el('button','book-cover');cover.setAttribute('aria-label','Ler '+f.name);
-    const img=el('img');img.alt='';img.loading='lazy';img.src='https://drive.google.com/thumbnail?id='+encodeURIComponent(f.id)+'&sz=w400';
+    const img=el('img');img.alt='';img.loading='lazy';img.src=apothecaryCovers[f.id]||'https://drive.google.com/thumbnail?id='+encodeURIComponent(f.id)+'&sz=w400';
     img.onerror=()=>{cover.replaceChildren(el('span','personal-placeholder',volume?String(volume).padStart(2,'0'):'PDF'));};cover.append(img);
     const title=el('strong','',volume?'Volume '+String(volume).padStart(2,'0')+(list.length>1?' · Versão '+(i+1):''):'Diários de uma Apotecária');
     const filename=el('small','personal-filename',f.name);
