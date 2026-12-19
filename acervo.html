@@ -109,7 +109,7 @@ function render(){
  }
  if(g.personal){
    $('count').textContent='Acervo pessoal · escolha pela capa';
-   import('./viewer/personal-album.js?v=1').then(m=>m.mountPersonalAlbum(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
+   import('./viewer/personal-album.js?v=2').then(m=>m.mountPersonalAlbum(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
  }
  g.files.forEach((f,j)=>{
   if(!norm(g.name+' '+f.name).includes(q))return;total++;
@@ -135,4 +135,4 @@ function route(){
 }
 $('back-albums').onclick=()=>{location.hash='';};$('q').oninput=render;
 window.addEventListener('hashchange',route);albums();route();
-</script><script type="module" src="viewer/reader.js?v=8"></script></body></html>
+</script><script type="module" src="viewer/reader.js?v=9"></script></body></html>
