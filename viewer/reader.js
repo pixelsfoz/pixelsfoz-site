@@ -161,7 +161,16 @@ window.openLocalPixelsReader=async function(file){
  $('reader-tools').hidden=true;$('fallback').hidden=true;
  if(!dialog.open)dialog.showModal();message('Abrindo PDF neste aparelho…');
  try{await openBlob(file,'pdf',file.name,gen);}
- catch(e){if(gen===generation)message('Não foi possível abrir este PDF. Verifique se o arquivo está íntegro.');}
+ catch(e){
+  if(gen!==generation)return;
+  clearImage();stage.replaceChildren();$('reader-tools').hidden=true;
+  try{
+   imageURL=URL.createObjectURL(new Blob([file],{type:'application/pdf'}));
+   const link=document.createElement('a');link.href=imageURL;link.target='_blank';link.rel='noopener';link.textContent='Abrir PDF em nova aba';link.style.cssText='display:block;padding:10px;color:#85d4ff';
+   const frame=document.createElement('iframe');frame.title='Visualizador nativo de PDF';frame.src=imageURL;stage.append(link,frame);
+   message('O leitor integrado não conseguiu renderizar. Use a prévia nativa ou abra o PDF em outra aba.');
+  }catch{message('Não foi possível abrir este PDF. Verifique se o arquivo está íntegro.');}
+ }
 };
 
 
