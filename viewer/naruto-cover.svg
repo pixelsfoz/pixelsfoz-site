@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 340" role="img" aria-label="Miniatura temática de Naruto">
+<defs><linearGradient id="bg" x2="0.3" y2="1"><stop stop-color="#13192e"/><stop offset=".55" stop-color="#a23b19"/><stop offset="1" stop-color="#ff9b24"/></linearGradient><linearGradient id="metal" x2=".1" y2="1"><stop stop-color="#e6eff7"/><stop offset=".45" stop-color="#899baa"/><stop offset=".7" stop-color="#cbd5df"/><stop offset="1" stop-color="#68798c"/></linearGradient></defs>
+<rect width="240" height="340" rx="12" fill="url(#bg)"/>
+<circle cx="171" cy="91" r="58" fill="#ffb247" opacity=".78"/>
+<g fill="none" stroke="#ffd68c" opacity=".52"><circle cx="171" cy="91" r="68"/><circle cx="171" cy="91" r="76"/><path d="M0 55L78 24M0 70L99 31M0 89L82 51M131 20L224 3"/></g>
+<path d="M0 170L32 132 51 145 79 115 113 151 148 130 180 151 212 121 240 147V225H0Z" fill="#462b31"/>
+<g fill="#1c2336"><path d="M0 192h25v-26h16v26h9v-42h20v42h13v-27h24v27h15v-37h18v37h12v-24h25v24h10v-38h22v38h10v-27h21v54H0Z"/><path d="M24 166l9-10 10 10zm23-16l13-13 13 13zm72 5l12-12 12 12zm65-1l14-14 14 14z"/></g>
+<path d="M-8 210Q120 181 248 209L246 264Q116 240 -6 267Z" fill="#11182c" stroke="#303c59" stroke-width="4"/>
+<g transform="rotate(-7 120 226)"><rect x="45" y="195" width="150" height="61" rx="13" fill="url(#metal)" stroke="#56697d" stroke-width="3"/>
+<g fill="#506175"><circle cx="55" cy="207" r="3"/><circle cx="55" cy="225" r="3"/><circle cx="55" cy="244" r="3"/><circle cx="185" cy="207" r="3"/><circle cx="185" cy="225" r="3"/><circle cx="185" cy="244" r="3"/></g>
+<path d="M94 238l12-24 15-9 16 7 7 13-6 13-13 5-13-4-5-9 4-10 10-3 8 5 1 7-5 5-6-1-2-5m-23 10H80l17-15m43-13 12-7" fill="none" stroke="#334457" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="120" y="302" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="34" letter-spacing="3" fill="#fff1cc" stroke="#742b16" stroke-width=".7">NARUTO</text>
+<text x="120" y="323" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#2c1922">ACERVO PIXELS</text>
+</svg>
