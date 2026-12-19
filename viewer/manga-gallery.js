@@ -3,6 +3,14 @@ const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textCont
 function open(item){
  const d=make('dialog');d.setAttribute('aria-label','Leitura do capítulo');
  d.style.cssText='width:min(92vw,460px);border:1px solid #55b9ff;border-radius:16px;background:#101a39;color:white;padding:22px';
+ if(item.format==='pdf'&&/^[A-Za-z0-9_-]{20,100}$/.test(item.id||'')){
+  d.style.cssText='width:min(1100px,98vw);height:94dvh;max-height:94dvh;padding:0;border:1px solid #55b9ff;border-radius:12px;background:#101a39;color:white;overflow:hidden';
+  const box=make('div');box.style.cssText='display:flex;flex-direction:column;height:100%';
+  const bar=make('div');bar.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px;gap:10px';
+  const title=make('strong',item.name.replace(/\.[^.]+$/,'')),close=make('button','Fechar','read');close.onclick=()=>d.close();bar.append(title,close);
+  const frame=make('iframe');frame.title='Leitura do capítulo';frame.src='https://drive.google.com/file/d/'+encodeURIComponent(item.id)+'/preview';frame.style.cssText='width:100%;flex:1;border:0;background:white';
+  box.append(bar,frame);d.append(box);document.body.append(d);d.onclose=()=>d.remove();d.showModal();return;
+ }
  const title=make('h2',item.name.replace(/\.[^.]+$/,''));
  const status=make('p','Este arquivo está no Google Drive em um formato sem prévia integrada. Para leitura direta nesta página, é necessária uma versão PDF com prévia habilitada no Drive.');
  const close=make('button','Fechar','read');close.onclick=()=>d.close();
@@ -27,7 +35,7 @@ export function mountManga(grid,key,q=''){
    if(!groups.has(f.thumbGroup))groups.set(f.thumbGroup,import('./manga-thumbs-'+f.thumbGroup+'.js?v=1').then(m=>m.default).catch(()=>({})));
    groups.get(f.thumbGroup).then(thumbs=>{if(thumbs[f.number]){img.src=thumbs[f.number];cover.replaceChildren(img)}});
   }
-  const title=make('strong',f.name.replace(/\.[^.]+$/,'')),btn=make('button','Ler no site','read');
+  const title=make('strong',f.name.replace(/\.[^.]+$/,'')),btn=make('button',f.format==='pdf'?'Ler no site':'Ver disponibilidade','read');
   const action=()=>open(f);cover.onclick=action;btn.onclick=action;card.append(cover,title,btn);grid.append(card);
  }
  const count=document.getElementById('count');if(count)count.textContent=results.length+' de '+data.files.length+' arquivos';
