@@ -108,8 +108,8 @@ function render(){
    import('./viewer/books-gallery.js?v=7').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
  }
  if(g.personal){
-   $('count').textContent='Acervo pessoal · escolha pela capa';
-   import('./viewer/personal-album.js?v=2').then(m=>m.mountPersonalAlbum(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
+   $('count').textContent='Google Drive · 15 PDFs';
+   import('./viewer/apothecary-drive.js?v=1').then(m=>m.mountApothecaryDrive(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
  }
  g.files.forEach((f,j)=>{
   if(!norm(g.name+' '+f.name).includes(q))return;total++;
