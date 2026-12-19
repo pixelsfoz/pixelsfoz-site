@@ -1,6 +1,8 @@
+import {openDriveComic} from './drive-comic.js?v=1';
 import {manga} from './manga-catalog.js?v=2';
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 function open(item){
+ if(item.format==='cbz'||item.format==='cbr'){openDriveComic(item);return;}
  const d=make('dialog');d.setAttribute('aria-label','Leitura do capítulo');
  d.style.cssText='width:min(92vw,460px);border:1px solid #55b9ff;border-radius:16px;background:#101a39;color:white;padding:22px';
  if(item.format==='pdf'&&/^[A-Za-z0-9_-]{20,100}$/.test(item.id||'')){
@@ -35,7 +37,7 @@ export function mountManga(grid,key,q=''){
    if(!groups.has(f.thumbGroup))groups.set(f.thumbGroup,import('./manga-thumbs-'+f.thumbGroup+'.js?v=2').then(m=>m.default).catch(()=>({})));
    groups.get(f.thumbGroup).then(thumbs=>{if(thumbs[f.number]){img.src=thumbs[f.number];cover.replaceChildren(img)}});
   }
-  const title=make('strong',f.name.replace(/\.[^.]+$/,'')),btn=make('button',f.format==='pdf'?'Ler no site':'Ver disponibilidade','read');
+  const title=make('strong',f.name.replace(/\.[^.]+$/,'')),btn=make('button',['pdf','cbz','cbr'].includes(f.format)?'Ler capítulo':'Ver disponibilidade','read');
   const action=()=>open(f);cover.onclick=action;btn.onclick=action;card.append(cover,title,btn);grid.append(card);
  }
  const count=document.getElementById('count');if(count)count.textContent=results.length+' de '+data.files.length+' arquivos';
