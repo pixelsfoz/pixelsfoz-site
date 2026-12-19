@@ -16,7 +16,7 @@ export function openDriveComic(item){
  const dialog=element('dialog');dialog.setAttribute('aria-label','Acesso ao capítulo');
  dialog.style.cssText='width:min(92vw,460px);border:1px solid #55b9ff;border-radius:16px;background:#101a39;color:white;padding:22px';
  const heading=element('h2',item.name.replace(/\.[^.]+$/,''));
- const status=element('p','Conecte sua conta Google para ler este capítulo no acervo.');
+ const status=element('p','Tentando abrir o capítulo público do Drive…');
  const connect=element('button','Ler com Google');connect.className='read';
  const settings=element('button','Configurar acesso Google');
  const close=element('button','Fechar');close.onclick=()=>dialog.close();
@@ -29,6 +29,25 @@ export function openDriveComic(item){
   token='';expires=0;form.hidden=true;status.textContent='Configuração salva. Toque em Ler com Google.';
  };
  settings.onclick=()=>{form.hidden=!form.hidden;};
+ async function openArchive(blob){
+  const sig=new Uint8Array(await blob.slice(0,4).arrayBuffer());
+  if(!((sig[0]===80&&sig[1]===75)||(sig[0]===82&&sig[1]===97&&sig[2]===114)))throw Error('O Drive não retornou um arquivo de quadrinhos válido.');
+  if(!window.openLocalPixelsComic)throw Error('O leitor ainda não carregou. Atualize a página.');
+  if(!dialog.open)return;
+  dialog.close();await window.openLocalPixelsComic(new File([blob],item.name,{type:'application/octet-stream'}));
+ }
+ async function publicRead(){
+  connect.disabled=true;
+  try{
+   const url=new URL('https://drive.usercontent.google.com/download');
+   url.search=new URLSearchParams({id:item.id,export:'download',confirm:'t'}).toString();
+   const response=await fetch(url,{signal:AbortSignal.timeout(20000)});
+   if(!response.ok)throw Error('Drive indisponível');
+   await openArchive(await response.blob());
+  }catch{
+   status.textContent='O Google não permitiu a leitura direta neste navegador. Você pode conectar sua conta Google.';
+  }finally{connect.disabled=false;}
+ }
  async function read(access){
   status.textContent='Carregando o capítulo…';
   const response=await fetch('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(item.id)+'?alt=media',{headers:{Authorization:'Bearer '+access}});
@@ -56,5 +75,5 @@ export function openDriveComic(item){
   }catch(e){status.textContent=e.message;connect.disabled=false;}
  };
  dialog.append(heading,status,connect,settings,form,close);document.body.append(dialog);
- dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();void publicRead();
 }
