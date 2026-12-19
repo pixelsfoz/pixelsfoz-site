@@ -1,4 +1,4 @@
-import {openDriveComic} from './drive-comic.js?v=1';
+import {openDriveComic} from './drive-comic.js?v=2';
 import {manga} from './manga-catalog.js?v=2';
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 function open(item){
