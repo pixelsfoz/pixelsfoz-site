@@ -95,9 +95,10 @@ if(!dialog.open)dialog.showModal();message('Buscando arquivo no Google Drive…'
    const frame=document.createElement('iframe');
    frame.title='Visualizador de PDF';
    frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';
-   frame.setAttribute('sandbox','allow-scripts allow-same-origin');frame.allow='fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';
-   stage.replaceChildren(frame);
-   message('Prévia incorporada do PDF. O Google pode solicitar acesso.');
+   frame.allow='fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';frame.style.cssText='width:100%;height:calc(100% - 42px);border:0';
+   const link=document.createElement('a');link.href='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Abrir PDF no Google Drive';link.style.cssText='display:block;padding:8px;color:#85d4ff';
+   stage.replaceChildren(frame,link);
+   message('Prévia do Google Drive. Se não carregar, use o link abaixo da prévia.');
    return;
  }
  if(type==='comic'){
