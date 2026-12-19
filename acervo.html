@@ -109,7 +109,7 @@ function render(){
  }
  if(g.personal){
    $('count').textContent='Google Drive · 15 PDFs';
-   import('./viewer/apothecary-drive.js?v=1').then(m=>m.mountApothecaryDrive(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
+   import('./viewer/apothecary-drive.js?v=2').then(m=>m.mountApothecaryDrive(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
  }
  g.files.forEach((f,j)=>{
   if(!norm(g.name+' '+f.name).includes(q))return;total++;
