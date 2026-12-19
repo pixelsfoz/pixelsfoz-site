@@ -46,7 +46,7 @@ main{max-width:1120px;padding:clamp(16px,4vw,36px)}
 <div id="stage"></div><p id="reader-status" role="status"></p>
 <div id="fallback" hidden><button id="retry-reader">Tentar novamente</button><label class="remember"><input id="remember-local" type="checkbox"> Lembrar neste aparelho</label><label>Selecionar CBR já salvo no aparelho <input id="local-cbr" type="file" accept=".cbr,.cbz,.rar,.zip"></label></div>
 </dialog><script type="module" src="viewer/reader.js?v=10"></script><script type="module">
-import {mountApothecaryDrive} from './viewer/apothecary-drive.js?v=1';
+import {mountApothecaryDrive} from './viewer/apothecary-drive.js?v=2';
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 function render(){mountApothecaryDrive(grid,q.value);}
 q.addEventListener('input',render);render();
