@@ -1,0 +1,48 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cavaleiros do Zodíaco · Acervo Pixels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071127;color:#f4f7fc;font:16px/1.5 system-ui,sans-serif}header{background:#0e1b3f;border-bottom:3px solid #0093e5}header,main{padding:18px}main{max-width:1100px;margin:auto}a{color:#86d5ff}button,select,input{font:inherit;border-radius:9px;padding:10px;border:1px solid #41618e}button{background:#1155c0;color:white;cursor:pointer;font-weight:700}button:disabled{opacity:.45;cursor:default}select,input{background:#101e3b;color:white;max-width:100%}h1{color:#f9a232;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}.intro{padding:12px 0;border-bottom:1px solid #345079}.filters,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.filters input{flex:1;min-width:150px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.card{background:#102044;border:1px solid #345079;border-radius:12px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.card img,.placeholder{width:100%;height:140px;object-fit:contain;background:#0a1530;border-radius:6px;display:grid;place-items:center}.card button{margin-top:auto}.muted{color:#b8c7e0;font-size:.9rem}#reader[hidden],#library[hidden]{display:none}#stage{background:#101827;border-radius:8px;text-align:center;min-height:250px;overflow:auto}#stage img{display:block;max-width:100%;height:auto;margin:auto}#stage iframe{width:100%;height:78dvh;border:0}#reader-title{overflow-wrap:anywhere}@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img,.placeholder{height:110px}header,main{padding:12px}.controls button{padding:8px}}
+</style></head><body><header><a href="acervo.html">← Acervo de revistas Pixels</a> · <a href="index.html">Início</a></header><main>
+<section id="library"><div class="intro"><p class="muted">PIXELS · BIBLIOTECA RETRÔ</p><h1>Cavaleiros do Zodíaco</h1><p>Saint Seiya, The Lost Canvas, Gaidens e enciclopédia oficial.</p></div>
+<div class="filters"><select id="section" aria-label="Coleção"></select><input type="search" id="search" placeholder="Pesquisar volume ou capítulo" aria-label="Pesquisar"></div><p id="count" class="muted" role="status"></p><div class="grid" id="grid"></div></section>
+<section id="reader" hidden><div class="controls"><button id="back">Biblioteca</button><select id="chapter" aria-label="Selecionar capítulo"></select></div><h2 id="reader-title"></h2>
+<div class="controls" id="controls"><button id="prev">Anterior</button><span id="page" role="status"></span><button id="next">Próxima</button><button id="zoom">Ampliar</button></div><div id="stage"></div><p id="error" class="muted" hidden>O Google não disponibilizou a prévia. <a id="original" target="_blank" rel="noopener noreferrer">Abrir no Google Drive</a></p></section></main>
+<script type="module">
+import {cdzCatalog as books} from './viewer/cdz-catalog.js';
+const $=id=>document.getElementById(id), sections=[...new Set(books.map(b=>b.section))], norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let current=-1,page=0,large=false;
+for(const s of sections){const o=document.createElement('option');o.value=s;o.textContent=s;$('section').append(o);}
+$('section').value=sections.includes('Mangá Clássico')?'Mangá Clássico':sections[0];
+function thumb(id){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1600';}
+function render(){
+ const grid=$('grid');grid.replaceChildren();const q=norm($('search').value.trim());let n=0;
+ books.forEach((b,i)=>{if(b.section!==$('section').value||!norm(b.title).includes(q))return;n++;
+  const card=document.createElement('article');card.className='card';const img=new Image();img.loading='lazy';img.alt='';img.src=thumb(b.ids[0]);img.onerror=()=>{const p=document.createElement('div');p.className='placeholder';p.textContent=b.type==='pdf'?'PDF':'Mangá';img.replaceWith(p);};card.append(img);
+  const title=document.createElement('strong');title.textContent=b.title;card.append(title);
+  const meta=document.createElement('span');meta.className='muted';meta.textContent=b.type==='pdf'?'PDF':b.ids.length+' páginas em imagens';card.append(meta);
+  const btn=document.createElement('button');btn.textContent='Ler';btn.onclick=()=>open(i);card.append(btn);grid.append(card);
+ });$('count').textContent=n+' itens nesta coleção';
+}
+function open(i){
+ current=i;page=0;large=false;$('library').hidden=true;$('reader').hidden=false;
+ $('chapter').replaceChildren();books.forEach((b,j)=>{if(b.section!==books[i].section)return;const o=document.createElement('option');o.value=j;o.textContent=b.title;$('chapter').append(o);});
+ $('chapter').value=i;draw();window.scrollTo(0,0);
+}
+function draw(){
+ const b=books[current];if(!b)return;const stage=$('stage');stage.replaceChildren();$('reader-title').textContent=b.title;
+ const pdf=b.type==='pdf',id=b.ids[page];$('controls').hidden=pdf;$('controls').style.display=pdf?'none':'flex';$('error').hidden=true;
+ $('original').href='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+ if(pdf){const frame=document.createElement('iframe');frame.title='Leitura PDF';frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';stage.append(frame);
+ const link=document.createElement('p');const a=document.createElement('a');a.href=$('original').href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir PDF no Google Drive';link.append(a);stage.append(link);return;}
+ $('page').textContent='Página '+(page+1)+' de '+b.ids.length;$('prev').disabled=page===0;$('next').disabled=page===b.ids.length-1;
+ const img=new Image();img.alt='Página '+(page+1);img.style.maxWidth=large?'none':'100%';if(large)img.style.width='1400px';
+ img.onerror=()=>{$('error').hidden=false;};img.src=thumb(id);stage.append(img);
+}
+$('section').onchange=render;$('search').oninput=render;
+$('back').onclick=()=>{current=-1;$('stage').replaceChildren();$('reader').hidden=true;$('library').hidden=false;};
+$('chapter').onchange=()=>open(Number($('chapter').value));
+$('prev').onclick=()=>{if(page>0){page--;draw();}};
+$('next').onclick=()=>{if(page<books[current].ids.length-1){page++;draw();}};
+$('zoom').onclick=()=>{large=!large;$('zoom').textContent=large?'Ajustar':'Ampliar';draw();};
+document.addEventListener('keydown',e=>{if(current<0||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();});
+render();
+</script></body></html>
