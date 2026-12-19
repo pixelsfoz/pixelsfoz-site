@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#10122a"><title>Nintendo World · Acervo Pixels</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 75% 0,#34245e 0,transparent 44%),#10122a;color:#edf2ff;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:clamp(14px,4vw,32px)}a{color:#83d9ff}button,input{font:inherit}button,.action{border:1px solid #5273a6;border-radius:8px;background:#184a92;color:white;font-weight:700;padding:10px 15px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.action:hover{background:#245fb2}button:disabled{opacity:.45;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd34e;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr minmax(120px,30%);gap:16px;align-items:center;overflow:hidden;padding:clamp(18px,4vw,36px);border:2px solid #585aa5;border-bottom:5px solid #ffb634;border-radius:16px;background:repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 5px),linear-gradient(135deg,#20225a,#31204c 60%,#1a2144);box-shadow:0 6px 0 #080b19}.hero h1{font:900 clamp(2.2rem,6vw,4.3rem)/1.05 ui-monospace,monospace;letter-spacing:-.06em;color:#ffd34e;margin:8px 0;text-shadow:3px 3px #dd3c7f}.eyebrow{font:700 .8rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.15em;color:#70d6ff}.hero p{color:#d6e0ff}.arcade{width:100%;height:auto;image-rendering:pixelated}
+.actions,.filters,.tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:16px 0}.quiet{background:#252744;border-color:#505c8a}.filters button[aria-pressed=true]{background:#64439b;border-color:#ffd34e}.filters input,.tools input{background:#181d38;color:#edf2ff;border:1px solid #505c8a;border-radius:8px;padding:9px;min-width:0}.filters input{flex:1;min-width:150px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.card{background:linear-gradient(145deg,#202949,#171d36);border:1px solid #424e7b;border-top:3px solid #ffb634;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.card img{width:100%;height:210px;object-fit:contain;background:#10172d;border-radius:5px}.card strong{font:700 1.04rem ui-monospace,monospace;color:#ffda74}.card small,.muted,.status{color:#b9c9e6}.card button{margin-top:auto}
+#stage{background:#0c1021;border:1px solid #424e7b;border-radius:10px;min-height:180px;overflow:auto;max-height:78dvh;text-align:center;padding:8px}#stage canvas{display:block;margin:auto;height:auto;max-width:none}.tools input{width:72px}.fallback{background:#202949;padding:14px;border-radius:10px}.reader-heading{font:800 clamp(1.6rem,4vw,2.5rem) ui-monospace,monospace;color:#ffd34e}
+@media(max-width:520px){.hero{grid-template-columns:1fr 95px;gap:8px;padding:14px}.hero h1{font-size:2rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:8px}.card img{height:155px}.tools button{padding:7px 9px}.filters button{font-size:.84rem}}
+</style></head><body>
+<header><a href="/index.html">Pixels</a> · <a href="/acervo.html">Acervo</a></header>
+<main>
+<section id="library">
+<div class="hero"><div><div class="eyebrow">Pixels · Biblioteca retrô</div><h1>Nintendo World</h1><p>Revistas, coleções e especiais Nintendo. Explore as capas e leia cada edição.</p></div>
+<div class="arcade" aria-hidden="true" style="font-size:clamp(3rem,12vw,7rem);text-align:center;image-rendering:pixelated">🎮</div></div>
+<div class="actions"><a class="action quiet" href="/acervo.html">← Acervo de revistas, mangás e livros</a><a class="action quiet" href="/index.html">Início Pixels</a></div>
+<div class="filters" id="filters" aria-label="Filtrar coleção"></div>
+<div class="filters"><input id="search" type="search" placeholder="Pesquisar edição" aria-label="Pesquisar edição"></div>
+<p id="count" class="muted" role="status"></p><div class="grid" id="grid"></div>
+</section>
+<section id="reader" hidden>
+<div class="actions"><button id="back" class="quiet">← Voltar à coleção</button><a class="action quiet" href="/acervo.html">Acervo Pixels</a></div>
+<h2 class="reader-heading" id="reader-title"></h2>
+<div class="tools" id="tools" hidden><button id="prev">Anterior</button><label>Página <input id="page-number" type="number" min="1" value="1"></label><span id="total"></span><button id="next">Próxima</button><button id="minus" class="quiet">−</button><span id="zoom-label">100%</span><button id="plus" class="quiet">+</button><button id="fit" class="quiet">Ajustar</button></div>
+<p id="status" class="status" role="status"></p><div id="stage"></div>
+<div class="fallback"><a id="original" target="_blank" rel="noopener noreferrer">Abrir original no Google Drive</a><p class="muted">Se a leitura integrada falhar, use o original no Drive.</p><button id="preview" class="quiet">Exibir prévia do Drive</button> <button id="retry" class="quiet">Tentar novamente</button></div>
+</section>
+</main><script type="module" data-collection="nintendo" src="/viewer/retro-reader.js?v=1"></script></body></html>
