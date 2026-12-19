@@ -1,7 +1,7 @@
 import {warpZoneBooks as books} from './warpzone-catalog.js';
 const $=id=>document.getElementById(id);
 const groups=['Todos','Edições regulares','Especiais','Indies'];
-let group='Todos',current=null,doc=null,loading=null,renderTask=null,page=1,zoom=1,version=0,drawVersion=0,libPromise;
+let group='Todos',current=null,doc=null,loading=null,renderTask=null,page=1,zoom=1,version=0,drawVersion=0,libPromise,controller=null;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function renderCatalog(){
  const q=norm($('search').value.trim());const list=books.filter(b=>(group==='Todos'||b.group===group)&&norm(b.title).includes(q));
@@ -21,7 +21,7 @@ for(const g of groups){
 }
 $('search').oninput=renderCatalog;
 function cleanup(){
- version++;drawVersion++;
+ version++;drawVersion++;controller?.abort();controller=null;
  try{renderTask?.cancel();}catch{}renderTask=null;
  if(loading){loading.destroy().catch(()=>{});loading=null;}doc=null;
  $('stage').replaceChildren();
@@ -35,10 +35,17 @@ async function open(b,update){
  try{
   libPromise??=import('./pdf.mjs');const lib=await libPromise;if(v!==version)return;
   lib.GlobalWorkerOptions.workerSrc=new URL('./pdf.worker.mjs',import.meta.url).href;
-  const task=lib.getDocument({url:'/api/warpzone/'+encodeURIComponent(b.id)});
+  // Carrega o arquivo inteiro para evitar falhas de intervalos em navegadores móveis.
+  controller=new AbortController();
+  const response=await fetch('/api/warpzone/'+encodeURIComponent(b.id),{signal:controller.signal});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(v!==version)return;
+  if(String.fromCharCode(...bytes.subarray(0,5))!=='%PDF-')throw new Error('Resposta inválida');
+  const task=lib.getDocument({data:bytes});
   loading=task;const result=await task.promise;if(v!==version){await result.destroy();return;}doc=result;
   $('tools').hidden=false;await draw();
- }catch(e){if(v===version){$('status').textContent='Não foi possível abrir o PDF integrado. Tente novamente ou abra o original no Drive.';$('stage').replaceChildren();}}
+ }catch(e){if(v===version){$('status').textContent='Não foi possível abrir o leitor integrado. Use a prévia abaixo ou tente novamente.';$('stage').replaceChildren();}}
 }
 async function draw(){
  if(!doc)return;const d=doc,v=++drawVersion;try{renderTask?.cancel();}catch{}
@@ -57,6 +64,16 @@ function go(n){if(!doc)return;const x=Math.max(1,Math.min(doc.numPages,Number(n)
 $('prev').onclick=()=>go(page-1);$('next').onclick=()=>go(page+1);$('page-number').onchange=e=>go(e.target.value);
 $('minus').onclick=()=>{zoom=Math.max(.75,zoom-.25);draw();};$('plus').onclick=()=>{zoom=Math.min(2.5,zoom+.25);draw();};$('fit').onclick=()=>{zoom=1;draw();};
 $('retry').onclick=()=>{if(current)open(current,false);};
+$('preview').onclick=()=>{
+ if(!current)return;
+ cleanup();$('tools').hidden=true;
+ const frame=document.createElement('iframe');
+ frame.title='Prévia da revista no Google Drive';
+ frame.src='https://drive.google.com/file/d/'+encodeURIComponent(current.id)+'/preview';
+ frame.style.cssText='width:100%;height:72dvh;border:0;display:block';
+ frame.allowFullscreen=true;
+ $('stage').append(frame);$('status').textContent='Prévia do Google Drive';
+};
 function home(update){cleanup();current=null;$('reader').hidden=true;$('library').hidden=false;if(update){const u=new URL(location.href);u.searchParams.delete('edicao');history.pushState({},'',u);}window.scrollTo(0,0);}
 $('back').onclick=()=>home(true);
 function route(){const id=new URL(location.href).searchParams.get('edicao');const b=books.find(x=>x.id===id);if(b)open(b,false);else home(false);}
