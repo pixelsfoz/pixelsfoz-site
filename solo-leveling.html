@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solo Leveling · Leitor Pixels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e20;color:#eef4ff;font:16px system-ui,sans-serif}header,main{max-width:1120px;margin:auto;padding:18px}a{color:#90d9ff}header{border-bottom:1px solid #294572}.hero{display:flex;gap:20px;align-items:center;padding:20px;background:linear-gradient(120deg,#172653,#101831);border-radius:16px}.hero img{width:100px;border-radius:8px}.hero h1{margin:0;color:#a6a9ff}input,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #47628d}button{background:#244a8b;color:white;cursor:pointer}input{background:#101b36;color:white}#search{width:100%;margin:18px 0}#chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:12px}.chapter{padding:8px;background:#14213d;text-align:left}.chapter img,.placeholder{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:5px;display:grid;place-items:center;background:#25365b}.chapter span{display:block;padding:6px 0;font-size:14px}dialog button{margin:4px}dialog::backdrop{background:#000b}#reader{width:min(1100px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;background:#0e1b3f;color:white;border:1px solid #345079;overflow:hidden}#reader[open]{display:flex;flex-direction:column}.reader-head,.tools,#fallback{padding:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.reader-head strong{flex:1}#stage{flex:1;min-height:0;overflow:auto;background:#111827;padding:8px}#stage img,#stage canvas{display:block;margin:auto}#reader-status{text-align:center;margin:5px}.tools[hidden],#fallback[hidden],button[hidden]{display:none}.tools input{width:65px}#fallback{background:#17264a}@media(max-width:600px){#reader{width:100vw;height:100dvh;margin:0;border:0}.hero{padding:12px}.hero img{width:75px}main,header{padding:12px}}
+</style></head><body>
+<header><a href="acervo.html">← Voltar ao acervo Pixels</a></header><main>
+<section class="hero"><img id="cover" alt="Capa de Solo Leveling"><div><h1>Solo Leveling</h1><p id="description"></p><small id="count"></small></div></section>
+<input id="search" type="search" placeholder="Pesquisar capítulo" aria-label="Pesquisar capítulo"><section id="chapters"></section></main>
+<dialog id="reader"><div class="reader-head"><strong id="reader-title"></strong><button id="forget-local" hidden>Remover cópia local</button><button id="close-reader">Fechar</button></div>
+<div class="tools" id="reader-tools" hidden><button id="prev">Anterior</button><input id="page-number" type="number" min="1" value="1" aria-label="Página"><span id="page-total"></span><button id="next">Próxima</button><button id="zoom-out">−</button><span id="zoom-label"></span><button id="zoom-in">+</button><button id="fit">Ajustar</button></div>
+<div id="stage"></div><p id="reader-status" role="status"></p><div id="fallback" hidden><button id="retry-reader">Tentar novamente</button><label><input id="remember-local" type="checkbox"> Lembrar neste aparelho</label><label>Selecionar arquivo <input id="local-cbr" type="file" accept=".cbr,.cbz"></label></div></dialog>
+<script type="module" src="viewer/reader.js?v=9"></script>
+<script type="module">
+import {manga} from './viewer/manga-catalog.js';
+import {openDriveComic} from './viewer/drive-comic.js?v=1';
+const data=manga.solo, grid=document.getElementById('chapters'), search=document.getElementById('search'), groups=new Map();
+document.getElementById('cover').src=data.cover;document.getElementById('description').textContent=data.description;
+function render(){
+ grid.replaceChildren();const q=search.value.trim().toLowerCase();let count=0;
+ for(const f of data.files){
+  const name=f.name.replace(/\.[^.]+$/,'');if(!name.toLowerCase().includes(q))continue;count++;
+  const b=document.createElement('button');b.className='chapter';b.setAttribute('aria-label','Ler '+name);
+  const p=document.createElement('span');p.className='placeholder';p.textContent=f.number;b.append(p);
+  const t=document.createElement('span');t.textContent=name;b.append(t);b.onclick=()=>openDriveComic(f);grid.append(b);
+  if(Number.isInteger(f.thumbGroup)){
+   if(!groups.has(f.thumbGroup))groups.set(f.thumbGroup,import('./viewer/manga-thumbs-'+f.thumbGroup+'.js?v=2').then(m=>m.default).catch(()=>({})));
+   groups.get(f.thumbGroup).then(g=>{if(g[f.number]){const im=document.createElement('img');im.alt='';im.src=g[f.number];p.replaceWith(im);}});
+  }
+ }
+ document.getElementById('count').textContent=count+' de '+data.files.length+' capítulos';
+}
+search.oninput=render;render();
+</script></body></html>
