@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>O Senhor dos Anéis · Acervo Pixels</title><style>
+*{box-sizing:border-box}body{margin:0;background:#071127;color:#f4f7fc;font:16px/1.5 system-ui,sans-serif}header{background:#0e1b3f;border-bottom:3px solid #0093e5}.top,main{max-width:1160px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;color:#f9a232;font-weight:800;text-decoration:none}.brand img{width:48px;height:48px;object-fit:contain}h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;color:#f9a232;margin:12px 0}p{color:#b8c7e0}a{color:#85d4ff}button,input,select{font:inherit}button,.folder{cursor:pointer;border:0;border-radius:8px;background:#1155c0;color:white;padding:9px 14px;font-weight:700;text-decoration:none}button:hover,.folder:hover{background:#0876bb}button:disabled{opacity:.45;cursor:default}input,select{background:#0e1b3f;color:white;border:1px solid #41618e;border-radius:9px;padding:10px;min-width:0}.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.filters input{flex:1;min-width:160px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}.card{background:#0e1b3f;border:1px solid #264678;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:10px}.cover{display:block;aspect-ratio:144/204;width:100%;border-radius:6px;background-color:#152544;background-size:800% 800%;border:0;padding:0;overflow:hidden}.card small{color:#82caff}.card strong{overflow-wrap:anywhere}.card .read{margin-top:auto}.card button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f9a232;outline-offset:2px}
+#reader{background:#071127;color:#f4f7fc;border:1px solid #345079;width:min(1100px,96vw);height:94dvh;max-width:none;max-height:none;padding:0;border-radius:12px;overflow:hidden}#reader[open]{display:flex;flex-direction:column}#reader::backdrop{background:#000c}.reader-head,.tools,#fallback{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;background:#0e1b3f}.reader-head{justify-content:space-between}.reader-head strong{flex:1;min-width:100px;overflow-wrap:anywhere}.tools{justify-content:center}.tools input{width:64px}.tools button,.reader-head button{padding:7px 11px}#stage{flex:1;min-height:0;overflow:auto;background:#111827;text-align:center;padding:8px}#stage canvas,#stage img{display:block;margin:0 auto;max-width:none;background:white}#stage iframe{width:100%;height:100%;border:0}#reader-status{padding:6px 12px;margin:0;text-align:center;font-size:.85rem}#fallback[hidden],.tools[hidden]{display:none}#fallback{justify-content:center}#fallback label{cursor:pointer;color:#85d4ff}#local-file{max-width:210px}
+@media(max-width:600px){.top,main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:8px;font-size:.9rem}#reader{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}.tools{gap:5px}.tools button{font-size:.85rem;padding:6px}.brand{font-size:.85rem}}
+
+/* Álbuns do acervo */
+body{background:radial-gradient(ellipse at 15% 0%,#142e59 0%,transparent 42%),#071127;min-height:100vh}
+header{background:#0a1733;border-bottom:3px solid #0093e5}
+main{max-width:1120px;padding:clamp(16px,4vw,36px)}
+.archive-heading{padding:14px 0 22px;border-bottom:1px solid #264678;margin-bottom:24px}
+.eyebrow{font:700 .75rem ui-monospace,monospace;letter-spacing:.18em;color:#82caff;text-transform:uppercase;margin:0 0 8px}
+.archive-heading h1{margin:0;font:900 clamp(1.9rem,5vw,3.5rem)/1.12 system-ui,sans-serif;letter-spacing:-.035em}
+.archive-heading p{margin:8px 0 0}
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.album{--accent:#0093e5;position:relative;text-align:left;overflow:hidden;display:flex;align-items:center;gap:18px;padding:18px;background:linear-gradient(135deg,#132950,#0c1934);border:1px solid #2a456d;border-top:3px solid var(--accent);border-radius:14px;min-height:170px;color:#f4f7fc}
+.album:hover{background:linear-gradient(135deg,#1a3562,#102240);border-color:var(--accent)}
+.album-art{position:relative;flex:0 0 clamp(68px,17vw,112px);aspect-ratio:144/204;display:block;margin-right:6px}
+.album-art .tile{position:absolute;inset:0;border:1px solid #547092;border-radius:5px;background-color:#152544;background-size:800% 800%;box-shadow:0 4px 12px #0007}
+.album-art .tile.back{transform:translate(8px,-5px) rotate(7deg);opacity:.75}
+.album-art .tile.front{transform:rotate(-3deg)}
+.album-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.album-info strong{font-size:clamp(1rem,2.4vw,1.45rem);line-height:1.2;overflow-wrap:anywhere}
+.album-info small{font:600 .78rem ui-monospace,monospace;color:#b8c7e0}
+.album-info .enter{color:var(--accent);font-weight:800;font-size:.85rem}
+.album-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.album-top h2{margin:0;flex:1;line-height:1.2}
+.quiet{background:#15294a;border:1px solid #385983}
+#album-view[hidden],#album-home[hidden]{display:none}
+#album-view .filters{margin:12px 0}
+#count{font-size:.88rem;margin:10px 0 14px}
+.card{transition:border-color .15s}.card:hover{border-color:#0093e5}
+.card .cover{cursor:pointer}
+.card .read{font-size:.88rem}
+.archive-note{font-size:.82rem;color:#a5b7d5;margin-top:22px}
+@media(max-width:680px){.album-grid{grid-template-columns:1fr;gap:12px}.album{min-height:135px;padding:13px;gap:15px}.album-art{flex-basis:76px}.archive-heading{padding-top:4px;margin-bottom:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#forget-local[hidden]{display:none}.remember{display:flex;align-items:center;gap:5px}.remember input{accent-color:#0093e5}
+.google-settings{margin-top:22px;padding:16px;background:#0e1b3f;border:1px solid #345079;border-radius:12px}.google-settings summary{cursor:pointer;font-weight:800;color:#82caff}.google-settings label{display:block;margin:10px 0}.google-settings input{display:block;width:100%;margin-top:4px}.google-actions{display:flex;gap:8px;flex-wrap:wrap}.google-settings code{overflow-wrap:anywhere}.google-settings li{margin:6px 0}#google-status{font-size:.88rem}
+.reference-art{display:grid;place-items:center;position:absolute;inset:4px;background:linear-gradient(135deg,#40305d,#17345b);border:2px solid #b69ae8;border-radius:7px;color:#f2d4a0;font-size:2.4rem;box-shadow:4px 4px 0 #101a38}.reference-box{grid-column:1/-1;background:#0e1b3f;border:1px solid #345079;border-radius:12px;padding:20px}.reference-box p{margin:0 0 18px}.reference-box a{display:inline-block}
+.personal-cover{width:100%;display:block;background:#152544;padding:0;border:0;overflow:hidden;aspect-ratio: .7;border-radius:7px}.personal-cover img{width:100%;height:100%;object-fit:contain;display:block}.personal-placeholder{aspect-ratio:.7;display:grid;place-items:center;background:linear-gradient(145deg,#352956,#143864);border:1px solid #715b9b;border-radius:7px;font-size:clamp(2rem,6vw,4rem);color:#d4b5ff;font-weight:800}.personal-filename{overflow-wrap:anywhere}.reference-box h3{color:#f9a232;margin:0 0 8px}.reference-box button{margin-top:4px}.reference-box .archive-note{color:#b8c7e0;margin:10px 0}
+.books-art svg{display:block;width:100%;height:100%;filter:drop-shadow(3px 4px 0 #071127)}#grid:has(.book-card){grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}.book-cover{display:block;width:100%;height:245px;padding:10px;background:linear-gradient(145deg,#17365e,#101d3a);border:1px solid #335584;border-radius:8px}.book-cover img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(2px 4px 5px #0008)}.book-card strong{font-size:1.08rem;color:#f9a232}.book-description{font-size:.92rem;margin:2px 0 8px;line-height:1.45}.book-note{color:#f9a232!important}.book-status:empty{display:none}.book-card .read{margin-top:auto}.books-art{margin-right:6px}
+.book-group-heading{grid-column:1/-1;margin:12px 0 0;color:#f9a232;border-bottom:2px solid #1155c0;padding-bottom:8px;font-size:1.15rem}
+.site-menu{position:relative;z-index:5}.site-menu summary{cursor:pointer;background:#1155c0;color:white;padding:9px 14px;border-radius:8px;font-weight:700}.site-menu nav{position:absolute;right:0;top:110%;width:min(340px,85vw);max-height:65vh;overflow:auto;background:#0e1b3f;border:1px solid #41618e;border-radius:10px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:5px}.site-menu nav a,.reader-links a{padding:9px;color:#eaf5ff;text-decoration:none;border-radius:7px;background:#15294a}.reader-links{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}.reader-links a{background:#1155c0;font-weight:700;padding:10px 15px}.site-menu:not([open]) nav{display:none}
+</style>
+<style>
+body{background:radial-gradient(ellipse at top right,#34462e,#15291f 35%,#0b1815 75%);color:#f9edcf} .tolkien-hero{padding:clamp(20px,5vw,44px);border:1px solid #957344;border-radius:16px;background:linear-gradient(115deg,#203c30,#1a251b 65%,#594522);display:flex;align-items:center;gap:18px;justify-content:space-between}.tolkien-hero h1{font-family:Georgia,serif;color:#f4ce79}.tolkien-hero p{color:#e1d3af}.ring{width:clamp(64px,18vw,155px);flex-shrink:0}.book-card{background:#172b22;border-color:#586045}.book-cover{background:linear-gradient(145deg,#364535,#13231b);border-color:#696947}.book-card strong,.book-group-heading{color:#f4ce79}.book-group-heading{border-color:#94713a}.reference-box{background:#1b2b20;border-color:#586045}.folder{display:inline-block;text-decoration:none}.navlinks{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.read{background:#31583f}.filters{margin:18px 0}
+</style></head><body><header><div class="top"><a class="brand" href="index.html"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="">PIXELS REAL ACESSÓRIOS</a><a class="folder" href="acervo.html">Acervo</a></div></header>
+<main><section class="tolkien-hero"><div><p class="eyebrow">Biblioteca Pixels · J. R. R. Tolkien</p><h1>O Senhor dos Anéis</h1><p>A trilogia e as demais obras de Tolkien reunidas em uma coleção.</p></div>
+<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="Anel dourado decorativo"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0a4"/><stop offset=".45" stop-color="#d99e36"/><stop offset="1" stop-color="#805019"/></linearGradient></defs><circle cx="75" cy="75" r="55" fill="none" stroke="#79501d" stroke-width="21"/><circle cx="75" cy="71" r="55" fill="none" stroke="url(#gold)" stroke-width="17"/><circle cx="75" cy="71" r="62" fill="none" stroke="#ffe3a0" stroke-width="2"/></svg></section>
+<nav class="navlinks"><a class="folder" href="acervo.html">← Acervo Pixels</a><a class="folder" href="acervo.html#album=livros">Livros variados</a><a class="folder" href="index.html">Início Pixels</a></nav>
+<div class="filters"><input id="q" type="search" placeholder="Pesquisar obra de Tolkien" aria-label="Pesquisar obra"></div><p id="count" role="status"></p><div class="grid" id="grid"></div></main><dialog id="reader" aria-label="Visualizador de revistas">
+<div class="reader-head"><strong id="reader-title"></strong><button id="forget-local" class="quiet" hidden>Remover cópia local</button><button id="close-reader">Fechar ✕</button></div>
+<div class="tools" id="reader-tools" hidden><button id="prev">‹ Anterior</button><input id="page-number" type="number" min="1" value="1" aria-label="Página"><span id="page-total"></span><button id="next">Próxima ›</button><button id="zoom-out" aria-label="Diminuir zoom">−</button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Aumentar zoom">+</button><button id="fit">Ajustar</button></div>
+<div id="stage"></div><p id="reader-status" role="status"></p>
+<div id="fallback" hidden><button id="retry-reader">Tentar novamente</button><label class="remember"><input id="remember-local" type="checkbox"> Lembrar neste aparelho</label><label>Selecionar CBR já salvo no aparelho <input id="local-cbr" type="file" accept=".cbr,.cbz,.rar,.zip"></label></div>
+</dialog>
+<script type="module" src="viewer/reader.js?v=10"></script>
+<script type="module">
+import {mountBooks} from './viewer/books-gallery.js?v=8';
+const grid=document.getElementById('grid'),q=document.getElementById('q');
+const render=()=>mountBooks(grid,q.value.trim(),'tolkien').catch(()=>{grid.textContent='Não foi possível carregar a coleção.';});
+q.addEventListener('input',render);render();
+</script></body></html>
