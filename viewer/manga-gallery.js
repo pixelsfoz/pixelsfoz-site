@@ -32,7 +32,7 @@ export function mountManga(grid,key,q=''){
   if(key==='toy-story'&&data.cover){img.src=data.cover;cover.append(img)}
   else if(Number.isInteger(f.thumbGroup)){
    cover.textContent=String(f.number).padStart(2,'0');
-   if(!groups.has(f.thumbGroup))groups.set(f.thumbGroup,import('./manga-thumbs-'+f.thumbGroup+'.js?v=1').then(m=>m.default).catch(()=>({})));
+   if(!groups.has(f.thumbGroup))groups.set(f.thumbGroup,import('./manga-thumbs-'+f.thumbGroup+'.js?v=2').then(m=>m.default).catch(()=>({})));
    groups.get(f.thumbGroup).then(thumbs=>{if(thumbs[f.number]){img.src=thumbs[f.number];cover.replaceChildren(img)}});
   }
   const title=make('strong',f.name.replace(/\.[^.]+$/,'')),btn=make('button',f.format==='pdf'?'Ler no site':'Ver disponibilidade','read');
