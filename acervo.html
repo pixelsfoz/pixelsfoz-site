@@ -91,7 +91,7 @@ function albums(){
   const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);}
   const info=document.createElement('span');info.className='album-info';
   const title=document.createElement('strong');title.textContent=g.name;
-  const count=document.createElement('small');count.textContent=g.cdz?'4 coleções · PDF e imagens':g.books?'Biblioteca · 19 títulos':g.personal?'Acervo pessoal · 8 volumes':g.manga?g.count+(g.count===1?' volume':' arquivos'):g.files.length+(i===3?' capítulos':' revistas');
+  const count=document.createElement('small');count.textContent=g.cdz?'4 coleções · PDF e imagens':g.books?'Biblioteca · 19 títulos':g.personal?'Google Drive · 15 PDFs':g.manga?g.count+(g.count===1?' volume':' arquivos'):g.files.length+(i===3?' capítulos':' revistas');
   const enter=document.createElement('span');enter.className='enter';enter.textContent=g.books?'Explorar livros →':g.personal?'Abrir álbum →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
   info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(g.cdz){location.assign('cavaleiros-do-zodiaco.html');return;}if(g.manga==='solo'){location.assign('https://solo-leveling-acervo-pixels.vividcharm256.chatgpt.site/');return;}if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
  });
@@ -135,4 +135,4 @@ function route(){
 }
 $('back-albums').onclick=()=>{location.hash='';};$('q').oninput=render;
 window.addEventListener('hashchange',route);albums();route();
-</script><script type="module" src="viewer/reader.js?v=9"></script></body></html>
+</script><script type="module" src="viewer/reader.js?v=10"></script></body></html>
