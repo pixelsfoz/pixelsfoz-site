@@ -1,48 +1,145 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cavaleiros do Zodíaco · Acervo Pixels</title>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cavaleiros do Zodíaco · Acervo Pixels</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071127;color:#f4f7fc;font:16px/1.5 system-ui,sans-serif}header{background:#0e1b3f;border-bottom:3px solid #0093e5}header,main{padding:18px}main{max-width:1100px;margin:auto}a{color:#86d5ff}button,select,input{font:inherit;border-radius:9px;padding:10px;border:1px solid #41618e}button{background:#1155c0;color:white;cursor:pointer;font-weight:700}button:disabled{opacity:.45;cursor:default}select,input{background:#101e3b;color:white;max-width:100%}h1{color:#f9a232;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}.intro{padding:12px 0;border-bottom:1px solid #345079}.filters,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}.filters input{flex:1;min-width:150px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.card{background:#102044;border:1px solid #345079;border-radius:12px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.card img,.placeholder{width:100%;height:140px;object-fit:contain;background:#0a1530;border-radius:6px;display:grid;place-items:center}.card button{margin-top:auto}.muted{color:#b8c7e0;font-size:.9rem}#reader[hidden],#library[hidden]{display:none}#stage{background:#101827;border-radius:8px;text-align:center;min-height:250px;overflow:auto}#stage img{display:block;max-width:100%;height:auto;margin:auto}#stage iframe{width:100%;height:78dvh;border:0}#reader-title{overflow-wrap:anywhere}@media(max-width:500px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img,.placeholder{height:110px}header,main{padding:12px}.controls button{padding:8px}}
-</style></head><body><header><a href="acervo.html">← Acervo de revistas Pixels</a> · <a href="index.html">Início</a></header><main>
-<section id="library"><div class="intro"><p class="muted">PIXELS · BIBLIOTECA RETRÔ</p><h1>Cavaleiros do Zodíaco</h1><p>Saint Seiya, The Lost Canvas, Gaidens e enciclopédia oficial.</p></div>
-<div class="filters"><select id="section" aria-label="Coleção"></select><input type="search" id="search" placeholder="Pesquisar volume ou capítulo" aria-label="Pesquisar"></div><p id="count" class="muted" role="status"></p><div class="grid" id="grid"></div></section>
-<section id="reader" hidden><div class="controls"><button id="back">Biblioteca</button><select id="chapter" aria-label="Selecionar capítulo"></select></div><h2 id="reader-title"></h2>
-<div class="controls" id="controls"><button id="prev">Anterior</button><span id="page" role="status"></span><button id="next">Próxima</button><button id="zoom">Ampliar</button></div><div id="stage"></div><p id="error" class="muted" hidden>O Google não disponibilizou a prévia. <a id="original" target="_blank" rel="noopener noreferrer">Abrir no Google Drive</a></p></section></main>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{color-scheme:dark;--gold:#f5c66b;--blue:#76caff;--ink:#081126;--line:#344970;--panel:#132440}
+body{margin:0;background:radial-gradient(ellipse at 80% 0,#263764 0,transparent 38%),var(--ink);color:#f5f6fc;font:16px/1.5 system-ui,sans-serif}
+a{color:var(--blue)}button,input,select{font:inherit}button,.btn{border:1px solid #43628b;background:#164995;color:white;border-radius:10px;padding:9px 14px;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:#0b1730;border-bottom:2px solid #b48a42;padding:12px max(16px,calc((100vw - 1120px)/2))}
+.brand,.bar,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.brand img{width:95px;height:55px;object-fit:contain}.brand strong{color:var(--gold)}details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:650}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}nav a,.quiet{background:#142642;border:1px solid var(--line);border-radius:8px;padding:7px 11px;text-decoration:none;color:#cce4ff}
+main{max-width:1150px;margin:auto;padding:18px}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:clamp(18px,4vw,40px);border:1px solid #927646;border-radius:20px;background:radial-gradient(ellipse at 75% 20%,#354b86,#142446 58%,#0c1731);isolation:isolate}
+.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.65;pointer-events:none}.eyebrow{color:var(--gold);letter-spacing:.17em;font-weight:750;font-size:.76rem;text-transform:uppercase}h1{font-size:clamp(1.9rem,5vw,3.5rem);line-height:1.1;margin:10px 0;color:var(--gold)}h2{color:var(--gold);line-height:1.2}p{margin:8px 0}.hero-cover{width:clamp(92px,22vw,215px);border:2px solid var(--gold);border-radius:8px;box-shadow:0 8px 30px #0008;transform:rotate(2deg)}
+.emblem{width:66px;height:66px;float:left;margin:0 14px 8px 0}.actions{margin:16px 0}.muted{color:#b8c9e2;font-size:.92rem}.blocks,.grid{display:grid;gap:12px}.blocks{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.block{background:linear-gradient(145deg,#1b3055,#111e37);border:1px solid #71613e;color:white;text-align:left;padding:16px;display:flex;flex-direction:column;gap:5px}.symbol{font-size:1.7rem;color:var(--gold)}.block strong{font-size:1.08rem}.block[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px #f5c66b55}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}.cover{height:175px;width:100%;object-fit:contain;background:#0a152b;border-radius:6px}.placeholder{height:175px;display:grid;place-items:center;background:#203253;border-radius:6px;color:var(--gold)}.card button{margin-top:auto}.bar input{min-width:0;flex:1;background:#111f38;color:white;border:1px solid var(--line);border-radius:8px;padding:10px}
+#stage{background:#0b1425;border-radius:10px;overflow:auto;text-align:center;min-height:180px}#stage img{display:block;margin:auto;max-width:100%;height:auto}#stage iframe{width:100%;height:75dvh;border:0}#stage canvas{display:block;margin:auto;max-width:100%;height:auto}.reader-actions{margin:12px 0}.file-label{display:inline-block;background:#203855;border:1px solid #486388;border-radius:9px;padding:9px 12px;cursor:pointer}.file-label input{max-width:100%;display:block;margin-top:6px}
+@media(max-width:480px){main{padding:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cover,.placeholder{height:125px}.emblem{width:42px;height:42px}.blocks{grid-template-columns:repeat(2,minmax(0,1fr))}.block{padding:10px}.hero{gap:8px}}
+</style></head><body>
+<header>
+<div class="brand"><a href="index.html"><img src="assets/optimized/pixels-logo-b2952182f7a8e4b6.webp" alt="Pixels Real Acessórios"></a><strong>Acervo Pixels</strong></div>
+<div class="actions"><a class="btn" href="acervo.html">← Acervo de revistas</a><a class="quiet" href="index.html">Início</a></div>
+<details><summary>Todos os acessos da Pixels</summary><nav aria-label="Navegação Pixels"><a href="index.html">Início</a><a href="index.html#sobre">Sobre</a><a href="index.html#historia">Nossa história</a><a href="catalogo-pixels.html">Action Figures</a><a href="catalogo-ps2.html">Jogos PS2</a><a href="catalogo-ps4.html">Jogos PS4</a><a href="catalogo-xbox360.html">Xbox 360</a><a href="catalogo-nintendo-switch-pixels.html">Nintendo Switch</a><a href="catalogo-nintendo-wii.html">Nintendo Wii</a><a href="catalogo-nintendo-3ds.html">Nintendo 3DS</a><a href="catalogo-3d.html">Impressões 3D</a><a href="solucoes.html">Soluções</a><a href="presentes.html">Presentes</a><a href="anuncios-pixels.html">Anúncios</a><a href="acervo.html">Acervo de revistas</a><a href="index.html#contato">Contato</a><a href="central-rifas.html">Central de rifas</a></nav></details>
+</header>
+<main>
+<section id="library">
+<div class="hero">
+<svg class="sky" viewBox="0 0 1000 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><pattern id="stars" width="97" height="79" patternUnits="userSpaceOnUse"><circle cx="12" cy="18" r="1.5" fill="#d4e8ff"/><circle cx="65" cy="52" r="1" fill="#f5c66b"/></pattern></defs>
+<rect width="1000" height="350" fill="url(#stars)"/><g fill="none" stroke="#d8b96c" stroke-width="1.5"><path d="M440 70L520 105 570 48 652 122 726 80 791 151 893 103 962 161"/><path d="M520 105L558 205 652 122 677 231 791 151 850 250"/><circle cx="805" cy="165" r="128" opacity=".35"/><circle cx="805" cy="165" r="112" opacity=".35"/></g>
+<g fill="#ffe3a3"><circle cx="440" cy="70" r="3"/><circle cx="520" cy="105" r="4"/><circle cx="570" cy="48" r="3"/><circle cx="652" cy="122" r="4"/><circle cx="726" cy="80" r="3"/><circle cx="791" cy="151" r="4"/><circle cx="893" cy="103" r="3"/><circle cx="558" cy="205" r="3"/><circle cx="677" cy="231" r="3"/></g></svg>
+<div>
+<svg class="emblem" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 4L70 17 66 48Q60 65 40 76Q20 65 14 48L10 17Z" fill="#244479" stroke="#f5c66b" stroke-width="3"/><path d="M40 15L45 32 63 34 49 45 54 63 40 52 26 63 31 45 17 34 35 32Z" fill="#f5c66b"/></svg>
+<div class="eyebrow">Saint Seiya · Biblioteca</div><h1>Cavaleiros do Zodíaco</h1>
+<p>Explore os mangás, histórias dos Cavaleiros de Ouro e a Enciclopédia Oficial.</p>
+</div><img id="hero-cover" class="hero-cover" alt="Capa da Enciclopédia Saint Seiya">
+</div>
+<h2>Escolha uma coleção</h2>
+<div id="blocks" class="blocks"></div>
+<section id="results" hidden>
+<div class="bar"><h2 id="section-title"></h2><button class="quiet" id="all">Coleções</button></div>
+<div class="bar"><input type="search" id="search" placeholder="Pesquisar volume ou capítulo" aria-label="Pesquisar nesta coleção"></div>
+<p id="count" class="muted" role="status"></p><div id="grid" class="grid"></div>
+<button id="more" hidden>Mostrar mais</button>
+</section>
+</section>
+<section id="reader" hidden>
+<div class="actions"><button id="back">← Voltar à coleção</button><a class="quiet" href="acervo.html">Acervo de revistas</a></div>
+<h2 id="reader-title"></h2>
+<div id="pdf-actions" class="reader-actions" hidden>
+<p class="muted">Se a prévia do Drive não abrir, abra o original ou selecione o PDF já salvo no aparelho para ler aqui. O arquivo local permanece neste dispositivo.</p>
+<div class="actions"><a id="original" class="btn" target="_blank" rel="noopener noreferrer">Abrir no Google Drive ↗</a>
+<button id="preview" class="quiet">Prévia do Drive</button></div>
+<label class="file-label">Ler PDF do aparelho <input id="local" type="file" accept=".pdf,application/pdf"></label>
+</div>
+<div id="controls" class="actions" hidden><button id="prev">‹ Anterior</button><span id="page" role="status"></span><button id="next">Próxima ›</button><button id="zoom">Ampliar</button></div>
+<p id="status" role="status" class="muted"></p><div id="stage"></div>
+</section>
+</main>
 <script type="module">
 import {cdzCatalog as books} from './viewer/cdz-catalog.js';
-const $=id=>document.getElementById(id), sections=[...new Set(books.map(b=>b.section))], norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-let current=-1,page=0,large=false;
-for(const s of sections){const o=document.createElement('option');o.value=s;o.textContent=s;$('section').append(o);}
-$('section').value=sections.includes('Mangá Clássico')?'Mangá Clássico':sections[0];
-function thumb(id){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1600';}
+import {cdzCover} from './viewer/cdz-cover.js';
+const $=id=>document.getElementById(id);
+$('hero-cover').src=cdzCover;
+const sections=[...new Set(books.map(b=>b.section))];
+const icons={'Enciclopédia Oficial':'✦','Gaidens de Cada Cavaleiro de Ouro':'♌','Mangá Clássico':'⚔','Mangás The Lost Canvas':'✧'};
+const descriptions={'Enciclopédia Oficial':'Guia ilustrado de Saint Seiya','Gaidens de Cada Cavaleiro de Ouro':'Histórias individuais dos Cavaleiros de Ouro','Mangá Clássico':'Série original','Mangás The Lost Canvas':'A Guerra Santa de 243 anos antes'};
+let selected='',current=-1,page=0,large=false,limit=60,doc=null,task=null,serial=0,localMode=false;
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const thumb=id=>'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w1600';
+for(const s of sections){
+ const b=document.createElement('button');b.className='block';b.setAttribute('aria-pressed','false');
+ const icon=document.createElement('span');icon.className='symbol';icon.textContent=icons[s]||'✦';
+ const title=document.createElement('strong');title.textContent=s;
+ const desc=document.createElement('span');desc.className='muted';desc.textContent=(descriptions[s]||'Coleção')+' · '+books.filter(x=>x.section===s).length+' itens';
+ b.append(icon,title,desc);b.onclick=()=>select(s);$('blocks').append(b);
+}
+function select(s){selected=s;limit=60;$('search').value='';$('results').hidden=false;$('section-title').textContent=s;
+ [...$('blocks').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(sections[i]===s)));
+ render();$('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
 function render(){
- const grid=$('grid');grid.replaceChildren();const q=norm($('search').value.trim());let n=0;
- books.forEach((b,i)=>{if(b.section!==$('section').value||!norm(b.title).includes(q))return;n++;
-  const card=document.createElement('article');card.className='card';const img=new Image();img.loading='lazy';img.alt='';img.src=thumb(b.ids[0]);img.onerror=()=>{const p=document.createElement('div');p.className='placeholder';p.textContent=b.type==='pdf'?'PDF':'Mangá';img.replaceWith(p);};card.append(img);
-  const title=document.createElement('strong');title.textContent=b.title;card.append(title);
-  const meta=document.createElement('span');meta.className='muted';meta.textContent=b.type==='pdf'?'PDF':b.ids.length+' páginas em imagens';card.append(meta);
-  const btn=document.createElement('button');btn.textContent='Ler';btn.onclick=()=>open(i);card.append(btn);grid.append(card);
- });$('count').textContent=n+' itens nesta coleção';
+ const q=norm($('search').value.trim());const found=books.map((b,i)=>({b,i})).filter(x=>x.b.section===selected&&norm(x.b.title).includes(q));
+ $('grid').replaceChildren();$('count').textContent=found.length+' itens encontrados';
+ for(const {b,i} of found.slice(0,limit)){
+  const card=document.createElement('article');card.className='card';
+  if(b.section==='Enciclopédia Oficial'){const img=new Image();img.className='cover';img.alt='Capa da enciclopédia';img.src=cdzCover;card.append(img);}
+  else{const img=new Image();img.className='cover';img.alt='';img.loading='lazy';img.src=thumb(b.ids[0]);img.onerror=()=>{const p=document.createElement('div');p.className='placeholder';p.textContent=b.type==='pdf'?'PDF':'Mangá';img.replaceWith(p);};card.append(img);}
+  const title=document.createElement('strong');title.textContent=b.title;
+  const meta=document.createElement('span');meta.className='muted';meta.textContent=b.type==='pdf'?'PDF':b.ids.length+' páginas';
+  const btn=document.createElement('button');btn.textContent='Ler';btn.onclick=()=>open(i);card.append(title,meta,btn);$('grid').append(card);
+ }
+ $('more').hidden=found.length<=limit;
 }
-function open(i){
- current=i;page=0;large=false;$('library').hidden=true;$('reader').hidden=false;
- $('chapter').replaceChildren();books.forEach((b,j)=>{if(b.section!==books[i].section)return;const o=document.createElement('option');o.value=j;o.textContent=b.title;$('chapter').append(o);});
- $('chapter').value=i;draw();window.scrollTo(0,0);
+$('search').oninput=()=>{limit=60;render();};$('more').onclick=()=>{limit+=60;render();};
+$('all').onclick=()=>{selected='';$('results').hidden=true;[...$('blocks').children].forEach(b=>b.setAttribute('aria-pressed','false'));};
+async function clearLocal(){serial++;try{task?.cancel();}catch{}task=null;if(doc){try{await doc.destroy();}catch{}doc=null;}localMode=false;}
+async function open(i){
+ await clearLocal();current=i;page=0;large=false;$('library').hidden=true;$('reader').hidden=false;
+ const b=books[i];$('reader-title').textContent=b.title;$('pdf-actions').hidden=b.type!=='pdf';
+ $('original').href='https://drive.google.com/file/d/'+encodeURIComponent(b.ids[0])+'/view';
+ $('local').value='';if(b.type==='pdf')preview();else drawImage();window.scrollTo(0,0);
 }
-function draw(){
- const b=books[current];if(!b)return;const stage=$('stage');stage.replaceChildren();$('reader-title').textContent=b.title;
- const pdf=b.type==='pdf',id=b.ids[page];$('controls').hidden=pdf;$('controls').style.display=pdf?'none':'flex';$('error').hidden=true;
- $('original').href='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
- if(pdf){const frame=document.createElement('iframe');frame.title='Leitura PDF';frame.src='https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview';stage.append(frame);
- const link=document.createElement('p');const a=document.createElement('a');a.href=$('original').href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir PDF no Google Drive';link.append(a);stage.append(link);return;}
+function preview(){
+ clearLocal();$('controls').hidden=true;$('status').textContent='Prévia fornecida pelo Google Drive.';
+ const f=document.createElement('iframe');f.title='Prévia PDF';f.src='https://drive.google.com/file/d/'+encodeURIComponent(books[current].ids[0])+'/preview';$('stage').replaceChildren(f);
+}
+$('preview').onclick=preview;
+function drawImage(){
+ const b=books[current];$('controls').hidden=false;$('status').textContent='';
  $('page').textContent='Página '+(page+1)+' de '+b.ids.length;$('prev').disabled=page===0;$('next').disabled=page===b.ids.length-1;
- const img=new Image();img.alt='Página '+(page+1);img.style.maxWidth=large?'none':'100%';if(large)img.style.width='1400px';
- img.onerror=()=>{$('error').hidden=false;};img.src=thumb(id);stage.append(img);
+ const img=new Image();img.alt='Página '+(page+1);if(large){img.style.maxWidth='none';img.style.width='1400px';}
+ img.onerror=()=>{$('status').textContent='Não foi possível carregar esta página do Drive.';};img.src=thumb(b.ids[page]);$('stage').replaceChildren(img);
 }
-$('section').onchange=render;$('search').oninput=render;
-$('back').onclick=()=>{current=-1;$('stage').replaceChildren();$('reader').hidden=true;$('library').hidden=false;};
-$('chapter').onchange=()=>open(Number($('chapter').value));
-$('prev').onclick=()=>{if(page>0){page--;draw();}};
-$('next').onclick=()=>{if(page<books[current].ids.length-1){page++;draw();}};
-$('zoom').onclick=()=>{large=!large;$('zoom').textContent=large?'Ajustar':'Ampliar';draw();};
-document.addEventListener('keydown',e=>{if(current<0||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click();});
-render();
+async function drawPdf(){
+ if(!doc)return;const token=++serial;try{task?.cancel();}catch{}
+ $('controls').hidden=false;$('page').textContent='Página '+(page+1)+' de '+doc.numPages;$('prev').disabled=page===0;$('next').disabled=page===doc.numPages-1;
+ try{
+  const p=await doc.getPage(page+1);if(token!==serial)return;
+  const base=p.getViewport({scale:1});const width=Math.max(240,$('stage').clientWidth);
+  const scale=width/base.width*(large?1.7:1)*Math.min(devicePixelRatio||1,2);
+  const vp=p.getViewport({scale});const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
+  canvas.style.width=large?'170%':'100%';canvas.style.maxWidth=large?'none':'100%';canvas.style.height='auto';
+  task=p.render({canvasContext:canvas.getContext('2d'),viewport:vp});await task.promise;if(token!==serial)return;
+  $('stage').replaceChildren(canvas);$('status').textContent='Leitura local · '+doc.numPages+' páginas';
+ }catch(e){if(token===serial&&e.name!=='RenderingCancelledException')$('status').textContent='Não foi possível renderizar esta página.';}
+}
+$('local').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ await clearLocal();const token=++serial;$('stage').replaceChildren();$('status').textContent='Abrindo PDF local…';
+ try{
+  const lib=await import('./viewer/pdf.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./viewer/pdf.worker.mjs',import.meta.url).href;
+  class FileRange extends lib.PDFDataRangeTransport{
+   constructor(f){super(f.size,new Uint8Array(0));this.file=f;}
+   requestDataRange(begin,end){this.file.slice(begin,end).arrayBuffer().then(buf=>this.onDataRange(begin,new Uint8Array(buf))).catch(()=>{$('status').textContent='Falha ao ler o arquivo local.';});}
+  }
+  const loaded=await lib.getDocument({range:new FileRange(file),length:file.size,disableStream:true,disableAutoFetch:true}).promise;
+  if(token!==serial){await loaded.destroy();return;}doc=loaded;localMode=true;page=0;large=false;await drawPdf();
+ }catch(err){if(token===serial)$('status').textContent='Não foi possível abrir o PDF local. Confira se o arquivo está íntegro e sem senha.';}
+};
+$('prev').onclick=()=>{if(page>0){page--;localMode?drawPdf():drawImage();}};
+$('next').onclick=()=>{const n=localMode?doc.numPages:books[current].ids.length;if(page<n-1){page++;localMode?drawPdf():drawImage();}};
+$('zoom').onclick=()=>{large=!large;$('zoom').textContent=large?'Ajustar':'Ampliar';localMode?drawPdf():drawImage();};
+$('back').onclick=()=>{clearLocal();current=-1;$('stage').replaceChildren();$('reader').hidden=true;$('library').hidden=false;};
+document.addEventListener('keydown',e=>{if(current<0||e.target.matches('input,button,a,select'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();});
 </script></body></html>
