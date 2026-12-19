@@ -70,8 +70,9 @@ catalog.push({name:'Toy Story em mangá',files:[],manga:'toy-story',count:1});
 catalog.push({name:'Black Clover',files:[],manga:'black-clover',count:0});
 catalog.push({name:'Naruto',files:[],naruto:true});
 catalog.push({name:'Cavaleiros do Zodíaco',files:[],cdz:true,count:244});
+catalog.push({name:'Harry Potter',files:[],hp:true,count:12});
 const colors=['#55b9ff','#f9a232','#ed657c','#65d5ba','#d0a3ff'];
-const keys=['playstation-oficial','playstation-magazine','heroi','demon-slayer','diarios-de-uma-apotecaria','livros','solo-leveling','toy-story','black-clover','naruto','cavaleiros-do-zodiaco'];
+const keys=['playstation-oficial','playstation-magazine','heroi','demon-slayer','diarios-de-uma-apotecaria','livros','solo-leveling','toy-story','black-clover','naruto','cavaleiros-do-zodiaco','harry-potter'];
 let current=-1;
 const offsets=[];let running=0;catalog.forEach(g=>{offsets.push(running);running+=g.files.length;});
 function tile(el,idx){el.style.backgroundImage='url(viewer/sheet'+Math.floor(idx/64)+'.webp)';el.style.backgroundPosition=(idx%8*100/7)+'% '+(Math.floor(idx%64/8)*100/7)+'%';}
@@ -86,6 +87,11 @@ function albums(){
    img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:8px';
    img.src='https://dw9to29mmj727.cloudfront.net/products/1421587181.jpg';
    img.onerror=()=>{art.textContent='BLACK CLOVER';art.style.cssText='display:grid;place-items:center;background:#263b69;color:#f9a232;border-radius:8px';};art.append(img);
+  }
+  else if(g.hp){
+   art.classList.add('books-art');art.style.cssText='display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#271729';
+   art.textContent='HARRY POTTER';
+   import('./viewer/harry-potter-catalog.js').then(({harryPotterBooks})=>{const img=new Image();img.alt='Capa de A Pedra Filosofal';img.src=harryPotterBooks[0].cover;img.style.cssText='width:100%;height:100%;object-fit:cover';art.replaceChildren(img);}).catch(()=>{});
   }
   else if(g.naruto){
    art.classList.add('books-art');art.style.cssText='display:grid;place-items:center;overflow:hidden;border-radius:8px;background:#21160f';
@@ -102,9 +108,9 @@ function albums(){
   const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);}
   const info=document.createElement('span');info.className='album-info';
   const title=document.createElement('strong');title.textContent=g.name;
-  const count=document.createElement('small');count.textContent=g.naruto?'Naruto e Naruto Gaiden · leitor':g.cdz?'4 coleções · PDF e imagens':g.books?'Biblioteca · 19 títulos':g.personal?'Google Drive · 15 PDFs':g.manga==='black-clover'?'Leitor de mangá':g.manga?g.count+(g.count===1?' volume':' arquivos'):g.files.length+(i===3?' capítulos':' revistas');
-  const enter=document.createElement('span');enter.className='enter';enter.textContent=g.naruto?'Abrir leitor Naruto →':g.manga==='black-clover'?'Abrir leitor Black Clover →':g.books?'Explorar livros →':g.personal?'Abrir álbum →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
-  info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(g.naruto){location.assign('https://naruto-acervo-pixels.sibipirunas405.chatgpt.site/');return;}if(g.cdz){location.assign('cavaleiros-do-zodiaco.html');return;}if(g.manga==='black-clover'){location.assign('https://black-clover-acervo-pixels.vividcharm256.chatgpt.site/');return;}if(g.manga==='solo'){location.assign('https://solo-leveling-acervo-pixels.vividcharm256.chatgpt.site/');return;}if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
+  const count=document.createElement('small');count.textContent=g.hp?'12 livros · PDF':g.naruto?'Naruto e Naruto Gaiden · leitor':g.cdz?'4 coleções · PDF e imagens':g.books?'Biblioteca · 19 títulos':g.personal?'Google Drive · 15 PDFs':g.manga==='black-clover'?'Leitor de mangá':g.manga?g.count+(g.count===1?' volume':' arquivos'):g.files.length+(i===3?' capítulos':' revistas');
+  const enter=document.createElement('span');enter.className='enter';enter.textContent=g.hp?'Abrir biblioteca Harry Potter →':g.naruto?'Abrir leitor Naruto →':g.manga==='black-clover'?'Abrir leitor Black Clover →':g.books?'Explorar livros →':g.personal?'Abrir álbum →':i===3?'Abrir leitor Kimetsu →':'Abrir álbum →';
+  info.append(title,count,enter);button.append(art,info);button.onclick=()=>{if(g.hp){location.assign('harry-potter.html');return;}if(g.naruto){location.assign('https://naruto-acervo-pixels.sibipirunas405.chatgpt.site/');return;}if(g.cdz){location.assign('cavaleiros-do-zodiaco.html');return;}if(g.manga==='black-clover'){location.assign('https://black-clover-acervo-pixels.vividcharm256.chatgpt.site/');return;}if(g.manga==='solo'){location.assign('https://solo-leveling-acervo-pixels.vividcharm256.chatgpt.site/');return;}if(i===3){location.assign('https://kimetsu-leitor-privado.sibipirunas405.chatgpt.site/');return;}location.hash='album='+keys[i];};root.append(button);
  });
 }
 function render(){
@@ -135,6 +141,7 @@ function render(){
 }
 function route(){
  const key=new URLSearchParams(location.hash.slice(1)).get('album');const index=keys.indexOf(key);
+ if(key==='harry-potter'){location.replace('harry-potter.html');return;}
  if(key==='naruto'){location.replace('https://naruto-acervo-pixels.sibipirunas405.chatgpt.site/');return;}
  if(key==='cavaleiros-do-zodiaco'){location.replace('cavaleiros-do-zodiaco.html');return;}
  if(key==='black-clover'){location.replace('https://black-clover-acervo-pixels.vividcharm256.chatgpt.site/');return;}
