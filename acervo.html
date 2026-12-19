@@ -142,7 +142,7 @@ function render(){
  if(g.tolkien){location.assign('senhor-dos-aneis.html');return;}
  if(g.books){
    $('count').textContent='Biblioteca de livros';
-   import('./viewer/books-gallery.js?v=8').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
+   import('./viewer/books-separated.js?v=1').then(m=>m.mountBooks(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar a biblioteca. Atualize a página.';});return;
  }
  if(g.personal){
    $('count').textContent='Google Drive · 15 PDFs';
