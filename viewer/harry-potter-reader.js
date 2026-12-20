@@ -1,4 +1,4 @@
-import {harryPotterBooks as books} from './harry-potter-catalog.js';
+import {harryPotterBooks as books} from './harry-potter-catalog.js?v=5tb-20261220';
 const $=id=>document.getElementById(id);
 const groups=['Todos','Série principal','Peça teatral','Extras','Edição reunida'];
 let group='Todos',current=null,doc=null,loading=null,renderTask=null,page=1,zoom=1,version=0,drawVersion=0,libPromise;
