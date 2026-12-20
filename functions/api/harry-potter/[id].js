@@ -1,5 +1,5 @@
 // Serve apenas os PDFs públicos desta coleção, sem aceitar URLs externas.
-const BOOKS = new Set(["1eNZs89M03LkYT0q2J8JI6GwRBdarux3_","1aa1ko-N54e_RIzzK4bVuw4peVDV7-nKq","1uoqYvWha0PzWZXXpA6u_esD4fI545Muf","1xbQpP5m56_GuBf6bAACJSLL56Bg-upyc","1fdZ9OKuFjZN8n2-BKqTUfuMhpE8YPy-B","1laz0xEkE-kfcAcCf0N85Lcs2faUWu8l8","1uRKSdLAy1COw7qG-PcmQNHfLoQhsie0u","1fmFQh6ub99Q1L5MoRB0UEg75hGGzVjhW","1Z3_CsOvBdvl3gDjLWXF84VY1CLKnv5z9","1xOphn4gS4dKEx6xELqxqp4fiLEMefZuw","1BmDGYMHz_0xuKROVhXvaabu5zpljTweA","1SJplg8p2twTnZZG7XGXLibvg85XlU7Ub"]);
+const BOOKS = new Set(["1-rckO9TK8hhp4HBwe1c3SiTz1iU5iVn1","1leKJbP3NxGy-7UmiJ659vz_ui3q6bFy8","19uB8C2ec-yIgCSKYYmGMKY--7yKvTYQk","1n374AtEMRJMKLz3DaNX06_2plCm1bSPW","1th_oExzQDdSHxh08YYPOoUi29_tj9ZZi","1stwFxk74dteJYe-Cot1_y04afQmE8eUX","1rwKZeXNzGkcnVIWFdk5diewFp78nYXXQ","1p9cXHXtWYjmXIXzcOW8z4I-XUFXW7PnF","14S4oPBk7r-xI8MGpVrA_yI4HsaFV_kQO","13v51hG0us78iotEDu0yxl3wlfpPmfLcW","1XUQ3ujUwyLDmGfk6Im_x4t6U21qoKDa9","1oN9jGHwbte1e0xiHfWVSPWxoVuOS3Wr3"]);
 export async function onRequestGet({request,params}) {
   if (!BOOKS.has(params.id)) return new Response('Livro não encontrado.',{status:404});
   const range=request.headers.get('Range');

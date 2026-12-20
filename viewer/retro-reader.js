@@ -1,17 +1,17 @@
 const $=id=>document.getElementById(id);
 const collection=document.querySelector('script[data-collection]').dataset.collection;
-const {books}=await import('./'+collection+'-catalog.js');
+const {books}=await import('./'+collection+'-catalog.js?v=5tb-20261220');
 let group='Todos',current=null,doc=null,loading=null,controller=null,renderTask=null,page=1,zoom=1,version=0,drawVersion=0,libPromise;
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function catalog(){
  const q=norm($('search').value.trim());
  const list=books.filter(b=>(group==='Todos'||b.group===group)&&norm(b.title).includes(q)).sort((a,b)=>a.title.localeCompare(b.title,'pt-BR',{numeric:true}));
- $('grid').replaceChildren();$('count').textContent=list.length+' edições';
+ $('grid').replaceChildren();$('count').textContent=list.length+(collection==='nintendo'?' arquivos PDF':' edições');
  for(const b of list){
   const card=document.createElement('article');card.className='card';
-  const img=new Image();img.src=b.cover;img.alt='Capa de '+b.title;img.loading='lazy';
+  const img=new Image();img.alt='Capa de '+b.title;img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{const fallback=document.createElement('div');fallback.setAttribute('role','img');fallback.setAttribute('aria-label','Capa indisponível: '+b.title);fallback.style.cssText='width:100%;min-height:155px;display:grid;place-items:center;text-align:center;background:#10172d;border-radius:5px;padding:12px';fallback.textContent=b.title;img.replaceWith(fallback);};img.src=b.cover;
   const title=document.createElement('strong');title.textContent=b.title;
-  const meta=document.createElement('small');meta.textContent=b.group+' · PDF';
+  const meta=document.createElement('small');meta.textContent=b.group+' · PDF'+(b.note?' · '+b.note:'');
   const btn=document.createElement('button');btn.textContent='Ler revista';btn.onclick=()=>open(b,true);
   card.append(img,title,meta,btn);$('grid').append(card);
  }
