@@ -33,7 +33,7 @@ $('google-prepare').onclick=async()=>{
 };
 function validToken(){return Boolean(token&&Date.now()<expires);}
 function picker(){
- const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setIncludeFolders(true).setSelectFolderEnabled(false).setParent('15T4rwsDovMqx5oBHyVcyDQC2JyAAwokY');
+ const view=new google.picker.DocsView(google.picker.ViewId.DOCS).setIncludeFolders(true).setSelectFolderEnabled(false).setParent('15H-U5kD9EYseJUs7kdbeSaCv01yvv4Z4');
  const p=new google.picker.PickerBuilder().addView(view).enableFeature(google.picker.Feature.MULTISELECT_ENABLED)
   .setOAuthToken(token).setDeveloperKey(config.key).setAppId(config.project).setOrigin(location.origin)
   .setCallback(data=>{
