@@ -1,5 +1,5 @@
 import {openDriveComic} from './drive-comic.js?v=2';
-import {manga} from './manga-catalog.js?v=2';
+import {manga} from './manga-catalog.js?v=5tb-20261220';
 const make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e};
 function open(item){
  if(item.format==='cbz'||item.format==='cbr'){openDriveComic(item);return;}

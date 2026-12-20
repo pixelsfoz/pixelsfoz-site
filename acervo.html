@@ -120,9 +120,9 @@ function albums(){
   else if(g.manga){
    art.classList.add('books-art');art.textContent=g.name;
    art.style.cssText='display:grid;place-items:center;text-align:center;font-weight:bold;color:#fff;background:#263b69;border-radius:8px;overflow:hidden';
-   import('./viewer/manga-catalog.js').then(({manga})=>{if(manga[g.manga].cover){const img=document.createElement('img');img.alt='';img.src=manga[g.manga].cover;img.style.cssText='width:100%;height:100%;object-fit:cover';art.replaceChildren(img);}}).catch(()=>{});
+   import('./viewer/manga-catalog.js?v=5tb-20261220').then(({manga})=>{if(manga[g.manga].cover){const img=document.createElement('img');img.alt='';img.src=manga[g.manga].cover;img.style.cssText='width:100%;height:100%;object-fit:cover';art.replaceChildren(img);}}).catch(()=>{});
   }
-  else if(g.personal){art.classList.add('books-art');art.textContent='Diários';import('./viewer/apothecary-covers.js').then(({apothecaryCovers})=>{const src=apothecaryCovers['1eNK-GRfcK440qWMoXsUkUcUrZkID8wqV'];if(!src)return;const img=document.createElement('img');img.alt='';img.src=src;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:8px';art.replaceChildren(img);}).catch(()=>{});}else{
+  else if(g.personal){art.classList.add('books-art');art.textContent='Diários';import('./viewer/apothecary-covers.js?v=5tb-20261220').then(({apothecaryCovers})=>{const src=apothecaryCovers['1eNK-GRfcK440qWMoXsUkUcUrZkID8wqV'];if(!src)return;const img=document.createElement('img');img.alt='';img.src=src;img.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:8px';art.replaceChildren(img);}).catch(()=>{});}else{
   const back=document.createElement('span');back.className='tile back';tile(back,offsets[i]+Math.min(1,g.files.length-1));
   const front=document.createElement('span');front.className='tile front';tile(front,offsets[i]);art.append(back,front);}
   const info=document.createElement('span');info.className='album-info';
@@ -137,7 +137,7 @@ function render(){
  const g=catalog[current],q=norm($('q').value.trim());let total=0;
  if(g.manga){
    $('count').textContent='Acervo de mangás';
-   import('./viewer/manga-gallery.js?v=5').then(m=>{if(grid.isConnected)m.mountManga(grid,g.manga,q);}).catch(()=>{grid.textContent='Não foi possível abrir o álbum. Atualize a página.';});return;
+   import('./viewer/manga-gallery.js?v=6-5tb').then(m=>{if(grid.isConnected)m.mountManga(grid,g.manga,q);}).catch(()=>{grid.textContent='Não foi possível abrir o álbum. Atualize a página.';});return;
  }
  if(g.tolkien){location.assign('senhor-dos-aneis.html');return;}
  if(g.books){
@@ -146,7 +146,7 @@ function render(){
  }
  if(g.personal){
    $('count').textContent='Google Drive · 15 PDFs';
-   import('./viewer/apothecary-drive.js?v=2').then(m=>m.mountApothecaryDrive(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
+   import('./viewer/apothecary-drive.js?v=3-5tb').then(m=>m.mountApothecaryDrive(grid,q)).catch(()=>{grid.textContent='Não foi possível carregar o álbum. Atualize a página.';});return;
  }
  g.files.forEach((f,j)=>{
   if(!norm(g.name+' '+f.name).includes(q))return;total++;

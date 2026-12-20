@@ -1,5 +1,5 @@
-import {apothecaryCovers} from './apothecary-covers.js';
-import {apothecaryFiles} from './apothecary-catalog.js';
+import {apothecaryCovers} from './apothecary-covers.js?v=5tb-20261220';
+import {apothecaryFiles} from './apothecary-catalog.js?v=5tb-20261220';
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;}
 export function mountApothecaryDrive(grid,query=''){
