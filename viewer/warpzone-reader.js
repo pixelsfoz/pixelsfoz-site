@@ -1,4 +1,4 @@
-import {warpZoneBooks as books} from './warpzone-catalog.js';
+import {warpZoneBooks as books} from './warpzone-catalog.js?v=5tb-20261220';
 const $=id=>document.getElementById(id);
 const groups=['Todos','Edições regulares','Especiais','Indies'];
 let group='Todos',current=null,doc=null,loading=null,renderTask=null,page=1,zoom=1,version=0,drawVersion=0,libPromise,controller=null;
