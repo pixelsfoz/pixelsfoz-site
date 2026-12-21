@@ -170,7 +170,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Reúne em um único volume digital a saga principal de Harry Potter.",
     "pages": 2017,
-    "modifiedTime": "2026-12-19T04:43:26.443Z",
+    "modifiedTime": "2026-12-20T11:44:24.938Z",
     "md5Checksum": "15a9004ffe4c323c57a57a4056dfc66e",
     "publicAccess": "reader"
   },
@@ -184,7 +184,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Harry descobre o mundo bruxo e inicia seus estudos em Hogwarts.",
     "pages": 172,
-    "modifiedTime": "2026-12-19T04:43:24.710Z",
+    "modifiedTime": "2026-12-20T11:44:42.430Z",
     "md5Checksum": "8ba1a08dd512b79d737f713309c744eb",
     "publicAccess": "reader"
   },
@@ -198,7 +198,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Harry retorna a Hogwarts e investiga os ataques ligados à Câmara Secreta.",
     "pages": 192,
-    "modifiedTime": "2026-12-19T04:43:23.997Z",
+    "modifiedTime": "2026-12-20T11:45:08.005Z",
     "md5Checksum": "3da4800a4c69ba1f57fe6bf9ae7b9c6e",
     "publicAccess": "reader"
   },
@@ -212,7 +212,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "O passado de Harry reaparece com a fuga de Sirius Black de Azkaban.",
     "pages": 243,
-    "modifiedTime": "2026-12-19T04:43:24.678Z",
+    "modifiedTime": "2026-12-20T11:44:34.585Z",
     "md5Checksum": "9edc97cd4016aa45a71cc1be581c89b2",
     "publicAccess": "reader"
   },
@@ -226,7 +226,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "O Torneio Tribruxo conduz Harry a desafios perigosos e ao retorno de Voldemort.",
     "pages": 402,
-    "modifiedTime": "2026-12-19T04:43:25.117Z",
+    "modifiedTime": "2026-12-20T11:44:29.320Z",
     "md5Checksum": "98197f75aef139b3fe176d16cd5cbfd2",
     "publicAccess": "reader"
   },
@@ -240,7 +240,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Harry enfrenta a negação do retorno de Voldemort e a repressão em Hogwarts.",
     "pages": 534,
-    "modifiedTime": "2026-12-19T04:43:11.209Z",
+    "modifiedTime": "2026-12-20T11:44:47.483Z",
     "md5Checksum": "4fc6c57993279b430ad51d6775db7bc3",
     "publicAccess": "reader"
   },
@@ -254,7 +254,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Dumbledore revela a história de Voldemort enquanto Harry busca um meio de derrotá-lo.",
     "pages": 352,
-    "modifiedTime": "2026-12-19T04:43:11.202Z",
+    "modifiedTime": "2026-12-20T11:44:38.258Z",
     "md5Checksum": "b6d0b768b52726c1600681ff156882e2",
     "publicAccess": "reader"
   },
@@ -268,7 +268,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Harry, Rony e Hermione procuram as Horcruxes na batalha final contra Voldemort.",
     "pages": 529,
-    "modifiedTime": "2026-12-19T04:43:11.277Z",
+    "modifiedTime": "2026-12-20T11:45:00.856Z",
     "md5Checksum": "e502c3bc39af72be0f99e12e97d7e57e",
     "publicAccess": "reader"
   },
@@ -282,7 +282,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Peça teatral ambientada anos depois da saga, acompanhando Harry adulto e a nova geração.",
     "pages": 192,
-    "modifiedTime": "2026-12-19T04:43:11.277Z",
+    "modifiedTime": "2026-12-20T11:45:04.343Z",
     "md5Checksum": "35aff57263df5660782bda30a05dcc93",
     "publicAccess": "reader"
   },
@@ -296,7 +296,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Guia do mundo bruxo sobre criaturas mágicas e seus habitats.",
     "pages": 49,
-    "modifiedTime": "2026-12-19T04:43:26.443Z",
+    "modifiedTime": "2026-12-20T11:44:51.313Z",
     "md5Checksum": "877ffdf12d29f16b7d1f6f22df5aa210",
     "publicAccess": "reader"
   },
@@ -310,7 +310,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "Coletânea de contos tradicionais do mundo bruxo.",
     "pages": 63,
-    "modifiedTime": "2026-12-19T04:43:25.045Z",
+    "modifiedTime": "2026-12-20T11:45:14.976Z",
     "md5Checksum": "621a31f2a07d3ef7a22c2306a1aaa085",
     "publicAccess": "reader"
   },
@@ -324,7 +324,7 @@ export const driveBooks = [
     "author": "J. K. Rowling",
     "description": "História e regras do esporte mais popular do mundo bruxo.",
     "pages": 47,
-    "modifiedTime": "2026-12-19T04:43:24.523Z",
+    "modifiedTime": "2026-12-20T11:44:54.904Z",
     "md5Checksum": "765daddbc610561ab85fadeb0bdfbb65",
     "publicAccess": "reader"
   }
