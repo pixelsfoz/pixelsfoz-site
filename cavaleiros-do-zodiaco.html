@@ -98,7 +98,16 @@ async function open(i){
  await clearLocal();current=i;page=0;large=false;$('library').hidden=true;$('reader').hidden=false;
  const b=books[i];$('reader-title').textContent=b.title;$('pdf-actions').hidden=b.type!=='pdf';
  $('original').href='https://drive.google.com/file/d/'+encodeURIComponent(b.ids[0])+'/view';
- $('local').value='';if(b.type==='pdf')preview();else drawImage();window.scrollTo(0,0);
+ $('local').value='';if(b.type==='pdf')loadRemote(b);else drawImage();window.scrollTo(0,0);
+}
+async function loadRemote(b){
+ const token=++serial;$('stage').replaceChildren();$('controls').hidden=true;$('status').textContent='Abrindo PDF…';
+ try{
+ const lib=await import('./viewer/pdf.mjs');lib.GlobalWorkerOptions.workerSrc=new URL('./viewer/pdf.worker.mjs',import.meta.url).href;
+ const remote=await lib.getDocument({url:'/api/acervo/'+encodeURIComponent(b.ids[0]),disableAutoFetch:true,disableStream:true,rangeChunkSize:524288}).promise;
+ if(token!==serial){await remote.destroy();return}
+ doc=remote;localMode=true;await drawPdf();
+ }catch{if(token===serial)preview()}
 }
 function preview(){
  clearLocal();$('controls').hidden=true;$('status').textContent='Prévia fornecida pelo Google Drive.';
@@ -121,7 +130,7 @@ async function drawPdf(){
   const vp=p.getViewport({scale});const canvas=document.createElement('canvas');canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);
   canvas.style.width=large?'170%':'100%';canvas.style.maxWidth=large?'none':'100%';canvas.style.height='auto';
   task=p.render({canvasContext:canvas.getContext('2d'),viewport:vp});await task.promise;if(token!==serial)return;
-  $('stage').replaceChildren(canvas);$('status').textContent='Leitura local · '+doc.numPages+' páginas';
+  $('stage').replaceChildren(canvas);$('status').textContent='PDF · '+doc.numPages+' páginas';
  }catch(e){if(token===serial&&e.name!=='RenderingCancelledException')$('status').textContent='Não foi possível renderizar esta página.';}
 }
 $('local').onchange=async e=>{
@@ -142,4 +151,4 @@ $('next').onclick=()=>{const n=localMode?doc.numPages:books[current].ids.length;
 $('zoom').onclick=()=>{large=!large;$('zoom').textContent=large?'Ajustar':'Ampliar';localMode?drawPdf():drawImage();};
 $('back').onclick=()=>{clearLocal();current=-1;$('stage').replaceChildren();$('reader').hidden=true;$('library').hidden=false;};
 document.addEventListener('keydown',e=>{if(current<0||e.target.matches('input,button,a,select'))return;if(e.key==='ArrowLeft')$('prev').click();if(e.key==='ArrowRight')$('next').click();});
-</script></body></html>
+</script><script src="/viewer/pixels-touch.js?v=21"></script></body></html>
