@@ -53,10 +53,10 @@ body{background:radial-gradient(ellipse at top right,#34462e,#15291f 35%,#0b1815
 <div id="stage"></div><p id="reader-status" role="status"></p>
 <div id="fallback" hidden><button id="retry-reader">Tentar novamente</button><label class="remember"><input id="remember-local" type="checkbox"> Lembrar neste aparelho</label><label>Selecionar CBR já salvo no aparelho <input id="local-cbr" type="file" accept=".cbr,.cbz,.rar,.zip"></label></div>
 </dialog>
-<script type="module" src="viewer/reader.js?v=10"></script>
+<script type="module" src="viewer/reader.js?v=21"></script>
 <script type="module">
-import {mountBooks} from './viewer/books-separated.js?v=1';
+import {mountBooks} from './viewer/books-separated.js?v=21';
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 const render=()=>mountBooks(grid,q.value.trim(),'tolkien').catch(()=>{grid.textContent='Não foi possível carregar a coleção.';});
 q.addEventListener('input',render);render();
-</script></body></html>
+</script><script src="/viewer/pixels-touch.js?v=21"></script></body></html>
