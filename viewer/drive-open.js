@@ -1,4 +1,4 @@
-import './format-reader.js';
+import './format-reader.js?v=21';
 
 let panel, heading, frame, warning, picker;
 function setup(){
@@ -21,6 +21,10 @@ function setup(){
 }
 export async function openDriveBook(item,status){
  if(!/^[A-Za-z0-9_-]{20,100}$/.test(item.id))return;
+ if(item.format==='pdf'&&!item.invalidPdf&&window.openPixelsReader)return window.openPixelsReader(item.id,item.title||item.filename,'pdf');
+ if(['mobi','epub','cbz','cbr'].includes(item.format)){
+  try{status.textContent='Abrindo…';const response=await fetch('/api/acervo/'+encodeURIComponent(item.id));if(!response.ok)throw Error();const file=new File([await response.blob()],item.filename);status.textContent='';await window.openAnyPixelsFile(file);return;}catch{status.textContent='Falha ao abrir o arquivo.'}
+ }
  setup();heading.textContent=item.title||item.filename;
  const invalid=!!item.invalidPdf;
  const localOnly=['epub','mobi','cbr','cbz'].includes(item.format);

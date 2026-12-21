@@ -19,7 +19,12 @@ function makeUI(){
  next=button('→',()=>go(page+1));smaller=button('A−',()=>zoom(-10));bigger=button('A+',()=>zoom(10));
  button('Fechar',()=>dialog.close());
  frame=document.createElement('iframe');frame.title='Conteúdo do livro';frame.setAttribute('sandbox','allow-same-origin');frame.style.cssText='width:100%;flex:1;border:0;background:#fff';
- panel.append(bar,frame);dialog.append(panel);document.body.append(dialog);
+ panel.classList.add('px-keep');panel.append(bar,frame);
+ window.pixelsGestures?.(dialog,[frame],bar,d=>{
+ const sc=frame.contentDocument?.scrollingElement;
+ if(sc&&((d>0&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(d<0&&sc.scrollTop>1)))sc.scrollBy(0,d*sc.clientHeight*.9);
+ else (d>0?next:prev).click();
+ });dialog.append(panel);document.body.append(dialog);
  dialog.addEventListener('close',()=>{void dispose();});
 }
 async function dispose(){

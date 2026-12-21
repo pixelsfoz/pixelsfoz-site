@@ -23,7 +23,7 @@ export function mountApothecaryDrive(grid,query=''){
     const title=el('strong','',volume?'Volume '+String(volume).padStart(2,'0')+(list.length>1?' · Versão '+(i+1):''):'Diários de uma Apotecária');
     const filename=el('small','personal-filename',f.name);
     const read=el('button','read','Ler PDF');
-    const action=async()=>{try{await import('./reader.js?v=10');if(!window.openPixelsReader)throw Error();await window.openPixelsReader(f.id,title.textContent,'pdf');}catch{alert('Não foi possível iniciar o leitor. Atualize a página e tente novamente.');}};
+    const action=async()=>{try{await import('./reader.js?v=21');if(!window.openPixelsReader)throw Error();await window.openPixelsReader(f.id,title.textContent,'pdf');}catch{alert('Não foi possível iniciar o leitor. Atualize a página e tente novamente.');}};
     cover.onclick=read.onclick=action;card.append(cover,title,filename,read);grid.append(card);
    });
   }
