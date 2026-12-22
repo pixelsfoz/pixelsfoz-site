@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Estatísticas · Pixels Real Acessórios</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui;color:#f2f6ff;background:radial-gradient(ellipse at 20% 0,#113769,transparent 54%),#061128;min-height:100vh}
+main{max-width:1060px;margin:auto;padding:clamp(16px,4vw,42px)}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:9px 0;letter-spacing:-.04em}h2{font-size:1.12rem;margin:0}p,small{color:#bed1ed}a{color:#93d7ff}
+.tag{font:bold 12px monospace;letter-spacing:.17em;color:#ffc369}.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+button,select{background:#132d53;color:white;border:1px solid #3b6598;padding:10px 13px;border-radius:9px;font:600 .92rem system-ui;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#ffb55a}button[aria-pressed=true]{background:#ffad44;color:#08152b;border-color:transparent}
+.controls{margin:20px 0;justify-content:flex-start;gap:6px}.controls button{flex:auto}
+#cards,#lists{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.panel{background:#0e2040;border:1px solid #2c4f80;border-radius:14px;padding:clamp(13px,2vw,23px);min-width:0}
+#cards .panel{border-top:3px solid #0093e5}#cards strong{display:block;font-size:clamp(1.65rem,4vw,2.4rem);color:#ffc369}
+.row{margin:17px 0;overflow-wrap:anywhere}.row div{display:flex;align-items:start;justify-content:space-between;gap:12px;font-size:.92rem}.row small{display:block;margin:2px 0}.row i{display:block;border-radius:6px;background:linear-gradient(90deg,#226cd8,#55caff);height:6px;margin-top:6px}
+#status{font-size:.9rem}.help{margin-top:22px;font-size:.88rem}.help p{margin:6px 0}
+@media(max-width:680px){#lists{grid-template-columns:1fr}#cards{grid-template-columns:1fr 1fr;gap:9px}.controls button{padding:10px 7px;font-size:.84rem}}
+</style></head><body>
+<header><a href="/">Pixels</a></header>
+<main><div class="line"><span class="tag">PIXELS / PAINEL PÚBLICO</span><button id="refresh">Atualizar ↻</button></div>
+<h1>Estatísticas</h1>
+<p id="status" role="status">Consultando os contadores…</p>
+<div id="report" hidden>
+<div class="line"><div class="controls" aria-label="Período"><button data-period="today">Hoje</button><button data-period="week">Esta semana</button><button data-period="month">Este mês</button><button data-period="total">Total</button></div>
+<select id="scope" aria-label="Página ou coleção"><option value="">Todas as páginas</option></select></div>
+<div id="cards"></div><div id="lists"></div>
+</div>
+<div class="help"><p>Uma visualização corresponde à abertura de uma página ou seção. A mesma pessoa pode gerar várias visualizações.</p>
+<p>Os pedidos de leitura contam cliques na capa ou no botão de leitura. Nos leitores externos, contamos somente o clique de saída.</p>
+<p>Contagem iniciada com a ativação. Semana a partir de segunda-feira, no horário de Brasília. O painel não conta as próprias visitas.</p></div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('pt-BR');
+let rows=[],period='today',albums={};
+const pageName=p=>({'/index':'Início','/acervo':'Acervo'}[p]||albums[p.slice(1)]||p.slice(1).replaceAll('-',' '));
+function add(parent,tag,text,cls=''){
+ const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el;
+}
+function render(){
+ const visible=rows.filter(r=>!$('scope').value||r.page===$('scope').value);
+ document.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.period===period));
+ $('cards').replaceChildren();$('lists').replaceChildren();
+ for(const [kind,name,heading] of [['view','Visualizações','Páginas e seções'],['album','Cliques em álbuns','Álbuns mais acessados'],['item','Pedidos de leitura','Publicações mais procuradas'],['click','Interações','Cliques e buscas por área']]){
+ const list=visible.filter(r=>r.kind===kind&&r[period]>0).sort((a,b)=>b[period]-a[period]);
+ const card=add($('cards'),'div','','panel');add(card,'small',name);add(card,'strong',fmt(list.reduce((n,r)=>n+r[period],0)));
+ const panel=add($('lists'),'section','','panel');add(panel,'h2',heading);
+ if(!list.length){add(panel,'p','Sem registros neste período.');continue}
+ let count=0;
+ function more(){
+ for(const r of list.slice(count,count+6)){
+ const row=add(panel,'div','','row'),line=add(row,'div','');
+ add(line,'span',r.label||pageName(r.page));add(line,'b',fmt(r[period]));
+ if(kind==='item'||kind==='click')add(row,'small',pageName(r.page));
+ add(row,'i','').style.width=Math.max(1,100*r[period]/list[0][period])+'%';
+ }
+ count+=6;
+ if(count<list.length){const b=add(panel,'button','Mostrar mais');b.onclick=()=>{b.remove();more()}}
+ }
+ more();
+ }
+}
+async function refresh(){
+ $('refresh').disabled=true;
+ try{
+ const res=await fetch('/api/px-counts',{cache:'no-store'}),data=await res.json();
+ if(!res.ok||!data.rows){$('report').hidden=true;$('status').textContent=data.status==='inactive'?'Contagem ainda não ativada.':'Contadores temporariamente indisponíveis.';return}
+ rows=data.rows;albums=data.albums;
+ const prev=$('scope').value;$('scope').length=1;
+ for(const p of [...new Set(rows.map(r=>r.page))].sort())$('scope').add(new Option(pageName(p),p));
+ $('scope').value=prev;
+ $('status').textContent='Atualizado em '+new Date().toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+' · Brasília';
+ render();$('report').hidden=false;
+ }catch{$('report').hidden=true;$('status').textContent='Não foi possível carregar as estatísticas. Tente atualizar.'}
+ finally{$('refresh').disabled=false}
+}
+$('refresh').onclick=refresh;$('scope').onchange=render;
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;render()});
+refresh();
+})();
+</script></body></html>
