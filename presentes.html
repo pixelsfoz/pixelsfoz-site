@@ -139,6 +139,8 @@ input::placeholder{color:#bbd1ec}
 #vitrine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 article{background:#102246;border:1px solid #294975;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 article:has([aria-pressed=true]){border-color:#f9a232}
+.gift-icon{display:grid;place-content:center;text-align:center;gap:10px;aspect-ratio:1;background:radial-gradient(ellipse at top,#1155c0,transparent 85%),#071127;color:#ffcb73;font:900 clamp(12px,2vw,18px) system-ui;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #0093e5}
+.gift-icon span{font:clamp(36px,7vw,78px)/1.3 system-ui}
 .photo{padding:0;border:0;position:relative;background:#050e21;cursor:zoom-in}
 .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .photo.ad img{object-fit:contain}
@@ -189,11 +191,31 @@ article[data-cat="5"]{border-top-color:#27c699}
 <use href="#gift" transform="translate(238 169) scale(.77)" color="#f9a232"></use>
 </svg></section>
 <div class="tools">
-<div id="filters" role="group" aria-label="Categorias"><button type="button" data-filter="0" aria-pressed="true">Todos</button><button type="button" data-filter="novos" aria-pressed="false">Novidades de 22/12</button><button type="button" data-filter="1" aria-pressed="false">Jogos</button><button type="button" data-filter="2" aria-pressed="false">Áudio e TV</button><button type="button" data-filter="3" aria-pressed="false">Decoração</button><button type="button" data-filter="4" aria-pressed="false">Brinquedos</button><button type="button" data-filter="5" aria-pressed="false">Utilidades</button><button type="button" data-filter="6" aria-pressed="false">Tecnologia</button><button type="button" data-filter="7" aria-pressed="false">Papelaria e artes</button></div>
+<div id="filters" role="group" aria-label="Categorias"><button type="button" data-filter="0" aria-pressed="true">Todos</button><button type="button" data-filter="novos" aria-pressed="false">Novidades de 22 e 23/12</button><button type="button" data-filter="1" aria-pressed="false">Jogos</button><button type="button" data-filter="2" aria-pressed="false">Áudio e TV</button><button type="button" data-filter="3" aria-pressed="false">Decoração</button><button type="button" data-filter="4" aria-pressed="false">Brinquedos</button><button type="button" data-filter="5" aria-pressed="false">Utilidades</button><button type="button" data-filter="6" aria-pressed="false">Tecnologia</button><button type="button" data-filter="7" aria-pressed="false">Papelaria e artes</button></div>
 <input type="search" id="search" placeholder="Buscar presente…" aria-label="Buscar presente">
 </div>
 <p id="result" role="status"></p>
 <section id="vitrine" aria-label="Presentes">
+<article data-id="px-20261223-baralhos" data-cat="1" data-date="2026-12-23">
+<div class="gift-icon" aria-hidden="true"><span>♠️ ♥️</span>Cartas</div>
+<div class="info"><small>Jogos · 23/12</small><h3>Baralhos</h3><span class="detail">Espanhol e Copag 139</span><strong class="px-edition">A partir de R$ 10,00</strong></div>
+</article>
+<article data-id="px-20261223-blocos" data-cat="4" data-date="2026-12-23">
+<div class="gift-icon" aria-hidden="true"><span>🧱</span>Blocos</div>
+<div class="info"><small>Brinquedos · 23/12</small><h3>Brinquedos de montar</h3><span class="detail">Blocos estilo LEGO · My World e Flowers</span><strong class="px-edition">A partir de R$ 10,00</strong></div>
+</article>
+<article data-id="px-20261223-gloss" data-cat="5" data-date="2026-12-23">
+<div class="gift-icon" aria-hidden="true"><span>🐝</span>Gloss</div>
+<div class="info"><small>Utilidades · 23/12</small><h3>Gloss labial com alça para celular</h3><span class="detail">Shimmer Lip Oil · modelo abelhinha</span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261223-i18" data-cat="6" data-date="2026-12-23">
+<div class="gift-icon" aria-hidden="true"><span>📱</span>Android</div>
+<div class="info"><small>Tecnologia · 23/12</small><h3>Celular Android i18 Pro Max</h3><span class="detail">Cor vinho · 16 GB de RAM e 1 TB de armazenamento</span><strong class="px-edition">R$ 1.299,00</strong></div>
+</article>
+<article data-id="px-20261223-canivetes" data-cat="5" data-date="2026-12-23">
+<div class="gift-icon" aria-hidden="true"><span>🧰</span>Ferramentas</div>
+<div class="info"><small>Utilidades · 23/12</small><h3>Canivetes de bolso Luatek e B-Max</h3><span class="detail">Aço inoxidável · 4 modelos</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
 <article data-id="px-20261222-0-15" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/9be7dbdb9c89609cfbda.webp" aria-label="Ampliar anúncio de Jogo de cartas UNO"><img src="assets/presentes/9be7dbdb9c89609cfbda.webp" loading="eager" alt="Jogo de cartas UNO" decoding="async"></button>
 <div class="info"><small>Jogos · 22/12</small><h3>Jogo de cartas UNO</h3><span class="detail">2 a 10 jogadores</span><strong class="px-edition">R$ 15,00</strong></div>
@@ -797,7 +819,7 @@ function filter(){
   const term=normalize($('#search').value);
   let total=0;
   for(const card of document.querySelectorAll('#vitrine article')){
-    card.hidden=(cat==='novos' ? card.dataset.date!=='2026-12-22' : cat!=='0' && card.dataset.cat!==cat) || !normalize(card.querySelector('h3').textContent+' '+card.querySelector('small').textContent+' '+card.querySelector('.detail').textContent+' '+card.querySelector('.px-edition').textContent).includes(term);
+    card.hidden=(cat==='novos' ? !['2026-12-22','2026-12-23'].includes(card.dataset.date) : cat!=='0' && card.dataset.cat!==cat) || !normalize(card.querySelector('h3').textContent+' '+card.querySelector('small').textContent+' '+card.querySelector('.detail').textContent+' '+card.querySelector('.px-edition').textContent).includes(term);
     if(!card.hidden)total++;
   }
   $('#result').textContent=total ? total+(total===1?' presente':' presentes') : 'Nenhum presente encontrado. Tente outro nome ou categoria.';
