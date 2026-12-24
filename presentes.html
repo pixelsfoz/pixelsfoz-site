@@ -139,8 +139,6 @@ input::placeholder{color:#bbd1ec}
 #vitrine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 article{background:#102246;border:1px solid #294975;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 article:has([aria-pressed=true]){border-color:#f9a232}
-.gift-icon{display:grid;place-content:center;text-align:center;gap:10px;aspect-ratio:1;background:radial-gradient(ellipse at top,#1155c0,transparent 85%),#071127;color:#ffcb73;font:900 clamp(12px,2vw,18px) system-ui;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid #0093e5}
-.gift-icon span{font:clamp(36px,7vw,78px)/1.3 system-ui}
 .photo{padding:0;border:0;position:relative;background:#050e21;cursor:zoom-in}
 .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .photo.ad img{object-fit:contain}
@@ -191,454 +189,166 @@ article[data-cat="5"]{border-top-color:#27c699}
 <use href="#gift" transform="translate(238 169) scale(.77)" color="#f9a232"></use>
 </svg></section>
 <div class="tools">
-<div id="filters" role="group" aria-label="Categorias"><button type="button" data-filter="0" aria-pressed="true">Todos</button><button type="button" data-filter="novos" aria-pressed="false">Novidades de 22 e 23/12</button><button type="button" data-filter="1" aria-pressed="false">Jogos</button><button type="button" data-filter="2" aria-pressed="false">Áudio e TV</button><button type="button" data-filter="3" aria-pressed="false">Decoração</button><button type="button" data-filter="4" aria-pressed="false">Brinquedos</button><button type="button" data-filter="5" aria-pressed="false">Utilidades</button><button type="button" data-filter="6" aria-pressed="false">Tecnologia</button><button type="button" data-filter="7" aria-pressed="false">Papelaria e artes</button></div>
+<div id="filters" role="group" aria-label="Categorias"><button type="button" data-filter="0" aria-pressed="true">Todos</button><button type="button" data-filter="1" aria-pressed="false">Jogos</button><button type="button" data-filter="2" aria-pressed="false">Áudio e TV</button><button type="button" data-filter="3" aria-pressed="false">Decoração</button><button type="button" data-filter="4" aria-pressed="false">Brinquedos</button><button type="button" data-filter="5" aria-pressed="false">Utilidades</button><button type="button" data-filter="6" aria-pressed="false">Tecnologia</button><button type="button" data-filter="7" aria-pressed="false">Papelaria e artes</button></div>
 <input type="search" id="search" placeholder="Buscar presente…" aria-label="Buscar presente">
 </div>
 <p id="result" role="status"></p>
 <section id="vitrine" aria-label="Presentes">
 <article data-id="px-20261223-baralhos" data-cat="1" data-date="2026-12-23">
-<div class="gift-icon" aria-hidden="true"><span>♠️ ♥️</span>Cartas</div>
-<div class="info"><small>Jogos · 23/12</small><h3>Baralhos</h3><span class="detail">Espanhol e Copag 139</span><strong class="px-edition">A partir de R$ 10,00</strong></div>
-</article>
-<article data-id="px-20261223-blocos" data-cat="4" data-date="2026-12-23">
-<div class="gift-icon" aria-hidden="true"><span>🧱</span>Blocos</div>
-<div class="info"><small>Brinquedos · 23/12</small><h3>Brinquedos de montar</h3><span class="detail">Blocos estilo LEGO · My World e Flowers</span><strong class="px-edition">A partir de R$ 10,00</strong></div>
-</article>
-<article data-id="px-20261223-gloss" data-cat="5" data-date="2026-12-23">
-<div class="gift-icon" aria-hidden="true"><span>🐝</span>Gloss</div>
-<div class="info"><small>Utilidades · 23/12</small><h3>Gloss labial com alça para celular</h3><span class="detail">Shimmer Lip Oil · modelo abelhinha</span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="px-20261223-i18" data-cat="6" data-date="2026-12-23">
-<div class="gift-icon" aria-hidden="true"><span>📱</span>Android</div>
-<div class="info"><small>Tecnologia · 23/12</small><h3>Celular Android i18 Pro Max</h3><span class="detail">Cor vinho · 16 GB de RAM e 1 TB de armazenamento</span><strong class="px-edition">R$ 1.299,00</strong></div>
-</article>
-<article data-id="px-20261223-canivetes" data-cat="5" data-date="2026-12-23">
-<div class="gift-icon" aria-hidden="true"><span>🧰</span>Ferramentas</div>
-<div class="info"><small>Utilidades · 23/12</small><h3>Canivetes de bolso Luatek e B-Max</h3><span class="detail">Aço inoxidável · 4 modelos</span><strong class="px-edition">R$ 30,00</strong></div>
+<button type="button" class="photo ad" data-large="assets/presentes/baralhos-2312.webp" aria-label="Ampliar anúncio de Baralhos"><img src="assets/presentes/baralhos-2312.webp" loading="eager" alt="Baralhos" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Baralhos</h3><span class="detail">Espanhol e Copag 139</span><strong class="px-edition">A partir de R$ 10,00</strong></div>
 </article>
 <article data-id="px-20261222-0-15" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/9be7dbdb9c89609cfbda.webp" aria-label="Ampliar anúncio de Jogo de cartas UNO"><img src="assets/presentes/9be7dbdb9c89609cfbda.webp" loading="eager" alt="Jogo de cartas UNO" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Jogo de cartas UNO</h3><span class="detail">2 a 10 jogadores</span><strong class="px-edition">R$ 15,00</strong></div>
-</article>
-<article data-id="px-20261222-47-200" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/64a60bba1d31deeed123.webp" aria-label="Ampliar anúncio de Blocos de montar Mario"><img src="assets/presentes/64a60bba1d31deeed123.webp" loading="eager" alt="Blocos de montar Mario" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Blocos de montar Mario</h3><span class="detail">490 peças</span><strong class="px-edition">R$ 200,00</strong></div>
-</article>
-<article data-id="px-20261222-15-50" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/57dd5be88eb0692d94dd.webp" aria-label="Ampliar anúncio de Mini câmera A9"><img src="assets/presentes/57dd5be88eb0692d94dd.webp" loading="lazy" alt="Mini câmera A9" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Mini câmera A9</h3><span class="detail">Wi-Fi e detecção de movimento</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261222-80-120" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/97cbddbcaa1f45ac4858.webp" aria-label="Ampliar anúncio de Labubu Vintage"><img src="assets/presentes/97cbddbcaa1f45ac4858.webp" loading="lazy" alt="Labubu Vintage" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Labubu Vintage</h3><span class="detail">Caixa surpresa estilo Coca-Cola</span><strong class="px-edition">R$ 120,00</strong></div>
-</article>
-<article data-id="px-20261222-41-850" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/1d26c6f6e6c0a9be6663.webp" aria-label="Ampliar anúncio de Celular Xiaomi Redmi 15C"><img src="assets/presentes/1d26c6f6e6c0a9be6663.webp" loading="lazy" alt="Celular Xiaomi Redmi 15C" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Celular Xiaomi Redmi 15C</h3><span class="detail">256 GB</span><strong class="px-edition">R$ 850,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Jogo de cartas UNO</h3><span class="detail">2 a 10 jogadores</span><strong class="px-edition">R$ 15,00</strong></div>
 </article>
 <article data-id="px-20261222-1-50" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/121f3746231ffa1021e3.webp" aria-label="Ampliar anúncio de Lata de cards Pokémon"><img src="assets/presentes/121f3746231ffa1021e3.webp" loading="lazy" alt="Lata de cards Pokémon" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Lata de cards Pokémon</h3><span class="detail">Preço por lata</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261222-71-55" data-cat="3" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/fd6407a6934439816470.webp" aria-label="Ampliar anúncio de Luminária LED esfera de cristal"><img src="assets/presentes/fd6407a6934439816470.webp" loading="lazy" alt="Luminária LED esfera de cristal" decoding="async"></button>
-<div class="info"><small>Decoração · 22/12</small><h3>Luminária LED esfera de cristal</h3><span class="detail">Modelos variados</span><strong class="px-edition">R$ 55,00</strong></div>
-</article>
-<article data-id="px-20261222-7-190" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/28bac9569a670108f6a2.webp" aria-label="Ampliar anúncio de Carrinho Spray Stunt Car"><img src="assets/presentes/28bac9569a670108f6a2.webp" loading="lazy" alt="Carrinho Spray Stunt Car" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Carrinho Spray Stunt Car</h3><span class="detail">Controle remoto • Escala 1:16</span><strong class="px-edition">R$ 190,00</strong></div>
-</article>
-<article data-id="px-20261222-2-170" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/695d79de91b593ae0bca.webp" aria-label="Ampliar anúncio de Caixa de som retrô EcoPower EP-F305"><img src="assets/presentes/695d79de91b593ae0bca.webp" loading="lazy" alt="Caixa de som retrô EcoPower EP-F305" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som retrô EcoPower EP-F305</h3><span class="detail">Rádio e carregamento solar</span><strong class="px-edition">R$ 170,00</strong></div>
-</article>
-<article data-id="px-20261222-3-160" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/874211202f00355b84cf.webp" aria-label="Ampliar anúncio de Caixa de som retrô EcoPower EP-F107B"><img src="assets/presentes/874211202f00355b84cf.webp" loading="lazy" alt="Caixa de som retrô EcoPower EP-F107B" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som retrô EcoPower EP-F107B</h3><span class="detail">Rádio e Bluetooth</span><strong class="px-edition">R$ 160,00</strong></div>
-</article>
-<article data-id="px-20261222-4-190" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/6b6aad6d97633134ec6c.webp" aria-label="Ampliar anúncio de Caixa de som retrô Prosper MK-321"><img src="assets/presentes/6b6aad6d97633134ec6c.webp" loading="lazy" alt="Caixa de som retrô Prosper MK-321" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som retrô Prosper MK-321</h3><span class="detail">20 W e Bluetooth</span><strong class="px-edition">R$ 190,00</strong></div>
-</article>
-<article data-id="px-20261222-5-200" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/97c406bc2ff43015dbef.webp" aria-label="Ampliar anúncio de TV Stick"><img src="assets/presentes/97c406bc2ff43015dbef.webp" loading="lazy" alt="TV Stick" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>TV Stick</h3><span class="detail">HDMI e controle remoto</span><strong class="px-edition">R$ 200,00</strong></div>
-</article>
-<article data-id="px-20261222-6-260" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/a7af444634fae1474d71.webp" aria-label="Ampliar anúncio de Câmera Smart Wi-Fi"><img src="assets/presentes/a7af444634fae1474d71.webp" loading="lazy" alt="Câmera Smart Wi-Fi" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Câmera Smart Wi-Fi</h3><span class="detail">Duas lentes e visão 360°</span><strong class="px-edition">R$ 260,00</strong></div>
-</article>
-<article data-id="px-20261222-8-150" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/b749ea6374d4ab30f98b.webp" aria-label="Ampliar anúncio de Microfone sem fio B-Max BM-242"><img src="assets/presentes/b749ea6374d4ab30f98b.webp" loading="lazy" alt="Microfone sem fio B-Max BM-242" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Microfone sem fio B-Max BM-242</h3><span class="detail">2 em 1 com receptor</span><strong class="px-edition">R$ 150,00</strong></div>
-</article>
-<article data-id="px-20261222-9-65" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/e2fa600c1c65073cde3a.webp" aria-label="Ampliar anúncio de Caixas de som B-Max BM-S207"><img src="assets/presentes/e2fa600c1c65073cde3a.webp" loading="lazy" alt="Caixas de som B-Max BM-S207" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixas de som B-Max BM-S207</h3><span class="detail">RGB para computador</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="px-20261222-10-300" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/c2bd669e4ad09e84d08b.webp" aria-label="Ampliar anúncio de Câmera veicular Hikvision K2"><img src="assets/presentes/c2bd669e4ad09e84d08b.webp" loading="lazy" alt="Câmera veicular Hikvision K2" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Câmera veicular Hikvision K2</h3><span class="detail">Dashcam Full HD</span><strong class="px-edition">R$ 300,00</strong></div>
-</article>
-<article data-id="px-20261222-11-40" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/73139e7ffe0c5d1f2d68.webp" aria-label="Ampliar anúncio de Lâmpada LED com caixa de som"><img src="assets/presentes/73139e7ffe0c5d1f2d68.webp" loading="lazy" alt="Lâmpada LED com caixa de som" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Lâmpada LED com caixa de som</h3><span class="detail">RGB e Bluetooth</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261222-12-60" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/43d3d1f220526687c361.webp" aria-label="Ampliar anúncio de Microfone de mesa Kapbom KA-6817"><img src="assets/presentes/43d3d1f220526687c361.webp" loading="lazy" alt="Microfone de mesa Kapbom KA-6817" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Microfone de mesa Kapbom KA-6817</h3><span class="detail">Conexão P2</span><strong class="px-edition">R$ 60,00</strong></div>
-</article>
-<article data-id="px-20261222-14-40" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/24c5532f54ed9c2741cd.webp" aria-label="Ampliar anúncio de Máquina de corte Mini Dragão"><img src="assets/presentes/24c5532f54ed9c2741cd.webp" loading="lazy" alt="Máquina de corte Mini Dragão" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Máquina de corte Mini Dragão</h3><span class="detail">TX2229-QH recarregável</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261222-16-30" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/0018be09363a2d81f636.webp" aria-label="Ampliar anúncio de Ring light para celular LUO"><img src="assets/presentes/0018be09363a2d81f636.webp" loading="lazy" alt="Ring light para celular LUO" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Ring light para celular LUO</h3><span class="detail">Três tons de luz</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-17-220" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/6885a27c5c4f19c02a6f.webp" aria-label="Ampliar anúncio de Alto-falante Inova RAD-12426"><img src="assets/presentes/6885a27c5c4f19c02a6f.webp" loading="lazy" alt="Alto-falante Inova RAD-12426" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Alto-falante Inova RAD-12426</h3><span class="detail">Bluetooth portátil</span><strong class="px-edition">R$ 220,00</strong></div>
-</article>
-<article data-id="px-20261222-18-65" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/0dc134d7ff69c2719eac.webp" aria-label="Ampliar anúncio de Caixas de som B-Max BM-S206"><img src="assets/presentes/0dc134d7ff69c2719eac.webp" loading="lazy" alt="Caixas de som B-Max BM-S206" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixas de som B-Max BM-S206</h3><span class="detail">Par estéreo de 6 W</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="px-20261222-19-120" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/5aa062695ed01aa41db5.webp" aria-label="Ampliar anúncio de Caixa de som Inova KV-9849"><img src="assets/presentes/5aa062695ed01aa41db5.webp" loading="lazy" alt="Caixa de som Inova KV-9849" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som Inova KV-9849</h3><span class="detail">Bluetooth e LED RGB</span><strong class="px-edition">R$ 120,00</strong></div>
-</article>
-<article data-id="px-20261222-20-50" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/f3a1b90e5da1af027a55.webp" aria-label="Ampliar anúncio de Mini caixa de som Inova KV-88740"><img src="assets/presentes/f3a1b90e5da1af027a55.webp" loading="lazy" alt="Mini caixa de som Inova KV-88740" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Mini caixa de som Inova KV-88740</h3><span class="detail">Bluetooth portátil</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261222-21-95" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/0e9345ccf096fce48a0d.webp" aria-label="Ampliar anúncio de Splitter HDMI Kapbom KA-5135"><img src="assets/presentes/0e9345ccf096fce48a0d.webp" loading="lazy" alt="Splitter HDMI Kapbom KA-5135" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Splitter HDMI Kapbom KA-5135</h3><span class="detail">1 entrada e 4 saídas</span><strong class="px-edition">R$ 95,00</strong></div>
-</article>
-<article data-id="px-20261222-22-170" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/842dd66049405cd5ffe7.webp" aria-label="Ampliar anúncio de Repetidor Wi-Fi TP-Link N300"><img src="assets/presentes/842dd66049405cd5ffe7.webp" loading="lazy" alt="Repetidor Wi-Fi TP-Link N300" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Repetidor Wi-Fi TP-Link N300</h3><span class="detail">TL-WA855RE</span><strong class="px-edition">R$ 170,00</strong></div>
-</article>
-<article data-id="px-20261222-23-170" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/7bbf570169c19bec78d1.webp" aria-label="Ampliar anúncio de Switch TP-Link TL-SG1005D"><img src="assets/presentes/7bbf570169c19bec78d1.webp" loading="lazy" alt="Switch TP-Link TL-SG1005D" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Switch TP-Link TL-SG1005D</h3><span class="detail">5 portas Gigabit</span><strong class="px-edition">R$ 170,00</strong></div>
-</article>
-<article data-id="px-20261222-24-80" data-cat="3" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/9130497c1ec8267b481b.webp" aria-label="Ampliar anúncio de Lâmpada de projeção Sunset Lamp"><img src="assets/presentes/9130497c1ec8267b481b.webp" loading="lazy" alt="Lâmpada de projeção Sunset Lamp" decoding="async"></button>
-<div class="info"><small>Decoração · 22/12</small><h3>Lâmpada de projeção Sunset Lamp</h3><span class="detail">Efeito pôr do sol</span><strong class="px-edition">R$ 80,00</strong></div>
-</article>
-<article data-id="px-20261222-25-225" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/31650fe315c4e90b46de.webp" aria-label="Ampliar anúncio de Lanterna holofote B-Max"><img src="assets/presentes/31650fe315c4e90b46de.webp" loading="lazy" alt="Lanterna holofote B-Max" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Lanterna holofote B-Max</h3><span class="detail">TD-6000A-30W-T6</span><strong class="px-edition">R$ 225,00</strong></div>
-</article>
-<article data-id="px-20261222-26-180" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/9e5d53cb09a140067989.webp" aria-label="Ampliar anúncio de Caixa de som EcoPower EP-2301"><img src="assets/presentes/9e5d53cb09a140067989.webp" loading="lazy" alt="Caixa de som EcoPower EP-2301" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som EcoPower EP-2301</h3><span class="detail">Bluetooth e rádio FM</span><strong class="px-edition">R$ 180,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Lata de cards Pokémon</h3><span class="detail">Preço por lata</span><strong class="px-edition">R$ 50,00</strong></div>
 </article>
 <article data-id="px-20261222-27-15" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/4300eb9f81595337bec9.webp" aria-label="Ampliar anúncio de Cubo mágico"><img src="assets/presentes/4300eb9f81595337bec9.webp" loading="lazy" alt="Cubo mágico" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Cubo mágico</h3><span class="detail">Diversos modelos</span><strong class="px-edition">A partir de R$ 15,00</strong></div>
-</article>
-<article data-id="px-20261222-28-30" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/722b9341c4dccb8f8a7f.webp" aria-label="Ampliar anúncio de Pinguins Escorrega"><img src="assets/presentes/722b9341c4dccb8f8a7f.webp" loading="lazy" alt="Pinguins Escorrega" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Pinguins Escorrega</h3><span class="detail">Pista com luzes e música</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-29-40" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/c954a37e6d3306b3fe5a.webp" aria-label="Ampliar anúncio de Caderneta Bobbie Goods"><img src="assets/presentes/c954a37e6d3306b3fe5a.webp" loading="lazy" alt="Caderneta Bobbie Goods" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Caderneta Bobbie Goods</h3><span class="detail">Para colorir</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261222-29-30" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/c954a37e6d3306b3fe5a.webp" aria-label="Ampliar anúncio de Caderneta Sonic"><img src="assets/presentes/c954a37e6d3306b3fe5a.webp" loading="lazy" alt="Caderneta Sonic" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Caderneta Sonic</h3><span class="detail">Para colorir</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-30-70" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/13c3b9f018cc88223ae7.webp" aria-label="Ampliar anúncio de Caixa de som Ewtto Xtreme Bass"><img src="assets/presentes/13c3b9f018cc88223ae7.webp" loading="lazy" alt="Caixa de som Ewtto Xtreme Bass" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som Ewtto Xtreme Bass</h3><span class="detail">Bluetooth e LED RGB</span><strong class="px-edition">R$ 70,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Cubo mágico</h3><span class="detail">Diversos modelos</span><strong class="px-edition">A partir de R$ 15,00</strong></div>
 </article>
 <article data-id="px-20261222-31-150" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/ad39377f97816753b31d.webp" aria-label="Ampliar anúncio de Controle Xbox 360 com fio"><img src="assets/presentes/ad39377f97816753b31d.webp" loading="lazy" alt="Controle Xbox 360 com fio" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Controle Xbox 360 com fio</h3><span class="detail">USB para console e PC</span><strong class="px-edition">R$ 150,00</strong></div>
-</article>
-<article data-id="px-20261222-32-30" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/e097a7ca3fd0b146b763.webp" aria-label="Ampliar anúncio de Corda de pular infantil"><img src="assets/presentes/e097a7ca3fd0b146b763.webp" loading="lazy" alt="Corda de pular infantil" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Corda de pular infantil</h3><span class="detail">Pegadores coloridos</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-33-25" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/e5e0f3aa5be7e8f0806e.webp" aria-label="Ampliar anúncio de Gaita de boca Bee"><img src="assets/presentes/e5e0f3aa5be7e8f0806e.webp" loading="lazy" alt="Gaita de boca Bee" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Gaita de boca Bee</h3><span class="detail">Modelo infantil</span><strong class="px-edition">R$ 25,00</strong></div>
-</article>
-<article data-id="px-20261222-34-65" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/898ab1fdf5d72e8ca122.webp" aria-label="Ampliar anúncio de Canetas acrílicas • 36 cores"><img src="assets/presentes/898ab1fdf5d72e8ca122.webp" loading="lazy" alt="Canetas acrílicas • 36 cores" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Canetas acrílicas • 36 cores</h3><span class="detail">Estojo Acrylic Marker</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="px-20261222-34-50" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/898ab1fdf5d72e8ca122.webp" aria-label="Ampliar anúncio de Canetas acrílicas • 24 cores"><img src="assets/presentes/898ab1fdf5d72e8ca122.webp" loading="lazy" alt="Canetas acrílicas • 24 cores" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Canetas acrílicas • 24 cores</h3><span class="detail">Estojo Acrylic Marker</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261222-35-25" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/558c947a3646cad2ca59.webp" aria-label="Ampliar anúncio de LOL Surprise Confetti Pop"><img src="assets/presentes/558c947a3646cad2ca59.webp" loading="lazy" alt="LOL Surprise Confetti Pop" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>LOL Surprise Confetti Pop</h3><span class="detail">Série 3</span><strong class="px-edition">R$ 25,00</strong></div>
-</article>
-<article data-id="px-20261222-36-50" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/fe7c73927687ef80d979.webp" aria-label="Ampliar anúncio de Pianinho musical para bebês"><img src="assets/presentes/fe7c73927687ef80d979.webp" loading="lazy" alt="Pianinho musical para bebês" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Pianinho musical para bebês</h3><span class="detail">Luzes e músicas</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261222-37-65" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/c3b7e8e28dcffba99d62.webp" aria-label="Ampliar anúncio de Polvo musical"><img src="assets/presentes/c3b7e8e28dcffba99d62.webp" loading="lazy" alt="Polvo musical" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Polvo musical</h3><span class="detail">Dança e canta</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="px-20261222-38-20" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/9ab609d353ed1952308b.webp" aria-label="Ampliar anúncio de Sugar Squeeze Ball"><img src="assets/presentes/9ab609d353ed1952308b.webp" loading="lazy" alt="Sugar Squeeze Ball" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Sugar Squeeze Ball</h3><span class="detail">Bola sensorial com glitter</span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="px-20261222-39-30" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 24 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 24 peças" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Canetas Touch • 24 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-39-40" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 48 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 48 peças" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Canetas Touch • 48 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261222-39-55" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 60 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 60 peças" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Canetas Touch • 60 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 55,00</strong></div>
-</article>
-<article data-id="px-20261222-39-65" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 80 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 80 peças" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Canetas Touch • 80 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="px-20261222-40-25" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/3feaa917a8c1579666ed.webp" aria-label="Ampliar anúncio de Blocos de montar veículos"><img src="assets/presentes/3feaa917a8c1579666ed.webp" loading="lazy" alt="Blocos de montar veículos" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Blocos de montar veículos</h3><span class="detail">A partir de 3 anos</span><strong class="px-edition">R$ 25,00</strong></div>
-</article>
-<article data-id="px-20261222-42-130" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/3d9d7de6c4ace33efddd.webp" aria-label="Ampliar anúncio de Sanfona infantil"><img src="assets/presentes/3d9d7de6c4ace33efddd.webp" loading="lazy" alt="Sanfona infantil" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Sanfona infantil</h3><span class="detail">Estilo acordeon</span><strong class="px-edition">R$ 130,00</strong></div>
-</article>
-<article data-id="px-20261222-43-200" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/1ffb1e474852c0d5fad7.webp" aria-label="Ampliar anúncio de Smartwatch Haylou Solar Neo"><img src="assets/presentes/1ffb1e474852c0d5fad7.webp" loading="lazy" alt="Smartwatch Haylou Solar Neo" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Smartwatch Haylou Solar Neo</h3><span class="detail">Relógio inteligente</span><strong class="px-edition">R$ 200,00</strong></div>
-</article>
-<article data-id="px-20261222-44-30" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/f5917dfa03eb7d71340a.webp" aria-label="Ampliar anúncio de Ventilador portátil"><img src="assets/presentes/f5917dfa03eb7d71340a.webp" loading="lazy" alt="Ventilador portátil" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Ventilador portátil</h3><span class="detail">Recarregável por USB</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-45-200" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/30e364a90a56f30f2f97.webp" aria-label="Ampliar anúncio de Webcam Logitech C270"><img src="assets/presentes/30e364a90a56f30f2f97.webp" loading="lazy" alt="Webcam Logitech C270" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Webcam Logitech C270</h3><span class="detail">HD 720p com microfone</span><strong class="px-edition">R$ 200,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Controle Xbox 360 com fio</h3><span class="detail">USB para console e PC</span><strong class="px-edition">R$ 150,00</strong></div>
 </article>
 <article data-id="px-20261222-46-140" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/ccb5d98f8bd3764ba385.webp" aria-label="Ampliar anúncio de Controle Bluetooth Inova"><img src="assets/presentes/ccb5d98f8bd3764ba385.webp" loading="lazy" alt="Controle Bluetooth Inova" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Controle Bluetooth Inova</h3><span class="detail">Suporte para celular</span><strong class="px-edition">R$ 140,00</strong></div>
-</article>
-<article data-id="px-20261222-49-1300" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/a83528ef77515a7a2b13.webp" aria-label="Ampliar anúncio de Celular Infinix Hot 50 Pro+"><img src="assets/presentes/a83528ef77515a7a2b13.webp" loading="lazy" alt="Celular Infinix Hot 50 Pro+" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Celular Infinix Hot 50 Pro+</h3><span class="detail">256 GB • Edição JKT48</span><strong class="px-edition">R$ 1.300,00</strong></div>
-</article>
-<article data-id="px-20261222-50-200" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/94b9e6449b2d86d9deb0.webp" aria-label="Ampliar anúncio de Boneco Grogu Star Wars"><img src="assets/presentes/94b9e6449b2d86d9deb0.webp" loading="lazy" alt="Boneco Grogu Star Wars" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Boneco Grogu Star Wars</h3><span class="detail">Colecionável de 35 cm</span><strong class="px-edition">R$ 200,00</strong></div>
-</article>
-<article data-id="px-20261222-51-80" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/1d6f3a0a1846615d5807.webp" aria-label="Ampliar anúncio de Aparador de pelos Inova U-771"><img src="assets/presentes/1d6f3a0a1846615d5807.webp" loading="lazy" alt="Aparador de pelos Inova U-771" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Aparador de pelos Inova U-771</h3><span class="detail">Recarregável por USB</span><strong class="px-edition">R$ 80,00</strong></div>
-</article>
-<article data-id="px-20261222-52-87" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/729a2ea4fb178c4acaa5.webp" aria-label="Ampliar anúncio de Aparador Britânia Trimmer"><img src="assets/presentes/729a2ea4fb178c4acaa5.webp" loading="lazy" alt="Aparador Britânia Trimmer" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Aparador Britânia Trimmer</h3><span class="detail">2 em 1</span><strong class="px-edition">R$ 87,00</strong></div>
-</article>
-<article data-id="px-20261222-53-100" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/5a38fd31a86af60b9dc2.webp" aria-label="Ampliar anúncio de Aparador Nova Serra NS-389B"><img src="assets/presentes/5a38fd31a86af60b9dc2.webp" loading="lazy" alt="Aparador Nova Serra NS-389B" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Aparador Nova Serra NS-389B</h3><span class="detail">Barba e bigode</span><strong class="px-edition">R$ 100,00</strong></div>
-</article>
-<article data-id="px-20261222-54-70" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/24aff8788a9e19dfcaf4.webp" aria-label="Ampliar anúncio de Máquina de corte Dragão Inova"><img src="assets/presentes/24aff8788a9e19dfcaf4.webp" loading="lazy" alt="Máquina de corte Dragão Inova" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Máquina de corte Dragão Inova</h3><span class="detail">LFJ-13386</span><strong class="px-edition">R$ 70,00</strong></div>
-</article>
-<article data-id="px-20261222-55-40" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/b29fc459543e17d9facc.webp" aria-label="Ampliar anúncio de Suporte magnético para celular"><img src="assets/presentes/b29fc459543e17d9facc.webp" loading="lazy" alt="Suporte magnético para celular" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Suporte magnético para celular</h3><span class="detail">Para notebook e monitor</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261222-56-60" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/27151fea464c956eb01c.webp" aria-label="Ampliar anúncio de Câmera de ré Quanta QTCR30"><img src="assets/presentes/27151fea464c956eb01c.webp" loading="lazy" alt="Câmera de ré Quanta QTCR30" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Câmera de ré Quanta QTCR30</h3><span class="detail">Lente de 170°</span><strong class="px-edition">R$ 60,00</strong></div>
-</article>
-<article data-id="px-20261222-57-220" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/b6330554f1ff4fe9f042.webp" aria-label="Ampliar anúncio de Microfone condensador RGB Onistek"><img src="assets/presentes/b6330554f1ff4fe9f042.webp" loading="lazy" alt="Microfone condensador RGB Onistek" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Microfone condensador RGB Onistek</h3><span class="detail">ON-MC846</span><strong class="px-edition">R$ 220,00</strong></div>
-</article>
-<article data-id="px-20261222-58-100" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/f3e7634dd0fbd277954f.webp" aria-label="Ampliar anúncio de Kit com 2 microfones Inova"><img src="assets/presentes/f3e7634dd0fbd277954f.webp" loading="lazy" alt="Kit com 2 microfones Inova" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Kit com 2 microfones Inova</h3><span class="detail">MD-12633</span><strong class="px-edition">R$ 100,00</strong></div>
-</article>
-<article data-id="px-20261222-59-50" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/6387bf65ee55e064b167.webp" aria-label="Ampliar anúncio de Microfone vocal Kapbom KA-M303"><img src="assets/presentes/6387bf65ee55e064b167.webp" loading="lazy" alt="Microfone vocal Kapbom KA-M303" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Microfone vocal Kapbom KA-M303</h3><span class="detail">Com fio</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261222-60-70" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/1f1e974d8596f9dcdfb1.webp" aria-label="Ampliar anúncio de Microfone condensador Inova"><img src="assets/presentes/1f1e974d8596f9dcdfb1.webp" loading="lazy" alt="Microfone condensador Inova" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Microfone condensador Inova</h3><span class="detail">MIC-8641</span><strong class="px-edition">R$ 70,00</strong></div>
-</article>
-<article data-id="px-20261222-61-125" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/c9dfcf170052058ebf1e.webp" aria-label="Ampliar anúncio de Repetidor Wi-Fi Xiaomi"><img src="assets/presentes/c9dfcf170052058ebf1e.webp" loading="lazy" alt="Repetidor Wi-Fi Xiaomi" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Repetidor Wi-Fi Xiaomi</h3><span class="detail">Range Extender Pro</span><strong class="px-edition">R$ 125,00</strong></div>
-</article>
-<article data-id="px-20261222-62-200" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/8876dc9affb2eab1135a.webp" aria-label="Ampliar anúncio de Roteador Huawei AX2S"><img src="assets/presentes/8876dc9affb2eab1135a.webp" loading="lazy" alt="Roteador Huawei AX2S" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Roteador Huawei AX2S</h3><span class="detail">Wi-Fi 6</span><strong class="px-edition">R$ 200,00</strong></div>
-</article>
-<article data-id="px-20261222-63-120" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/53248b215ecdf32e4926.webp" aria-label="Ampliar anúncio de Switch Gigabit F&amp;L-828"><img src="assets/presentes/53248b215ecdf32e4926.webp" loading="lazy" alt="Switch Gigabit F&amp;L-828" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Switch Gigabit F&amp;L-828</h3><span class="detail">5 portas RJ45</span><strong class="px-edition">R$ 120,00</strong></div>
-</article>
-<article data-id="px-20261222-64-80" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/e092ca615f390b7ddb8d.webp" aria-label="Ampliar anúncio de Switch de rede 10/100"><img src="assets/presentes/e092ca615f390b7ddb8d.webp" loading="lazy" alt="Switch de rede 10/100" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Switch de rede 10/100</h3><span class="detail">5 portas RJ45</span><strong class="px-edition">R$ 80,00</strong></div>
-</article>
-<article data-id="px-20261222-65-125" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/b2e9310c6ae9b793b187.webp" aria-label="Ampliar anúncio de Caixa de som Bluetooth X-Tech"><img src="assets/presentes/b2e9310c6ae9b793b187.webp" loading="lazy" alt="Caixa de som Bluetooth X-Tech" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som Bluetooth X-Tech</h3><span class="detail">5 W e rádio FM</span><strong class="px-edition">R$ 125,00</strong></div>
-</article>
-<article data-id="px-20261222-66-45" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/439601d18c896c27e80d.webp" aria-label="Ampliar anúncio de Mini caixas de som B-Max BM-S205"><img src="assets/presentes/439601d18c896c27e80d.webp" loading="lazy" alt="Mini caixas de som B-Max BM-S205" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Mini caixas de som B-Max BM-S205</h3><span class="detail">Para PC e notebook</span><strong class="px-edition">R$ 45,00</strong></div>
-</article>
-<article data-id="px-20261222-67-75" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/252772f39372cde0eba8.webp" aria-label="Ampliar anúncio de Caixa de som Inova Prime KV-20273"><img src="assets/presentes/252772f39372cde0eba8.webp" loading="lazy" alt="Caixa de som Inova Prime KV-20273" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Caixa de som Inova Prime KV-20273</h3><span class="detail">Bluetooth e RGB</span><strong class="px-edition">R$ 75,00</strong></div>
-</article>
-<article data-id="px-20261222-68-120" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/ba66e9228d3345e750d4.webp" aria-label="Ampliar anúncio de Mini caixa de som Go 3"><img src="assets/presentes/ba66e9228d3345e750d4.webp" loading="lazy" alt="Mini caixa de som Go 3" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Mini caixa de som Go 3</h3><span class="detail">Portátil sem fio</span><strong class="px-edition">R$ 120,00</strong></div>
-</article>
-<article data-id="px-20261222-69-40" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/28b879d82b8c1f0fa6a8.webp" aria-label="Ampliar anúncio de Dolphin Game"><img src="assets/presentes/28b879d82b8c1f0fa6a8.webp" loading="lazy" alt="Dolphin Game" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Dolphin Game</h3><span class="detail">Pista de golfinhos</span><strong class="px-edition">R$ 40,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Controle Bluetooth Inova</h3><span class="detail">Suporte para celular</span><strong class="px-edition">R$ 140,00</strong></div>
 </article>
 <article data-id="px-20261222-70-60" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/9a18d625867cb674feeb.webp" aria-label="Ampliar anúncio de Bateria para controle Xbox 360"><img src="assets/presentes/9a18d625867cb674feeb.webp" loading="lazy" alt="Bateria para controle Xbox 360" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Bateria para controle Xbox 360</h3><span class="detail">Kapbom KAP-H360 com cabo USB</span><strong class="px-edition">R$ 60,00</strong></div>
-</article>
-<article data-id="px-20261222-72-30" data-cat="4" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/95d1328be9615ca869ef.webp" aria-label="Ampliar anúncio de Pop It eletrônico"><img src="assets/presentes/95d1328be9615ca869ef.webp" loading="lazy" alt="Pop It eletrônico" decoding="async"></button>
-<div class="info"><small>Brinquedos · 22/12</small><h3>Pop It eletrônico</h3><span class="detail">Jogo interativo</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-73-49" data-cat="5" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/a24128cd83970b5c64cb.webp" aria-label="Ampliar anúncio de Papa-bolinhas elétrico"><img src="assets/presentes/a24128cd83970b5c64cb.webp" loading="lazy" alt="Papa-bolinhas elétrico" decoding="async"></button>
-<div class="info"><small>Utilidades · 22/12</small><h3>Papa-bolinhas elétrico</h3><span class="detail">Lint Remover 2028</span><strong class="px-edition">R$ 49,00</strong></div>
-</article>
-<article data-id="px-20261222-74-120" data-cat="2" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/b686cfa288b8e5981239.webp" aria-label="Ampliar anúncio de Fone para capacete Helmet Y10"><img src="assets/presentes/b686cfa288b8e5981239.webp" loading="lazy" alt="Fone para capacete Helmet Y10" decoding="async"></button>
-<div class="info"><small>Áudio e TV · 22/12</small><h3>Fone para capacete Helmet Y10</h3><span class="detail">Sem fio</span><strong class="px-edition">R$ 120,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Bateria para controle Xbox 360</h3><span class="detail">Kapbom KAP-H360 com cabo USB</span><strong class="px-edition">R$ 60,00</strong></div>
 </article>
 <article data-id="px-20261222-75-140" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/bb0ee6e2d16f328565ae.webp" aria-label="Ampliar anúncio de Controle Xtrike Me GP-42"><img src="assets/presentes/bb0ee6e2d16f328565ae.webp" loading="lazy" alt="Controle Xtrike Me GP-42" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Controle Xtrike Me GP-42</h3><span class="detail">PS2, PS3 e PC</span><strong class="px-edition">R$ 140,00</strong></div>
-</article>
-<article data-id="px-20261222-76-80" data-cat="6" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/786602c23d8e3ffde27a.webp" aria-label="Ampliar anúncio de Kit Studio e Streamer Inova"><img src="assets/presentes/786602c23d8e3ffde27a.webp" loading="lazy" alt="Kit Studio e Streamer Inova" decoding="async"></button>
-<div class="info"><small>Tecnologia · 22/12</small><h3>Kit Studio e Streamer Inova</h3><span class="detail">SP-416 com iluminação LED</span><strong class="px-edition">R$ 80,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Controle Xtrike Me GP-42</h3><span class="detail">PS2, PS3 e PC</span><strong class="px-edition">R$ 140,00</strong></div>
 </article>
 <article data-id="px-20261222-77-100" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/cb2f51b2a1c3db152897.webp" aria-label="Ampliar anúncio de Álbum para cards Pokémon"><img src="assets/presentes/cb2f51b2a1c3db152897.webp" loading="lazy" alt="Álbum para cards Pokémon" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Álbum para cards Pokémon</h3><span class="detail">Modelos variados</span><strong class="px-edition">R$ 100,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Álbum para cards Pokémon</h3><span class="detail">Modelos variados</span><strong class="px-edition">R$ 100,00</strong></div>
 </article>
 <article data-id="px-20261222-78-5" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/2d99592d0859d3ff48d4.webp" aria-label="Ampliar anúncio de Cards Pokémon e Dragon Ball"><img src="assets/presentes/2d99592d0859d3ff48d4.webp" loading="lazy" alt="Cards Pokémon e Dragon Ball" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Cards Pokémon e Dragon Ball</h3><span class="detail">Preço por envelope</span><strong class="px-edition">R$ 5,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Cards Pokémon e Dragon Ball</h3><span class="detail">Preço por envelope</span><strong class="px-edition">R$ 5,00</strong></div>
 </article>
 <article data-id="px-20261222-79-30" data-cat="1" data-date="2026-12-22">
 <button type="button" class="photo ad" data-large="assets/presentes/096ab71efbbc3ac56dbe.webp" aria-label="Ampliar anúncio de Crocodile Crazy"><img src="assets/presentes/096ab71efbbc3ac56dbe.webp" loading="lazy" alt="Crocodile Crazy" decoding="async"></button>
-<div class="info"><small>Jogos · 22/12</small><h3>Crocodile Crazy</h3><span class="detail">Jogo do crocodilo dentista</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261222-81-80" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/dcff8cd45b8cc07faeb9.webp" aria-label="Ampliar anúncio de Kit de artesanato grande"><img src="assets/presentes/dcff8cd45b8cc07faeb9.webp" loading="lazy" alt="Kit de artesanato grande" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Kit de artesanato grande</h3><span class="detail">Miçangas com maleta</span><strong class="px-edition">R$ 80,00</strong></div>
-</article>
-<article data-id="px-20261222-82-40" data-cat="7" data-date="2026-12-22">
-<button type="button" class="photo ad" data-large="assets/presentes/ab4f7c8d409183f80f60.webp" aria-label="Ampliar anúncio de Kit de artesanato infantil"><img src="assets/presentes/ab4f7c8d409183f80f60.webp" loading="lazy" alt="Kit de artesanato infantil" decoding="async"></button>
-<div class="info"><small>Papelaria e artes · 22/12</small><h3>Kit de artesanato infantil</h3><span class="detail">Pulseiras e colares</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261217-0" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/934284bef2a17de9c057.webp" aria-label="Ampliar anúncio de Cacto dançarino"><img src="assets/presentes/934284bef2a17de9c057.webp" loading="lazy" alt="Cacto dançarino" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Cacto dançarino</h3><span class="detail">Luzes e movimento</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="px-20261217-1" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/d20295234718e22c37c3.webp" aria-label="Ampliar anúncio de Boneca Skyla Futura Mamãe"><img src="assets/presentes/d20295234718e22c37c3.webp" loading="lazy" alt="Boneca Skyla Futura Mamãe" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Boneca Skyla Futura Mamãe</h3><span class="detail">Com acessórios</span><strong class="px-edition">R$ 25,00</strong></div>
-</article>
-<article data-id="px-20261217-2" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/bc85123ed9880e77c543.webp" aria-label="Ampliar anúncio de Boneca Avenue"><img src="assets/presentes/bc85123ed9880e77c543.webp" loading="lazy" alt="Boneca Avenue" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Boneca Avenue</h3><span class="detail">Boneca fashion com acessórios</span><strong class="px-edition">R$ 25,00</strong></div>
-</article>
-<article data-id="px-20261217-3" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/781ac459753200013f4b.webp" aria-label="Ampliar anúncio de Dinossauro de moto"><img src="assets/presentes/781ac459753200013f4b.webp" loading="lazy" alt="Dinossauro de moto" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Dinossauro de moto</h3><span class="detail"></span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="px-20261217-4" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/c8357a1ef5001bfe78f1.webp" aria-label="Ampliar anúncio de Kit Five Nights at Freddy’s"><img src="assets/presentes/c8357a1ef5001bfe78f1.webp" loading="lazy" alt="Kit Five Nights at Freddy’s" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Kit Five Nights at Freddy’s</h3><span class="detail">Kit de bonecos</span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261217-5" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/5be57c8b243fb5f7fc62.webp" aria-label="Ampliar anúncio de Kit de blocos Roblox"><img src="assets/presentes/5be57c8b243fb5f7fc62.webp" loading="lazy" alt="Kit de blocos Roblox" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Kit de blocos Roblox</h3><span class="detail">Preço por kit</span><strong class="px-edition">R$ 15,00</strong></div>
-</article>
-<article data-id="px-20261217-6" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/25e73fe48f87756d4610.webp" aria-label="Ampliar anúncio de Pistola de água elétrica"><img src="assets/presentes/25e73fe48f87756d4610.webp" loading="lazy" alt="Pistola de água elétrica" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Pistola de água elétrica</h3><span class="detail">Sucção elétrica</span><strong class="px-edition">R$ 140,00</strong></div>
-</article>
-<article data-id="px-20261217-8" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/5e46a80fea8d64e4b91a.webp" aria-label="Ampliar anúncio de Urso de pelúcia"><img src="assets/presentes/5e46a80fea8d64e4b91a.webp" loading="lazy" alt="Urso de pelúcia" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Urso de pelúcia</h3><span class="detail"></span><strong class="px-edition">R$ 60,00</strong></div>
-</article>
-<article data-id="px-20261217-10" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/2b6fcf34b78e3d6a6fcf.webp" aria-label="Ampliar anúncio de Kit Police Set"><img src="assets/presentes/2b6fcf34b78e3d6a6fcf.webp" loading="lazy" alt="Kit Police Set" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Kit Police Set</h3><span class="detail">Três veículos de polícia</span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="px-20261217-11" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/b9d288131723399d36dc.webp" aria-label="Ampliar anúncio de Kit de veículos de construção"><img src="assets/presentes/b9d288131723399d36dc.webp" loading="lazy" alt="Kit de veículos de construção" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Kit de veículos de construção</h3><span class="detail">Três carrinhos</span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="px-20261217-12" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/87193089de3469b247b7.webp" aria-label="Ampliar anúncio de Robô conversível"><img src="assets/presentes/87193089de3469b247b7.webp" loading="lazy" alt="Robô conversível" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Robô conversível</h3><span class="detail">Carro e robô 2 em 1</span><strong class="px-edition">R$ 55,00</strong></div>
-</article>
-<article data-id="px-20261217-13" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/f3437118e47813a727a5.webp" aria-label="Ampliar anúncio de Robô Thunderbolt Warrior"><img src="assets/presentes/f3437118e47813a727a5.webp" loading="lazy" alt="Robô Thunderbolt Warrior" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Robô Thunderbolt Warrior</h3><span class="detail">Robô articulado</span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="px-20261217-14" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/b9d288131723399d36dc.webp" aria-label="Ampliar anúncio de Robô Heroes"><img src="assets/presentes/b9d288131723399d36dc.webp" loading="lazy" alt="Robô Heroes" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Robô Heroes</h3><span class="detail">Robô transformável</span><strong class="px-edition">R$ 25,00</strong></div>
-</article>
-<article data-id="px-20261217-15" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/5c12402adb8377c70682.webp" aria-label="Ampliar anúncio de Kit One Piece"><img src="assets/presentes/5c12402adb8377c70682.webp" loading="lazy" alt="Kit One Piece" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Kit One Piece</h3><span class="detail">Cinco bonecos</span><strong class="px-edition">R$ 115,00</strong></div>
-</article>
-<article data-id="px-20261217-16" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/97ea656313437bccead0.webp" aria-label="Ampliar anúncio de Teclado infantil Whack-A-Mole"><img src="assets/presentes/97ea656313437bccead0.webp" loading="lazy" alt="Teclado infantil Whack-A-Mole" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Teclado infantil Whack-A-Mole</h3><span class="detail">Com sons</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="px-20261217-17" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/8171898b8bdaa6cc5236.webp" aria-label="Ampliar anúncio de Kit de bonecos Super Mario"><img src="assets/presentes/8171898b8bdaa6cc5236.webp" loading="lazy" alt="Kit de bonecos Super Mario" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Kit de bonecos Super Mario</h3><span class="detail"></span><strong class="px-edition">R$ 30,00</strong></div>
-</article>
-<article data-id="px-20261217-18" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/f37f310d75ac8c32a94e.webp" aria-label="Ampliar anúncio de Dance Hero Thanos"><img src="assets/presentes/f37f310d75ac8c32a94e.webp" loading="lazy" alt="Dance Hero Thanos" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Dance Hero Thanos</h3><span class="detail">Dança e se movimenta</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="px-20261217-19" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/3a93df62d671b2e8fe61.webp" aria-label="Ampliar anúncio de Dinossauro inflável"><img src="assets/presentes/3a93df62d671b2e8fe61.webp" loading="lazy" alt="Dinossauro inflável" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Dinossauro inflável</h3><span class="detail">Com controle remoto</span><strong class="px-edition">R$ 210,00</strong></div>
-</article>
-<article data-id="px-20261217-20" data-cat="4" data-date="2026-12-17">
-<button type="button" class="photo ad" data-large="assets/presentes/8aa4b7d1b2108a1fcedf.webp" aria-label="Ampliar anúncio de Carrinho Relâmpago McQueen"><img src="assets/presentes/8aa4b7d1b2108a1fcedf.webp" loading="lazy" alt="Carrinho Relâmpago McQueen" decoding="async"></button>
-<div class="info"><small>Brinquedos · 17/12</small><h3>Carrinho Relâmpago McQueen</h3><span class="detail">Die-cast</span><strong class="px-edition">R$ 50,00</strong></div>
+<div class="info"><small>Jogos</small><h3>Crocodile Crazy</h3><span class="detail">Jogo do crocodilo dentista</span><strong class="px-edition">R$ 30,00</strong></div>
 </article>
 <article data-id="banco_imobiliario" data-cat="1">
 <button type="button" class="photo ad" data-large="assets/presentes/d8251f4f3a1158d657fb.webp" aria-label="Ampliar anúncio de Banco Imobiliário"><img src="assets/presentes/d8251f4f3a1158d657fb.webp" loading="lazy" alt="Banco Imobiliário" decoding="async"></button>
 <div class="info"><small>Jogos</small><h3>Banco Imobiliário</h3><span class="detail">Jogo de tabuleiro de compra e venda de imóveis</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="xadrez" data-cat="1">
+<button type="button" class="photo ad" data-large="assets/presentes/8a7d910a02864b0498a3.webp" aria-label="Ampliar anúncio de Xadrez magnético"><img src="assets/presentes/8a7d910a02864b0498a3.webp" loading="lazy" alt="Xadrez magnético" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Xadrez magnético</h3><span class="detail">Tabuleiro com peças magnéticas</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="bingo_final" data-cat="1">
+<button type="button" class="photo ad" data-large="assets/presentes/4fec2ab746c327095b7c.webp" aria-label="Ampliar anúncio de Bingo"><img src="assets/presentes/4fec2ab746c327095b7c.webp" loading="lazy" alt="Bingo" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Bingo</h3><span class="detail">Para 2 a 4 jogadores, a partir de 3 anos</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="dardos_final" data-cat="1">
+<button type="button" class="photo ad" data-large="assets/presentes/24435c436a321dba7210.webp" aria-label="Ampliar anúncio de Jogo de dardos magnéticos"><img src="assets/presentes/24435c436a321dba7210.webp" loading="lazy" alt="Jogo de dardos magnéticos" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Jogo de dardos magnéticos</h3><span class="detail">Alvo e dardos magnéticos</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="domino" data-cat="1">
+<button type="button" class="photo ad" data-large="assets/presentes/4c0ae139254767fb96a2.webp" aria-label="Ampliar anúncio de Dominó em caixa de madeira"><img src="assets/presentes/4c0ae139254767fb96a2.webp" loading="lazy" alt="Dominó em caixa de madeira" decoding="async"></button>
+<div class="info"><small>Jogos</small><h3>Dominó em caixa de madeira</h3><span class="detail">Estojo com fecho</span><strong class="px-edition">R$ 150,00</strong></div>
+</article>
+<article data-id="px-20261222-2-170" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/695d79de91b593ae0bca.webp" aria-label="Ampliar anúncio de Caixa de som retrô EcoPower EP-F305"><img src="assets/presentes/695d79de91b593ae0bca.webp" loading="lazy" alt="Caixa de som retrô EcoPower EP-F305" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som retrô EcoPower EP-F305</h3><span class="detail">Rádio e carregamento solar</span><strong class="px-edition">R$ 170,00</strong></div>
+</article>
+<article data-id="px-20261222-3-160" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/874211202f00355b84cf.webp" aria-label="Ampliar anúncio de Caixa de som retrô EcoPower EP-F107B"><img src="assets/presentes/874211202f00355b84cf.webp" loading="lazy" alt="Caixa de som retrô EcoPower EP-F107B" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som retrô EcoPower EP-F107B</h3><span class="detail">Rádio e Bluetooth</span><strong class="px-edition">R$ 160,00</strong></div>
+</article>
+<article data-id="px-20261222-4-190" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/6b6aad6d97633134ec6c.webp" aria-label="Ampliar anúncio de Caixa de som retrô Prosper MK-321"><img src="assets/presentes/6b6aad6d97633134ec6c.webp" loading="lazy" alt="Caixa de som retrô Prosper MK-321" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som retrô Prosper MK-321</h3><span class="detail">20 W e Bluetooth</span><strong class="px-edition">R$ 190,00</strong></div>
+</article>
+<article data-id="px-20261222-5-200" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/97c406bc2ff43015dbef.webp" aria-label="Ampliar anúncio de TV Stick"><img src="assets/presentes/97c406bc2ff43015dbef.webp" loading="lazy" alt="TV Stick" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>TV Stick</h3><span class="detail">HDMI e controle remoto</span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261222-8-150" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/b749ea6374d4ab30f98b.webp" aria-label="Ampliar anúncio de Microfone sem fio B-Max BM-242"><img src="assets/presentes/b749ea6374d4ab30f98b.webp" loading="lazy" alt="Microfone sem fio B-Max BM-242" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Microfone sem fio B-Max BM-242</h3><span class="detail">2 em 1 com receptor</span><strong class="px-edition">R$ 150,00</strong></div>
+</article>
+<article data-id="px-20261222-9-65" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/e2fa600c1c65073cde3a.webp" aria-label="Ampliar anúncio de Caixas de som B-Max BM-S207"><img src="assets/presentes/e2fa600c1c65073cde3a.webp" loading="lazy" alt="Caixas de som B-Max BM-S207" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixas de som B-Max BM-S207</h3><span class="detail">RGB para computador</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261222-11-40" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/73139e7ffe0c5d1f2d68.webp" aria-label="Ampliar anúncio de Lâmpada LED com caixa de som"><img src="assets/presentes/73139e7ffe0c5d1f2d68.webp" loading="lazy" alt="Lâmpada LED com caixa de som" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Lâmpada LED com caixa de som</h3><span class="detail">RGB e Bluetooth</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261222-12-60" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/43d3d1f220526687c361.webp" aria-label="Ampliar anúncio de Microfone de mesa Kapbom KA-6817"><img src="assets/presentes/43d3d1f220526687c361.webp" loading="lazy" alt="Microfone de mesa Kapbom KA-6817" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Microfone de mesa Kapbom KA-6817</h3><span class="detail">Conexão P2</span><strong class="px-edition">R$ 60,00</strong></div>
+</article>
+<article data-id="px-20261222-17-220" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/6885a27c5c4f19c02a6f.webp" aria-label="Ampliar anúncio de Alto-falante Inova RAD-12426"><img src="assets/presentes/6885a27c5c4f19c02a6f.webp" loading="lazy" alt="Alto-falante Inova RAD-12426" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Alto-falante Inova RAD-12426</h3><span class="detail">Bluetooth portátil</span><strong class="px-edition">R$ 220,00</strong></div>
+</article>
+<article data-id="px-20261222-18-65" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/0dc134d7ff69c2719eac.webp" aria-label="Ampliar anúncio de Caixas de som B-Max BM-S206"><img src="assets/presentes/0dc134d7ff69c2719eac.webp" loading="lazy" alt="Caixas de som B-Max BM-S206" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixas de som B-Max BM-S206</h3><span class="detail">Par estéreo de 6 W</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261222-19-120" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/5aa062695ed01aa41db5.webp" aria-label="Ampliar anúncio de Caixa de som Inova KV-9849"><img src="assets/presentes/5aa062695ed01aa41db5.webp" loading="lazy" alt="Caixa de som Inova KV-9849" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Inova KV-9849</h3><span class="detail">Bluetooth e LED RGB</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="px-20261222-20-50" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/f3a1b90e5da1af027a55.webp" aria-label="Ampliar anúncio de Mini caixa de som Inova KV-88740"><img src="assets/presentes/f3a1b90e5da1af027a55.webp" loading="lazy" alt="Mini caixa de som Inova KV-88740" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Mini caixa de som Inova KV-88740</h3><span class="detail">Bluetooth portátil</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261222-26-180" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/9e5d53cb09a140067989.webp" aria-label="Ampliar anúncio de Caixa de som EcoPower EP-2301"><img src="assets/presentes/9e5d53cb09a140067989.webp" loading="lazy" alt="Caixa de som EcoPower EP-2301" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som EcoPower EP-2301</h3><span class="detail">Bluetooth e rádio FM</span><strong class="px-edition">R$ 180,00</strong></div>
+</article>
+<article data-id="px-20261222-30-70" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/13c3b9f018cc88223ae7.webp" aria-label="Ampliar anúncio de Caixa de som Ewtto Xtreme Bass"><img src="assets/presentes/13c3b9f018cc88223ae7.webp" loading="lazy" alt="Caixa de som Ewtto Xtreme Bass" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Ewtto Xtreme Bass</h3><span class="detail">Bluetooth e LED RGB</span><strong class="px-edition">R$ 70,00</strong></div>
+</article>
+<article data-id="px-20261222-57-220" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/b6330554f1ff4fe9f042.webp" aria-label="Ampliar anúncio de Microfone condensador RGB Onistek"><img src="assets/presentes/b6330554f1ff4fe9f042.webp" loading="lazy" alt="Microfone condensador RGB Onistek" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Microfone condensador RGB Onistek</h3><span class="detail">ON-MC846</span><strong class="px-edition">R$ 220,00</strong></div>
+</article>
+<article data-id="px-20261222-58-100" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/f3e7634dd0fbd277954f.webp" aria-label="Ampliar anúncio de Kit com 2 microfones Inova"><img src="assets/presentes/f3e7634dd0fbd277954f.webp" loading="lazy" alt="Kit com 2 microfones Inova" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Kit com 2 microfones Inova</h3><span class="detail">MD-12633</span><strong class="px-edition">R$ 100,00</strong></div>
+</article>
+<article data-id="px-20261222-59-50" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/6387bf65ee55e064b167.webp" aria-label="Ampliar anúncio de Microfone vocal Kapbom KA-M303"><img src="assets/presentes/6387bf65ee55e064b167.webp" loading="lazy" alt="Microfone vocal Kapbom KA-M303" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Microfone vocal Kapbom KA-M303</h3><span class="detail">Com fio</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261222-60-70" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/1f1e974d8596f9dcdfb1.webp" aria-label="Ampliar anúncio de Microfone condensador Inova"><img src="assets/presentes/1f1e974d8596f9dcdfb1.webp" loading="lazy" alt="Microfone condensador Inova" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Microfone condensador Inova</h3><span class="detail">MIC-8641</span><strong class="px-edition">R$ 70,00</strong></div>
+</article>
+<article data-id="px-20261222-65-125" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/b2e9310c6ae9b793b187.webp" aria-label="Ampliar anúncio de Caixa de som Bluetooth X-Tech"><img src="assets/presentes/b2e9310c6ae9b793b187.webp" loading="lazy" alt="Caixa de som Bluetooth X-Tech" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Bluetooth X-Tech</h3><span class="detail">5 W e rádio FM</span><strong class="px-edition">R$ 125,00</strong></div>
+</article>
+<article data-id="px-20261222-66-45" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/439601d18c896c27e80d.webp" aria-label="Ampliar anúncio de Mini caixas de som B-Max BM-S205"><img src="assets/presentes/439601d18c896c27e80d.webp" loading="lazy" alt="Mini caixas de som B-Max BM-S205" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Mini caixas de som B-Max BM-S205</h3><span class="detail">Para PC e notebook</span><strong class="px-edition">R$ 45,00</strong></div>
+</article>
+<article data-id="px-20261222-67-75" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/252772f39372cde0eba8.webp" aria-label="Ampliar anúncio de Caixa de som Inova Prime KV-20273"><img src="assets/presentes/252772f39372cde0eba8.webp" loading="lazy" alt="Caixa de som Inova Prime KV-20273" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Inova Prime KV-20273</h3><span class="detail">Bluetooth e RGB</span><strong class="px-edition">R$ 75,00</strong></div>
+</article>
+<article data-id="px-20261222-68-120" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/ba66e9228d3345e750d4.webp" aria-label="Ampliar anúncio de Mini caixa de som Go 3"><img src="assets/presentes/ba66e9228d3345e750d4.webp" loading="lazy" alt="Mini caixa de som Go 3" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Mini caixa de som Go 3</h3><span class="detail">Portátil sem fio</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="px-20261222-74-120" data-cat="2" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/b686cfa288b8e5981239.webp" aria-label="Ampliar anúncio de Fone para capacete Helmet Y10"><img src="assets/presentes/b686cfa288b8e5981239.webp" loading="lazy" alt="Fone para capacete Helmet Y10" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Fone para capacete Helmet Y10</h3><span class="detail">Sem fio</span><strong class="px-edition">R$ 120,00</strong></div>
 </article>
 <article data-id="unitv_final" data-cat="2">
 <button type="button" class="photo ad" data-large="assets/presentes/5fd46ed6f92a348ffb65.webp" aria-label="Ampliar anúncio de Receptor de TV UniTV S1"><img src="assets/presentes/5fd46ed6f92a348ffb65.webp" loading="lazy" alt="Receptor de TV UniTV S1" decoding="async"></button>
@@ -656,6 +366,26 @@ article[data-cat="5"]{border-top-color:#27c699}
 <button type="button" class="photo ad" data-large="assets/presentes/f25c84a8cf44d0792a71.webp" aria-label="Ampliar anúncio de Caixa de som retrô EcoPower EP-F334"><img src="assets/presentes/f25c84a8cf44d0792a71.webp" loading="lazy" alt="Caixa de som retrô EcoPower EP-F334" decoding="async"></button>
 <div class="info"><small>Áudio e TV</small><h3>Caixa de som retrô EcoPower EP-F334</h3><span class="detail">Rádio, Bluetooth, USB e carregamento solar</span><strong class="px-edition">R$ 220,00</strong></div>
 </article>
+<article data-id="caixa_som_microfone" data-cat="2">
+<button type="button" class="photo ad" data-large="assets/presentes/d2c2ba37b013bc4c3201.webp" aria-label="Ampliar anúncio de Caixa de som Bluetooth LUO LU-3152"><img src="assets/presentes/d2c2ba37b013bc4c3201.webp" loading="lazy" alt="Caixa de som Bluetooth LUO LU-3152" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som Bluetooth LUO LU-3152</h3><span class="detail">Microfone para karaokê, rádio FM e bateria recarregável</span><strong class="px-edition">R$ 175,00</strong></div>
+</article>
+<article data-id="magic_ball_v2" data-cat="2">
+<button type="button" class="photo ad" data-large="assets/presentes/a14c493ce6df444d59df.webp" aria-label="Ampliar anúncio de Caixa de som LED Magic Ball"><img src="assets/presentes/a14c493ce6df444d59df.webp" loading="lazy" alt="Caixa de som LED Magic Ball" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Caixa de som LED Magic Ball</h3><span class="detail">Bluetooth, USB e iluminação colorida</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="radio_relogio" data-cat="2">
+<button type="button" class="photo ad" data-large="assets/presentes/ce0d7db5e07cbecb35db.webp" aria-label="Ampliar anúncio de Rádio-relógio digital Inova RAD-12569"><img src="assets/presentes/ce0d7db5e07cbecb35db.webp" loading="lazy" alt="Rádio-relógio digital Inova RAD-12569" decoding="async"></button>
+<div class="info"><small>Áudio e TV</small><h3>Rádio-relógio digital Inova RAD-12569</h3><span class="detail">Alarme duplo, Bluetooth e FM</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="px-20261222-71-55" data-cat="3" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/fd6407a6934439816470.webp" aria-label="Ampliar anúncio de Luminária LED esfera de cristal"><img src="assets/presentes/fd6407a6934439816470.webp" loading="lazy" alt="Luminária LED esfera de cristal" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Luminária LED esfera de cristal</h3><span class="detail">Modelos variados</span><strong class="px-edition">R$ 55,00</strong></div>
+</article>
+<article data-id="px-20261222-24-80" data-cat="3" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/9130497c1ec8267b481b.webp" aria-label="Ampliar anúncio de Lâmpada de projeção Sunset Lamp"><img src="assets/presentes/9130497c1ec8267b481b.webp" loading="lazy" alt="Lâmpada de projeção Sunset Lamp" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Lâmpada de projeção Sunset Lamp</h3><span class="detail">Efeito pôr do sol</span><strong class="px-edition">R$ 80,00</strong></div>
+</article>
 <article data-id="laser_natal_final" data-cat="3">
 <button type="button" class="photo ad" data-large="assets/presentes/51859f96f4d58bc0fc55.webp" aria-label="Ampliar anúncio de Laser decorativo de Natal"><img src="assets/presentes/51859f96f4d58bc0fc55.webp" loading="lazy" alt="Laser decorativo de Natal" decoding="async"></button>
 <div class="info"><small>Decoração</small><h3>Laser decorativo de Natal</h3><span class="detail">Projeção de pontos vermelhos e verdes</span><strong class="px-edition">R$ 110,00</strong></div>
@@ -664,41 +394,169 @@ article[data-cat="5"]{border-top-color:#27c699}
 <button type="button" class="photo ad" data-large="assets/presentes/9faa0d6cecb6e52dae31.webp" aria-label="Ampliar anúncio de Abajur infantil de nuvem"><img src="assets/presentes/9faa0d6cecb6e52dae31.webp" loading="lazy" alt="Abajur infantil de nuvem" decoding="async"></button>
 <div class="info"><small>Decoração</small><h3>Abajur infantil de nuvem</h3><span class="detail">Luz suave, toque sensível e bateria recarregável</span><strong class="px-edition">R$ 65,00</strong></div>
 </article>
-<article data-id="xadrez" data-cat="1">
-<button type="button" class="photo ad" data-large="assets/presentes/8a7d910a02864b0498a3.webp" aria-label="Ampliar anúncio de Xadrez magnético"><img src="assets/presentes/8a7d910a02864b0498a3.webp" loading="lazy" alt="Xadrez magnético" decoding="async"></button>
-<div class="info"><small>Jogos</small><h3>Xadrez magnético</h3><span class="detail">Tabuleiro com peças magnéticas</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
-<article data-id="bingo_final" data-cat="1">
-<button type="button" class="photo ad" data-large="assets/presentes/4fec2ab746c327095b7c.webp" aria-label="Ampliar anúncio de Bingo"><img src="assets/presentes/4fec2ab746c327095b7c.webp" loading="lazy" alt="Bingo" decoding="async"></button>
-<div class="info"><small>Jogos</small><h3>Bingo</h3><span class="detail">Para 2 a 4 jogadores, a partir de 3 anos</span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
-<article data-id="dardos_final" data-cat="1">
-<button type="button" class="photo ad" data-large="assets/presentes/24435c436a321dba7210.webp" aria-label="Ampliar anúncio de Jogo de dardos magnéticos"><img src="assets/presentes/24435c436a321dba7210.webp" loading="lazy" alt="Jogo de dardos magnéticos" decoding="async"></button>
-<div class="info"><small>Jogos</small><h3>Jogo de dardos magnéticos</h3><span class="detail">Alvo e dardos magnéticos</span><strong class="px-edition">R$ 40,00</strong></div>
-</article>
 <article data-id="abajur_3d" data-cat="3">
 <button type="button" class="photo ad" data-large="assets/presentes/decbbafb499b1dab0032.webp" aria-label="Ampliar anúncio de Abajur 3D de violão"><img src="assets/presentes/decbbafb499b1dab0032.webp" loading="lazy" alt="Abajur 3D de violão" decoding="async"></button>
 <div class="info"><small>Decoração</small><h3>Abajur 3D de violão</h3><span class="detail">Três cores de luz e intensidade ajustável</span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="ambulancia" data-cat="4">
-<button type="button" class="photo ad" data-large="assets/presentes/2b34fff56028f513a0ab.webp" aria-label="Ampliar anúncio de Ambulância de controle remoto"><img src="assets/presentes/2b34fff56028f513a0ab.webp" loading="lazy" alt="Ambulância de controle remoto" decoding="async"></button>
-<div class="info"><small>Brinquedos</small><h3>Ambulância de controle remoto</h3><span class="detail">A partir de 8 anos</span><strong class="px-edition">R$ 85,00</strong></div>
 </article>
 <article data-id="caixa_musica" data-cat="3">
 <button type="button" class="photo ad" data-large="assets/presentes/c894b27c197adb7d91d3.webp" aria-label="Ampliar anúncio de Caixa de música e porta-joias"><img src="assets/presentes/c894b27c197adb7d91d3.webp" loading="lazy" alt="Caixa de música e porta-joias" decoding="async"></button>
 <div class="info"><small>Decoração</small><h3>Caixa de música e porta-joias</h3><span class="detail">Com bailarina giratória</span><strong class="px-edition">R$ 50,00</strong></div>
 </article>
-<article data-id="calibrador" data-cat="5">
-<button type="button" class="photo ad" data-large="assets/presentes/921b34a3fb6bab75c360.webp" aria-label="Ampliar anúncio de Calibrador de pneus portátil"><img src="assets/presentes/921b34a3fb6bab75c360.webp" loading="lazy" alt="Calibrador de pneus portátil" decoding="async"></button>
-<div class="info"><small>Utilidades</small><h3>Calibrador de pneus portátil</h3><span class="detail">Bateria recarregável e lanterna LED</span><strong class="px-edition">R$ 185,00</strong></div>
+<article data-id="luminaria_mesa" data-cat="3">
+<button type="button" class="photo ad" data-large="assets/presentes/1524ed6e8d9449a3eb1b.webp" aria-label="Ampliar anúncio de Luminária de mesa Lelong LE-5834"><img src="assets/presentes/1524ed6e8d9449a3eb1b.webp" loading="lazy" alt="Luminária de mesa Lelong LE-5834" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Luminária de mesa Lelong LE-5834</h3><span class="detail">LED, haste flexível e presilha</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="astronauta" data-cat="3">
+<button type="button" class="photo ad" data-large="assets/presentes/01b2aa2bf4fbc7de768d.webp" aria-label="Ampliar anúncio de Astronauta"><img src="assets/presentes/01b2aa2bf4fbc7de768d.webp" loading="lazy" alt="Astronauta" decoding="async"></button>
+<div class="info"><small>Decoração</small><h3>Astronauta</h3><span class="detail"></span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261223-blocos" data-cat="4" data-date="2026-12-23">
+<button type="button" class="photo ad" data-large="assets/presentes/blocos-2312.webp" aria-label="Ampliar anúncio de Brinquedos de montar"><img src="assets/presentes/blocos-2312.webp" loading="lazy" alt="Brinquedos de montar" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Brinquedos de montar</h3><span class="detail">Blocos estilo LEGO · My World e Flowers</span><strong class="px-edition">A partir de R$ 10,00</strong></div>
+</article>
+<article data-id="px-20261222-47-200" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/64a60bba1d31deeed123.webp" aria-label="Ampliar anúncio de Blocos de montar Mario"><img src="assets/presentes/64a60bba1d31deeed123.webp" loading="eager" alt="Blocos de montar Mario" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Blocos de montar Mario</h3><span class="detail">490 peças</span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261222-80-120" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/97cbddbcaa1f45ac4858.webp" aria-label="Ampliar anúncio de Labubu Vintage"><img src="assets/presentes/97cbddbcaa1f45ac4858.webp" loading="lazy" alt="Labubu Vintage" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Labubu Vintage</h3><span class="detail">Caixa surpresa estilo Coca-Cola</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="px-20261222-7-190" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/28bac9569a670108f6a2.webp" aria-label="Ampliar anúncio de Carrinho Spray Stunt Car"><img src="assets/presentes/28bac9569a670108f6a2.webp" loading="lazy" alt="Carrinho Spray Stunt Car" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Carrinho Spray Stunt Car</h3><span class="detail">Controle remoto • Escala 1:16</span><strong class="px-edition">R$ 190,00</strong></div>
+</article>
+<article data-id="px-20261222-28-30" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/722b9341c4dccb8f8a7f.webp" aria-label="Ampliar anúncio de Pinguins Escorrega"><img src="assets/presentes/722b9341c4dccb8f8a7f.webp" loading="lazy" alt="Pinguins Escorrega" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Pinguins Escorrega</h3><span class="detail">Pista com luzes e música</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-32-30" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/e097a7ca3fd0b146b763.webp" aria-label="Ampliar anúncio de Corda de pular infantil"><img src="assets/presentes/e097a7ca3fd0b146b763.webp" loading="lazy" alt="Corda de pular infantil" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Corda de pular infantil</h3><span class="detail">Pegadores coloridos</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-33-25" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/e5e0f3aa5be7e8f0806e.webp" aria-label="Ampliar anúncio de Gaita de boca Bee"><img src="assets/presentes/e5e0f3aa5be7e8f0806e.webp" loading="lazy" alt="Gaita de boca Bee" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Gaita de boca Bee</h3><span class="detail">Modelo infantil</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="px-20261222-35-25" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/558c947a3646cad2ca59.webp" aria-label="Ampliar anúncio de LOL Surprise Confetti Pop"><img src="assets/presentes/558c947a3646cad2ca59.webp" loading="lazy" alt="LOL Surprise Confetti Pop" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>LOL Surprise Confetti Pop</h3><span class="detail">Série 3</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="px-20261222-36-50" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/fe7c73927687ef80d979.webp" aria-label="Ampliar anúncio de Pianinho musical para bebês"><img src="assets/presentes/fe7c73927687ef80d979.webp" loading="lazy" alt="Pianinho musical para bebês" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Pianinho musical para bebês</h3><span class="detail">Luzes e músicas</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261222-37-65" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/c3b7e8e28dcffba99d62.webp" aria-label="Ampliar anúncio de Polvo musical"><img src="assets/presentes/c3b7e8e28dcffba99d62.webp" loading="lazy" alt="Polvo musical" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Polvo musical</h3><span class="detail">Dança e canta</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261222-38-20" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/9ab609d353ed1952308b.webp" aria-label="Ampliar anúncio de Sugar Squeeze Ball"><img src="assets/presentes/9ab609d353ed1952308b.webp" loading="lazy" alt="Sugar Squeeze Ball" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Sugar Squeeze Ball</h3><span class="detail">Bola sensorial com glitter</span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261222-40-25" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/3feaa917a8c1579666ed.webp" aria-label="Ampliar anúncio de Blocos de montar veículos"><img src="assets/presentes/3feaa917a8c1579666ed.webp" loading="lazy" alt="Blocos de montar veículos" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Blocos de montar veículos</h3><span class="detail">A partir de 3 anos</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="px-20261222-42-130" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/3d9d7de6c4ace33efddd.webp" aria-label="Ampliar anúncio de Sanfona infantil"><img src="assets/presentes/3d9d7de6c4ace33efddd.webp" loading="lazy" alt="Sanfona infantil" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Sanfona infantil</h3><span class="detail">Estilo acordeon</span><strong class="px-edition">R$ 130,00</strong></div>
+</article>
+<article data-id="px-20261222-50-200" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/94b9e6449b2d86d9deb0.webp" aria-label="Ampliar anúncio de Boneco Grogu Star Wars"><img src="assets/presentes/94b9e6449b2d86d9deb0.webp" loading="lazy" alt="Boneco Grogu Star Wars" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Boneco Grogu Star Wars</h3><span class="detail">Colecionável de 35 cm</span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261222-69-40" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/28b879d82b8c1f0fa6a8.webp" aria-label="Ampliar anúncio de Dolphin Game"><img src="assets/presentes/28b879d82b8c1f0fa6a8.webp" loading="lazy" alt="Dolphin Game" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Dolphin Game</h3><span class="detail">Pista de golfinhos</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261222-72-30" data-cat="4" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/95d1328be9615ca869ef.webp" aria-label="Ampliar anúncio de Pop It eletrônico"><img src="assets/presentes/95d1328be9615ca869ef.webp" loading="lazy" alt="Pop It eletrônico" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Pop It eletrônico</h3><span class="detail">Jogo interativo</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261217-0" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/934284bef2a17de9c057.webp" aria-label="Ampliar anúncio de Cacto dançarino"><img src="assets/presentes/934284bef2a17de9c057.webp" loading="lazy" alt="Cacto dançarino" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Cacto dançarino</h3><span class="detail">Luzes e movimento</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261217-1" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/d20295234718e22c37c3.webp" aria-label="Ampliar anúncio de Boneca Skyla Futura Mamãe"><img src="assets/presentes/d20295234718e22c37c3.webp" loading="lazy" alt="Boneca Skyla Futura Mamãe" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Boneca Skyla Futura Mamãe</h3><span class="detail">Com acessórios</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="px-20261217-2" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/bc85123ed9880e77c543.webp" aria-label="Ampliar anúncio de Boneca Avenue"><img src="assets/presentes/bc85123ed9880e77c543.webp" loading="lazy" alt="Boneca Avenue" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Boneca Avenue</h3><span class="detail">Boneca fashion com acessórios</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="px-20261217-3" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/781ac459753200013f4b.webp" aria-label="Ampliar anúncio de Dinossauro de moto"><img src="assets/presentes/781ac459753200013f4b.webp" loading="lazy" alt="Dinossauro de moto" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Dinossauro de moto</h3><span class="detail"></span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261217-4" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/c8357a1ef5001bfe78f1.webp" aria-label="Ampliar anúncio de Kit Five Nights at Freddy’s"><img src="assets/presentes/c8357a1ef5001bfe78f1.webp" loading="lazy" alt="Kit Five Nights at Freddy’s" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Kit Five Nights at Freddy’s</h3><span class="detail">Kit de bonecos</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261217-5" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/5be57c8b243fb5f7fc62.webp" aria-label="Ampliar anúncio de Kit de blocos Roblox"><img src="assets/presentes/5be57c8b243fb5f7fc62.webp" loading="lazy" alt="Kit de blocos Roblox" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Kit de blocos Roblox</h3><span class="detail">Preço por kit</span><strong class="px-edition">R$ 15,00</strong></div>
+</article>
+<article data-id="px-20261217-6" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/25e73fe48f87756d4610.webp" aria-label="Ampliar anúncio de Pistola de água elétrica"><img src="assets/presentes/25e73fe48f87756d4610.webp" loading="lazy" alt="Pistola de água elétrica" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Pistola de água elétrica</h3><span class="detail">Sucção elétrica</span><strong class="px-edition">R$ 140,00</strong></div>
+</article>
+<article data-id="px-20261217-8" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/5e46a80fea8d64e4b91a.webp" aria-label="Ampliar anúncio de Urso de pelúcia"><img src="assets/presentes/5e46a80fea8d64e4b91a.webp" loading="lazy" alt="Urso de pelúcia" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Urso de pelúcia</h3><span class="detail"></span><strong class="px-edition">R$ 60,00</strong></div>
+</article>
+<article data-id="px-20261217-10" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/2b6fcf34b78e3d6a6fcf.webp" aria-label="Ampliar anúncio de Kit Police Set"><img src="assets/presentes/2b6fcf34b78e3d6a6fcf.webp" loading="lazy" alt="Kit Police Set" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Kit Police Set</h3><span class="detail">Três veículos de polícia</span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261217-11" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/b9d288131723399d36dc.webp" aria-label="Ampliar anúncio de Kit de veículos de construção"><img src="assets/presentes/b9d288131723399d36dc.webp" loading="lazy" alt="Kit de veículos de construção" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Kit de veículos de construção</h3><span class="detail">Três carrinhos</span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261217-12" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/87193089de3469b247b7.webp" aria-label="Ampliar anúncio de Robô conversível"><img src="assets/presentes/87193089de3469b247b7.webp" loading="lazy" alt="Robô conversível" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Robô conversível</h3><span class="detail">Carro e robô 2 em 1</span><strong class="px-edition">R$ 55,00</strong></div>
+</article>
+<article data-id="px-20261217-13" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/f3437118e47813a727a5.webp" aria-label="Ampliar anúncio de Robô Thunderbolt Warrior"><img src="assets/presentes/f3437118e47813a727a5.webp" loading="lazy" alt="Robô Thunderbolt Warrior" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Robô Thunderbolt Warrior</h3><span class="detail">Robô articulado</span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261217-14" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/b9d288131723399d36dc.webp" aria-label="Ampliar anúncio de Robô Heroes"><img src="assets/presentes/b9d288131723399d36dc.webp" loading="lazy" alt="Robô Heroes" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Robô Heroes</h3><span class="detail">Robô transformável</span><strong class="px-edition">R$ 25,00</strong></div>
+</article>
+<article data-id="px-20261217-15" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/5c12402adb8377c70682.webp" aria-label="Ampliar anúncio de Kit One Piece"><img src="assets/presentes/5c12402adb8377c70682.webp" loading="lazy" alt="Kit One Piece" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Kit One Piece</h3><span class="detail">Cinco bonecos</span><strong class="px-edition">R$ 115,00</strong></div>
+</article>
+<article data-id="px-20261217-16" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/97ea656313437bccead0.webp" aria-label="Ampliar anúncio de Teclado infantil Whack-A-Mole"><img src="assets/presentes/97ea656313437bccead0.webp" loading="lazy" alt="Teclado infantil Whack-A-Mole" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Teclado infantil Whack-A-Mole</h3><span class="detail">Com sons</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261217-17" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/8171898b8bdaa6cc5236.webp" aria-label="Ampliar anúncio de Kit de bonecos Super Mario"><img src="assets/presentes/8171898b8bdaa6cc5236.webp" loading="lazy" alt="Kit de bonecos Super Mario" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Kit de bonecos Super Mario</h3><span class="detail"></span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261217-18" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/f37f310d75ac8c32a94e.webp" aria-label="Ampliar anúncio de Dance Hero Thanos"><img src="assets/presentes/f37f310d75ac8c32a94e.webp" loading="lazy" alt="Dance Hero Thanos" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Dance Hero Thanos</h3><span class="detail">Dança e se movimenta</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261217-19" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/3a93df62d671b2e8fe61.webp" aria-label="Ampliar anúncio de Dinossauro inflável"><img src="assets/presentes/3a93df62d671b2e8fe61.webp" loading="lazy" alt="Dinossauro inflável" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Dinossauro inflável</h3><span class="detail">Com controle remoto</span><strong class="px-edition">R$ 210,00</strong></div>
+</article>
+<article data-id="px-20261217-20" data-cat="4" data-date="2026-12-17">
+<button type="button" class="photo ad" data-large="assets/presentes/8aa4b7d1b2108a1fcedf.webp" aria-label="Ampliar anúncio de Carrinho Relâmpago McQueen"><img src="assets/presentes/8aa4b7d1b2108a1fcedf.webp" loading="lazy" alt="Carrinho Relâmpago McQueen" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Carrinho Relâmpago McQueen</h3><span class="detail">Die-cast</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="ambulancia" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/presentes/2b34fff56028f513a0ab.webp" aria-label="Ampliar anúncio de Ambulância de controle remoto"><img src="assets/presentes/2b34fff56028f513a0ab.webp" loading="lazy" alt="Ambulância de controle remoto" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Ambulância de controle remoto</h3><span class="detail">A partir de 8 anos</span><strong class="px-edition">R$ 85,00</strong></div>
 </article>
 <article data-id="carro_controle" data-cat="4">
 <button type="button" class="photo ad" data-large="assets/presentes/293aa5ee9b5c1eef6d81.webp" aria-label="Ampliar anúncio de Carro de controle remoto"><img src="assets/presentes/293aa5ee9b5c1eef6d81.webp" loading="lazy" alt="Carro de controle remoto" decoding="async"></button>
 <div class="info"><small>Brinquedos</small><h3>Carro de controle remoto</h3><span class="detail">Escala 1:18 e controle de 2,4 GHz</span><strong class="px-edition">R$ 85,00</strong></div>
-</article>
-<article data-id="cronometro" data-cat="5">
-<button type="button" class="photo ad" data-large="assets/presentes/f63f977ed81bc2b65e48.webp" aria-label="Ampliar anúncio de Cronômetro digital Ewtto ET-K9325"><img src="assets/presentes/f63f977ed81bc2b65e48.webp" loading="lazy" alt="Cronômetro digital Ewtto ET-K9325" decoding="async"></button>
-<div class="info"><small>Utilidades</small><h3>Cronômetro digital Ewtto ET-K9325</h3><span class="detail">Para treinos e competições</span><strong class="px-edition">R$ 25,00</strong></div>
 </article>
 <article data-id="gear_light_gun" data-cat="4">
 <button type="button" class="photo ad" data-large="assets/presentes/47727c10ad5cfa8d312c.webp" aria-label="Ampliar anúncio de Gear Light Gun de brinquedo"><img src="assets/presentes/47727c10ad5cfa8d312c.webp" loading="lazy" alt="Gear Light Gun de brinquedo" decoding="async"></button>
@@ -708,25 +566,73 @@ article[data-cat="5"]{border-top-color:#27c699}
 <button type="button" class="photo ad" data-large="assets/presentes/6e49d76ce8e382fd296c.webp" aria-label="Ampliar anúncio de Bonecos Vingadores"><img src="assets/presentes/6e49d76ce8e382fd296c.webp" loading="lazy" alt="Bonecos Vingadores" decoding="async"></button>
 <div class="info"><small>Brinquedos</small><h3>Bonecos Vingadores</h3><span class="detail">Consulte os personagens disponíveis</span><strong class="px-edition">R$ 100,00</strong></div>
 </article>
-<article data-id="caixa_som_microfone" data-cat="2">
-<button type="button" class="photo ad" data-large="assets/presentes/d2c2ba37b013bc4c3201.webp" aria-label="Ampliar anúncio de Caixa de som Bluetooth LUO LU-3152"><img src="assets/presentes/d2c2ba37b013bc4c3201.webp" loading="lazy" alt="Caixa de som Bluetooth LUO LU-3152" decoding="async"></button>
-<div class="info"><small>Áudio e TV</small><h3>Caixa de som Bluetooth LUO LU-3152</h3><span class="detail">Microfone para karaokê, rádio FM e bateria recarregável</span><strong class="px-edition">R$ 175,00</strong></div>
+<article data-id="sports_car" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/presentes/0a2195f92ecb3c8827a7.webp" aria-label="Ampliar anúncio de Sports Car"><img src="assets/presentes/0a2195f92ecb3c8827a7.webp" loading="lazy" alt="Sports Car" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Sports Car</h3><span class="detail"></span><strong class="px-edition">R$ 65,00</strong></div>
 </article>
-<article data-id="domino" data-cat="1">
-<button type="button" class="photo ad" data-large="assets/presentes/4c0ae139254767fb96a2.webp" aria-label="Ampliar anúncio de Dominó em caixa de madeira"><img src="assets/presentes/4c0ae139254767fb96a2.webp" loading="lazy" alt="Dominó em caixa de madeira" decoding="async"></button>
-<div class="info"><small>Jogos</small><h3>Dominó em caixa de madeira</h3><span class="detail">Estojo com fecho</span><strong class="px-edition">R$ 150,00</strong></div>
+<article data-id="scania" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/presentes/ba58892cfd47d80dc30d.webp" aria-label="Ampliar anúncio de Scania"><img src="assets/presentes/ba58892cfd47d80dc30d.webp" loading="lazy" alt="Scania" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Scania</h3><span class="detail"></span><strong class="px-edition">R$ 950,00</strong></div>
 </article>
-<article data-id="luminaria_mesa" data-cat="3">
-<button type="button" class="photo ad" data-large="assets/presentes/1524ed6e8d9449a3eb1b.webp" aria-label="Ampliar anúncio de Luminária de mesa Lelong LE-5834"><img src="assets/presentes/1524ed6e8d9449a3eb1b.webp" loading="lazy" alt="Luminária de mesa Lelong LE-5834" decoding="async"></button>
-<div class="info"><small>Decoração</small><h3>Luminária de mesa Lelong LE-5834</h3><span class="detail">LED, haste flexível e presilha</span><strong class="px-edition">R$ 30,00</strong></div>
+<article data-id="mini_motos" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/presentes/6043e88432688ece4755.webp" aria-label="Ampliar anúncio de Mini motos"><img src="assets/presentes/6043e88432688ece4755.webp" loading="lazy" alt="Mini motos" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Mini motos</h3><span class="detail"></span><strong class="px-edition">R$ 50,00</strong></div>
 </article>
-<article data-id="magic_ball_v2" data-cat="2">
-<button type="button" class="photo ad" data-large="assets/presentes/a14c493ce6df444d59df.webp" aria-label="Ampliar anúncio de Caixa de som LED Magic Ball"><img src="assets/presentes/a14c493ce6df444d59df.webp" loading="lazy" alt="Caixa de som LED Magic Ball" decoding="async"></button>
-<div class="info"><small>Áudio e TV</small><h3>Caixa de som LED Magic Ball</h3><span class="detail">Bluetooth, USB e iluminação colorida</span><strong class="px-edition">R$ 120,00</strong></div>
+<article data-id="pistola_gel" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/presentes/3fadd39adc706d30ab34.webp" aria-label="Ampliar anúncio de Pistola de gel"><img src="assets/presentes/3fadd39adc706d30ab34.webp" loading="lazy" alt="Pistola de gel" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Pistola de gel</h3><span class="detail"></span><strong class="px-edition">R$ 80,00</strong></div>
 </article>
-<article data-id="radio_relogio" data-cat="2">
-<button type="button" class="photo ad" data-large="assets/presentes/ce0d7db5e07cbecb35db.webp" aria-label="Ampliar anúncio de Rádio-relógio digital Inova RAD-12569"><img src="assets/presentes/ce0d7db5e07cbecb35db.webp" loading="lazy" alt="Rádio-relógio digital Inova RAD-12569" decoding="async"></button>
-<div class="info"><small>Áudio e TV</small><h3>Rádio-relógio digital Inova RAD-12569</h3><span class="detail">Alarme duplo, Bluetooth e FM</span><strong class="px-edition">R$ 120,00</strong></div>
+<article data-id="pistola_engrenagens" data-cat="4">
+<button type="button" class="photo ad" data-large="assets/presentes/6035ef1786749a2fd1e2.webp" aria-label="Ampliar anúncio de Pistola com engrenagens"><img src="assets/presentes/6035ef1786749a2fd1e2.webp" loading="lazy" alt="Pistola com engrenagens" decoding="async"></button>
+<div class="info"><small>Brinquedos</small><h3>Pistola com engrenagens</h3><span class="detail"></span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261223-gloss" data-cat="5" data-date="2026-12-23">
+<button type="button" class="photo ad" data-large="assets/presentes/gloss-2312.webp" aria-label="Ampliar anúncio de Gloss labial com alça para celular"><img src="assets/presentes/gloss-2312.webp" loading="lazy" alt="Gloss labial com alça para celular" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Gloss labial com alça para celular</h3><span class="detail">Shimmer Lip Oil · modelo abelhinha</span><strong class="px-edition">R$ 20,00</strong></div>
+</article>
+<article data-id="px-20261223-canivetes" data-cat="5" data-date="2026-12-23">
+<button type="button" class="photo ad" data-large="assets/presentes/canivetes-2312.jpeg" aria-label="Ampliar anúncio de Canivetes de bolso Luatek e B-Max"><img src="assets/presentes/canivetes-2312.jpeg" loading="lazy" alt="Canivetes de bolso Luatek e B-Max" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Canivetes de bolso Luatek e B-Max</h3><span class="detail">Aço inoxidável · 4 modelos</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-14-40" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/24c5532f54ed9c2741cd.webp" aria-label="Ampliar anúncio de Máquina de corte Mini Dragão"><img src="assets/presentes/24c5532f54ed9c2741cd.webp" loading="lazy" alt="Máquina de corte Mini Dragão" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Máquina de corte Mini Dragão</h3><span class="detail">TX2229-QH recarregável</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261222-25-225" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/31650fe315c4e90b46de.webp" aria-label="Ampliar anúncio de Lanterna holofote B-Max"><img src="assets/presentes/31650fe315c4e90b46de.webp" loading="lazy" alt="Lanterna holofote B-Max" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Lanterna holofote B-Max</h3><span class="detail">TD-6000A-30W-T6</span><strong class="px-edition">R$ 225,00</strong></div>
+</article>
+<article data-id="px-20261222-44-30" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/f5917dfa03eb7d71340a.webp" aria-label="Ampliar anúncio de Ventilador portátil"><img src="assets/presentes/f5917dfa03eb7d71340a.webp" loading="lazy" alt="Ventilador portátil" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Ventilador portátil</h3><span class="detail">Recarregável por USB</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-51-80" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/1d6f3a0a1846615d5807.webp" aria-label="Ampliar anúncio de Aparador de pelos Inova U-771"><img src="assets/presentes/1d6f3a0a1846615d5807.webp" loading="lazy" alt="Aparador de pelos Inova U-771" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Aparador de pelos Inova U-771</h3><span class="detail">Recarregável por USB</span><strong class="px-edition">R$ 80,00</strong></div>
+</article>
+<article data-id="px-20261222-52-87" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/729a2ea4fb178c4acaa5.webp" aria-label="Ampliar anúncio de Aparador Britânia Trimmer"><img src="assets/presentes/729a2ea4fb178c4acaa5.webp" loading="lazy" alt="Aparador Britânia Trimmer" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Aparador Britânia Trimmer</h3><span class="detail">2 em 1</span><strong class="px-edition">R$ 87,00</strong></div>
+</article>
+<article data-id="px-20261222-53-100" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/5a38fd31a86af60b9dc2.webp" aria-label="Ampliar anúncio de Aparador Nova Serra NS-389B"><img src="assets/presentes/5a38fd31a86af60b9dc2.webp" loading="lazy" alt="Aparador Nova Serra NS-389B" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Aparador Nova Serra NS-389B</h3><span class="detail">Barba e bigode</span><strong class="px-edition">R$ 100,00</strong></div>
+</article>
+<article data-id="px-20261222-54-70" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/24aff8788a9e19dfcaf4.webp" aria-label="Ampliar anúncio de Máquina de corte Dragão Inova"><img src="assets/presentes/24aff8788a9e19dfcaf4.webp" loading="lazy" alt="Máquina de corte Dragão Inova" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Máquina de corte Dragão Inova</h3><span class="detail">LFJ-13386</span><strong class="px-edition">R$ 70,00</strong></div>
+</article>
+<article data-id="px-20261222-73-49" data-cat="5" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/a24128cd83970b5c64cb.webp" aria-label="Ampliar anúncio de Papa-bolinhas elétrico"><img src="assets/presentes/a24128cd83970b5c64cb.webp" loading="lazy" alt="Papa-bolinhas elétrico" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Papa-bolinhas elétrico</h3><span class="detail">Lint Remover 2028</span><strong class="px-edition">R$ 49,00</strong></div>
+</article>
+<article data-id="calibrador" data-cat="5">
+<button type="button" class="photo ad" data-large="assets/presentes/921b34a3fb6bab75c360.webp" aria-label="Ampliar anúncio de Calibrador de pneus portátil"><img src="assets/presentes/921b34a3fb6bab75c360.webp" loading="lazy" alt="Calibrador de pneus portátil" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Calibrador de pneus portátil</h3><span class="detail">Bateria recarregável e lanterna LED</span><strong class="px-edition">R$ 185,00</strong></div>
+</article>
+<article data-id="cronometro" data-cat="5">
+<button type="button" class="photo ad" data-large="assets/presentes/f63f977ed81bc2b65e48.webp" aria-label="Ampliar anúncio de Cronômetro digital Ewtto ET-K9325"><img src="assets/presentes/f63f977ed81bc2b65e48.webp" loading="lazy" alt="Cronômetro digital Ewtto ET-K9325" decoding="async"></button>
+<div class="info"><small>Utilidades</small><h3>Cronômetro digital Ewtto ET-K9325</h3><span class="detail">Para treinos e competições</span><strong class="px-edition">R$ 25,00</strong></div>
 </article>
 <article data-id="bomba_garrafao-45" data-cat="5">
 <button type="button" class="photo ad" data-large="assets/presentes/9f1983a84e0e27e59514.webp" aria-label="Ampliar anúncio de Bomba elétrica para garrafão de 20 L"><img src="assets/presentes/9f1983a84e0e27e59514.webp" loading="lazy" alt="Bomba elétrica para garrafão de 20 L" decoding="async"></button>
@@ -752,41 +658,133 @@ article[data-cat="5"]{border-top-color:#27c699}
 <button type="button" class="photo ad" data-large="assets/presentes/9f2f1ca2bbcecfa713bc.webp" aria-label="Ampliar anúncio de Despertador mecânico"><img src="assets/presentes/9f2f1ca2bbcecfa713bc.webp" loading="lazy" alt="Despertador mecânico" decoding="async"></button>
 <div class="info"><small>Utilidades</small><h3>Despertador mecânico</h3><span class="detail"></span><strong class="px-edition">R$ 50,00</strong></div>
 </article>
-<article data-id="astronauta" data-cat="3">
-<button type="button" class="photo ad" data-large="assets/presentes/01b2aa2bf4fbc7de768d.webp" aria-label="Ampliar anúncio de Astronauta"><img src="assets/presentes/01b2aa2bf4fbc7de768d.webp" loading="lazy" alt="Astronauta" decoding="async"></button>
-<div class="info"><small>Decoração</small><h3>Astronauta</h3><span class="detail"></span><strong class="px-edition">R$ 200,00</strong></div>
-</article>
 <article data-id="afiador" data-cat="5">
 <button type="button" class="photo ad" data-large="assets/presentes/c71385af36ddb1034607.webp" aria-label="Ampliar anúncio de Afiador"><img src="assets/presentes/c71385af36ddb1034607.webp" loading="lazy" alt="Afiador" decoding="async"></button>
 <div class="info"><small>Utilidades</small><h3>Afiador</h3><span class="detail"></span><strong class="px-edition">R$ 20,00</strong></div>
-</article>
-<article data-id="sports_car" data-cat="4">
-<button type="button" class="photo ad" data-large="assets/presentes/0a2195f92ecb3c8827a7.webp" aria-label="Ampliar anúncio de Sports Car"><img src="assets/presentes/0a2195f92ecb3c8827a7.webp" loading="lazy" alt="Sports Car" decoding="async"></button>
-<div class="info"><small>Brinquedos</small><h3>Sports Car</h3><span class="detail"></span><strong class="px-edition">R$ 65,00</strong></div>
-</article>
-<article data-id="scania" data-cat="4">
-<button type="button" class="photo ad" data-large="assets/presentes/ba58892cfd47d80dc30d.webp" aria-label="Ampliar anúncio de Scania"><img src="assets/presentes/ba58892cfd47d80dc30d.webp" loading="lazy" alt="Scania" decoding="async"></button>
-<div class="info"><small>Brinquedos</small><h3>Scania</h3><span class="detail"></span><strong class="px-edition">R$ 950,00</strong></div>
-</article>
-<article data-id="mini_motos" data-cat="4">
-<button type="button" class="photo ad" data-large="assets/presentes/6043e88432688ece4755.webp" aria-label="Ampliar anúncio de Mini motos"><img src="assets/presentes/6043e88432688ece4755.webp" loading="lazy" alt="Mini motos" decoding="async"></button>
-<div class="info"><small>Brinquedos</small><h3>Mini motos</h3><span class="detail"></span><strong class="px-edition">R$ 50,00</strong></div>
 </article>
 <article data-id="despertador_unicornio" data-cat="5">
 <button type="button" class="photo ad" data-large="assets/presentes/b84f63855133c46d1491.webp" aria-label="Ampliar anúncio de Despertador unicórnio"><img src="assets/presentes/b84f63855133c46d1491.webp" loading="lazy" alt="Despertador unicórnio" decoding="async"></button>
 <div class="info"><small>Utilidades</small><h3>Despertador unicórnio</h3><span class="detail"></span><strong class="px-edition">R$ 40,00</strong></div>
 </article>
-<article data-id="pistola_gel" data-cat="4">
-<button type="button" class="photo ad" data-large="assets/presentes/3fadd39adc706d30ab34.webp" aria-label="Ampliar anúncio de Pistola de gel"><img src="assets/presentes/3fadd39adc706d30ab34.webp" loading="lazy" alt="Pistola de gel" decoding="async"></button>
-<div class="info"><small>Brinquedos</small><h3>Pistola de gel</h3><span class="detail"></span><strong class="px-edition">R$ 80,00</strong></div>
-</article>
-<article data-id="pistola_engrenagens" data-cat="4">
-<button type="button" class="photo ad" data-large="assets/presentes/6035ef1786749a2fd1e2.webp" aria-label="Ampliar anúncio de Pistola com engrenagens"><img src="assets/presentes/6035ef1786749a2fd1e2.webp" loading="lazy" alt="Pistola com engrenagens" decoding="async"></button>
-<div class="info"><small>Brinquedos</small><h3>Pistola com engrenagens</h3><span class="detail"></span><strong class="px-edition">R$ 50,00</strong></div>
-</article>
 <article data-id="difusor_amadeirado" data-cat="5">
 <button type="button" class="photo ad" data-large="assets/presentes/a4af8663a4c6ce008f5c.webp" aria-label="Ampliar anúncio de Difusor amadeirado"><img src="assets/presentes/a4af8663a4c6ce008f5c.webp" loading="lazy" alt="Difusor amadeirado" decoding="async"></button>
 <div class="info"><small>Utilidades</small><h3>Difusor amadeirado</h3><span class="detail"></span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261223-i18" data-cat="6" data-date="2026-12-23">
+<button type="button" class="photo ad" data-large="assets/presentes/i18-2312.webp" aria-label="Ampliar anúncio de Celular Android i18 Pro Max"><img src="assets/presentes/i18-2312.webp" loading="lazy" alt="Celular Android i18 Pro Max" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Celular Android i18 Pro Max</h3><span class="detail">Cor vinho · 16 GB de RAM e 1 TB de armazenamento</span><strong class="px-edition">R$ 1.299,00</strong></div>
+</article>
+<article data-id="px-20261222-15-50" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/57dd5be88eb0692d94dd.webp" aria-label="Ampliar anúncio de Mini câmera A9"><img src="assets/presentes/57dd5be88eb0692d94dd.webp" loading="lazy" alt="Mini câmera A9" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Mini câmera A9</h3><span class="detail">Wi-Fi e detecção de movimento</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261222-41-850" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/1d26c6f6e6c0a9be6663.webp" aria-label="Ampliar anúncio de Celular Xiaomi Redmi 15C"><img src="assets/presentes/1d26c6f6e6c0a9be6663.webp" loading="lazy" alt="Celular Xiaomi Redmi 15C" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Celular Xiaomi Redmi 15C</h3><span class="detail">256 GB</span><strong class="px-edition">R$ 850,00</strong></div>
+</article>
+<article data-id="px-20261222-6-260" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/a7af444634fae1474d71.webp" aria-label="Ampliar anúncio de Câmera Smart Wi-Fi"><img src="assets/presentes/a7af444634fae1474d71.webp" loading="lazy" alt="Câmera Smart Wi-Fi" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Câmera Smart Wi-Fi</h3><span class="detail">Duas lentes e visão 360°</span><strong class="px-edition">R$ 260,00</strong></div>
+</article>
+<article data-id="px-20261222-10-300" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/c2bd669e4ad09e84d08b.webp" aria-label="Ampliar anúncio de Câmera veicular Hikvision K2"><img src="assets/presentes/c2bd669e4ad09e84d08b.webp" loading="lazy" alt="Câmera veicular Hikvision K2" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Câmera veicular Hikvision K2</h3><span class="detail">Dashcam Full HD</span><strong class="px-edition">R$ 300,00</strong></div>
+</article>
+<article data-id="px-20261222-16-30" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/0018be09363a2d81f636.webp" aria-label="Ampliar anúncio de Ring light para celular LUO"><img src="assets/presentes/0018be09363a2d81f636.webp" loading="lazy" alt="Ring light para celular LUO" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Ring light para celular LUO</h3><span class="detail">Três tons de luz</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-21-95" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/0e9345ccf096fce48a0d.webp" aria-label="Ampliar anúncio de Splitter HDMI Kapbom KA-5135"><img src="assets/presentes/0e9345ccf096fce48a0d.webp" loading="lazy" alt="Splitter HDMI Kapbom KA-5135" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Splitter HDMI Kapbom KA-5135</h3><span class="detail">1 entrada e 4 saídas</span><strong class="px-edition">R$ 95,00</strong></div>
+</article>
+<article data-id="px-20261222-22-170" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/842dd66049405cd5ffe7.webp" aria-label="Ampliar anúncio de Repetidor Wi-Fi TP-Link N300"><img src="assets/presentes/842dd66049405cd5ffe7.webp" loading="lazy" alt="Repetidor Wi-Fi TP-Link N300" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Repetidor Wi-Fi TP-Link N300</h3><span class="detail">TL-WA855RE</span><strong class="px-edition">R$ 170,00</strong></div>
+</article>
+<article data-id="px-20261222-23-170" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/7bbf570169c19bec78d1.webp" aria-label="Ampliar anúncio de Switch TP-Link TL-SG1005D"><img src="assets/presentes/7bbf570169c19bec78d1.webp" loading="lazy" alt="Switch TP-Link TL-SG1005D" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Switch TP-Link TL-SG1005D</h3><span class="detail">5 portas Gigabit</span><strong class="px-edition">R$ 170,00</strong></div>
+</article>
+<article data-id="px-20261222-43-200" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/1ffb1e474852c0d5fad7.webp" aria-label="Ampliar anúncio de Smartwatch Haylou Solar Neo"><img src="assets/presentes/1ffb1e474852c0d5fad7.webp" loading="lazy" alt="Smartwatch Haylou Solar Neo" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Smartwatch Haylou Solar Neo</h3><span class="detail">Relógio inteligente</span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261222-45-200" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/30e364a90a56f30f2f97.webp" aria-label="Ampliar anúncio de Webcam Logitech C270"><img src="assets/presentes/30e364a90a56f30f2f97.webp" loading="lazy" alt="Webcam Logitech C270" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Webcam Logitech C270</h3><span class="detail">HD 720p com microfone</span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261222-49-1300" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/a83528ef77515a7a2b13.webp" aria-label="Ampliar anúncio de Celular Infinix Hot 50 Pro+"><img src="assets/presentes/a83528ef77515a7a2b13.webp" loading="lazy" alt="Celular Infinix Hot 50 Pro+" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Celular Infinix Hot 50 Pro+</h3><span class="detail">256 GB • Edição JKT48</span><strong class="px-edition">R$ 1.300,00</strong></div>
+</article>
+<article data-id="px-20261222-55-40" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/b29fc459543e17d9facc.webp" aria-label="Ampliar anúncio de Suporte magnético para celular"><img src="assets/presentes/b29fc459543e17d9facc.webp" loading="lazy" alt="Suporte magnético para celular" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Suporte magnético para celular</h3><span class="detail">Para notebook e monitor</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261222-56-60" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/27151fea464c956eb01c.webp" aria-label="Ampliar anúncio de Câmera de ré Quanta QTCR30"><img src="assets/presentes/27151fea464c956eb01c.webp" loading="lazy" alt="Câmera de ré Quanta QTCR30" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Câmera de ré Quanta QTCR30</h3><span class="detail">Lente de 170°</span><strong class="px-edition">R$ 60,00</strong></div>
+</article>
+<article data-id="px-20261222-61-125" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/c9dfcf170052058ebf1e.webp" aria-label="Ampliar anúncio de Repetidor Wi-Fi Xiaomi"><img src="assets/presentes/c9dfcf170052058ebf1e.webp" loading="lazy" alt="Repetidor Wi-Fi Xiaomi" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Repetidor Wi-Fi Xiaomi</h3><span class="detail">Range Extender Pro</span><strong class="px-edition">R$ 125,00</strong></div>
+</article>
+<article data-id="px-20261222-62-200" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/8876dc9affb2eab1135a.webp" aria-label="Ampliar anúncio de Roteador Huawei AX2S"><img src="assets/presentes/8876dc9affb2eab1135a.webp" loading="lazy" alt="Roteador Huawei AX2S" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Roteador Huawei AX2S</h3><span class="detail">Wi-Fi 6</span><strong class="px-edition">R$ 200,00</strong></div>
+</article>
+<article data-id="px-20261222-63-120" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/53248b215ecdf32e4926.webp" aria-label="Ampliar anúncio de Switch Gigabit F&amp;L-828"><img src="assets/presentes/53248b215ecdf32e4926.webp" loading="lazy" alt="Switch Gigabit F&amp;L-828" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Switch Gigabit F&amp;L-828</h3><span class="detail">5 portas RJ45</span><strong class="px-edition">R$ 120,00</strong></div>
+</article>
+<article data-id="px-20261222-64-80" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/e092ca615f390b7ddb8d.webp" aria-label="Ampliar anúncio de Switch de rede 10/100"><img src="assets/presentes/e092ca615f390b7ddb8d.webp" loading="lazy" alt="Switch de rede 10/100" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Switch de rede 10/100</h3><span class="detail">5 portas RJ45</span><strong class="px-edition">R$ 80,00</strong></div>
+</article>
+<article data-id="px-20261222-76-80" data-cat="6" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/786602c23d8e3ffde27a.webp" aria-label="Ampliar anúncio de Kit Studio e Streamer Inova"><img src="assets/presentes/786602c23d8e3ffde27a.webp" loading="lazy" alt="Kit Studio e Streamer Inova" decoding="async"></button>
+<div class="info"><small>Tecnologia</small><h3>Kit Studio e Streamer Inova</h3><span class="detail">SP-416 com iluminação LED</span><strong class="px-edition">R$ 80,00</strong></div>
+</article>
+<article data-id="px-20261222-29-40" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/c954a37e6d3306b3fe5a.webp" aria-label="Ampliar anúncio de Caderneta Bobbie Goods"><img src="assets/presentes/c954a37e6d3306b3fe5a.webp" loading="lazy" alt="Caderneta Bobbie Goods" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Caderneta Bobbie Goods</h3><span class="detail">Para colorir</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261222-29-30" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/c954a37e6d3306b3fe5a.webp" aria-label="Ampliar anúncio de Caderneta Sonic"><img src="assets/presentes/c954a37e6d3306b3fe5a.webp" loading="lazy" alt="Caderneta Sonic" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Caderneta Sonic</h3><span class="detail">Para colorir</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-34-65" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/898ab1fdf5d72e8ca122.webp" aria-label="Ampliar anúncio de Canetas acrílicas • 36 cores"><img src="assets/presentes/898ab1fdf5d72e8ca122.webp" loading="lazy" alt="Canetas acrílicas • 36 cores" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Canetas acrílicas • 36 cores</h3><span class="detail">Estojo Acrylic Marker</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261222-34-50" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/898ab1fdf5d72e8ca122.webp" aria-label="Ampliar anúncio de Canetas acrílicas • 24 cores"><img src="assets/presentes/898ab1fdf5d72e8ca122.webp" loading="lazy" alt="Canetas acrílicas • 24 cores" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Canetas acrílicas • 24 cores</h3><span class="detail">Estojo Acrylic Marker</span><strong class="px-edition">R$ 50,00</strong></div>
+</article>
+<article data-id="px-20261222-39-30" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 24 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 24 peças" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Canetas Touch • 24 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 30,00</strong></div>
+</article>
+<article data-id="px-20261222-39-40" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 48 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 48 peças" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Canetas Touch • 48 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 40,00</strong></div>
+</article>
+<article data-id="px-20261222-39-55" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 60 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 60 peças" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Canetas Touch • 60 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 55,00</strong></div>
+</article>
+<article data-id="px-20261222-39-65" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/09a54266b8c95ef0c3f1.webp" aria-label="Ampliar anúncio de Canetas Touch • 80 peças"><img src="assets/presentes/09a54266b8c95ef0c3f1.webp" loading="lazy" alt="Canetas Touch • 80 peças" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Canetas Touch • 80 peças</h3><span class="detail">Estojo de ponta dupla</span><strong class="px-edition">R$ 65,00</strong></div>
+</article>
+<article data-id="px-20261222-81-80" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/dcff8cd45b8cc07faeb9.webp" aria-label="Ampliar anúncio de Kit de artesanato grande"><img src="assets/presentes/dcff8cd45b8cc07faeb9.webp" loading="lazy" alt="Kit de artesanato grande" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Kit de artesanato grande</h3><span class="detail">Miçangas com maleta</span><strong class="px-edition">R$ 80,00</strong></div>
+</article>
+<article data-id="px-20261222-82-40" data-cat="7" data-date="2026-12-22">
+<button type="button" class="photo ad" data-large="assets/presentes/ab4f7c8d409183f80f60.webp" aria-label="Ampliar anúncio de Kit de artesanato infantil"><img src="assets/presentes/ab4f7c8d409183f80f60.webp" loading="lazy" alt="Kit de artesanato infantil" decoding="async"></button>
+<div class="info"><small>Papelaria e artes</small><h3>Kit de artesanato infantil</h3><span class="detail">Pulseiras e colares</span><strong class="px-edition">R$ 40,00</strong></div>
 </article>
 </section>
 <footer>Pixels Real Acessórios · Foz do Iguaçu, PR · <a href="https://wa.me/5545991364519">WhatsApp</a> · <a href="https://instagram.com/pixelsrealacessorios">@pixelsrealacessorios</a></footer>
@@ -819,7 +817,7 @@ function filter(){
   const term=normalize($('#search').value);
   let total=0;
   for(const card of document.querySelectorAll('#vitrine article')){
-    card.hidden=(cat==='novos' ? !['2026-12-22','2026-12-23'].includes(card.dataset.date) : cat!=='0' && card.dataset.cat!==cat) || !normalize(card.querySelector('h3').textContent+' '+card.querySelector('small').textContent+' '+card.querySelector('.detail').textContent+' '+card.querySelector('.px-edition').textContent).includes(term);
+    card.hidden=(cat!=='0' && card.dataset.cat!==cat) || !normalize(card.querySelector('h3').textContent+' '+card.querySelector('small').textContent+' '+card.querySelector('.detail').textContent+' '+card.querySelector('.px-edition').textContent).includes(term);
     if(!card.hidden)total++;
   }
   $('#result').textContent=total ? total+(total===1?' presente':' presentes') : 'Nenhum presente encontrado. Tente outro nome ou categoria.';
