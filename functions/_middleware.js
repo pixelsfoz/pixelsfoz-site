@@ -11,7 +11,7 @@ export async function onRequest(context) {
   let inserted = false;
   return new HTMLRewriter()
     .on('head', { element(head) {
-      head.append('<link rel="stylesheet" href="/assets/pixels-hub.css?v=20261223"><script src="/assets/pixels-menu.js?v=20261223" defer></script>', {html:true});
+      head.append('<link rel="stylesheet" href="/assets/pixels-hub.css?v=20261225"><script src="/assets/pixels-menu.js?v=20261223" defer></script><script src="/assets/px-busca.js?v=20261225" defer></script>', {html:true});
     } })
     .on('header', { element(header) {
       if (inserted) return;
