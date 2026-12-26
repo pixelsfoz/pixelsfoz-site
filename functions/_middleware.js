@@ -26,7 +26,7 @@ export async function onRequest(context) {
       header.setAttribute('aria-hidden', 'true');
     } })
     .on('body', { element(body) {
-      body.append("<div id=\"px-summary\" hidden style=\"background:#0c1d3a;text-align:center;padding:14px 10px;border-top:1px solid #244879;color:#d2e6ff;font:600 13px/1.7 system-ui\"><span></span> <a style=\"display:inline-block;color:#ffbf65;margin-inline:10px;text-decoration:underline\" href=\"/estatisticas\">Estatísticas ↗</a></div><script defer src=\"/assets/px-counts.js?v=1\"></script>" + FOOTER, { html: true });
+      body.append("<div id=\"px-summary\" hidden style=\"background:#0c1d3a;text-align:center;padding:14px 10px;border-top:1px solid #244879;color:#d2e6ff;font:600 13px/1.7 system-ui\"><span></span> <a style=\"display:inline-block;color:#ffbf65;margin-inline:10px;text-decoration:underline\" href=\"/estatisticas\">Estatísticas ↗</a></div><script defer src=\"/assets/px-counts.js?v=2\"></script>" + FOOTER, { html: true });
     } })
     .transform(response);
 }
