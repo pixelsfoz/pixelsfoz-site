@@ -2,9 +2,9 @@
 (()=>{
  if(window.top!==window.self||navigator.webdriver||document.prerendering)return;
  const path=location.pathname.replace(/\/$/,'').replace(/\.html$/i,'')||'/index';
- if(!["/index","/acervo","/presentes","/catalogo-pixels","/catalogo-ps2","/catalogo-ps4","/catalogo-xbox360","/catalogo-nintendo-switch-pixels","/catalogo-nintendo-wii","/catalogo-nintendo-3ds","/catalogo-3d","/solucoes","/anuncios-pixels","/harry-potter","/warpzone","/central-rifas","/cavaleiros-do-zodiaco","/old-games","/nintendo-world","/playstation-oficial","/playstation-magazine","/heroi","/livros","/senhor-dos-aneis","/livros-sud","/toy-story","/diarios-de-uma-apotecaria"].includes(path))return;
+ if(!["/index","/acervo","/presentes","/catalogo-pixels","/catalogo-ps2","/catalogo-ps4","/catalogo-xbox360","/catalogo-nintendo-switch-pixels","/catalogo-nintendo-wii","/catalogo-nintendo-3ds","/catalogo-3d","/solucoes","/anuncios-pixels","/harry-potter","/warpzone","/central-rifas","/cavaleiros-do-zodiaco","/old-games","/nintendo-world","/playstation-oficial","/playstation-magazine","/heroi","/livros","/senhor-dos-aneis","/stephen-king","/livros-sud","/toy-story","/diarios-de-uma-apotecaria"].includes(path))return;
  const api='/api/px-counts',fmt=n=>n.toLocaleString('pt-BR');
- const collections=["cavaleiros-do-zodiaco","harry-potter","warpzone","old-games","nintendo-world","playstation-oficial","playstation-magazine","heroi","livros","senhor-dos-aneis","livros-sud","toy-story","diarios-de-uma-apotecaria"];
+ const collections=["cavaleiros-do-zodiaco","harry-potter","warpzone","old-games","nintendo-world","playstation-oficial","playstation-magazine","heroi","livros","senhor-dos-aneis","stephen-king","livros-sud","toy-story","diarios-de-uma-apotecaria"];
  const current=()=>{
  const a=new URLSearchParams(location.hash.slice(1)).get('album');
  return path==='/acervo'&&collections.includes(a)?'/'+a:path;
@@ -85,7 +85,7 @@
  else if(dest.origin===location.origin){
  const p=dest.pathname.replace(/\.html$/,'');
  action=dest.hash==='#contato'?'Contato':p==='/acervo'?'Acervo':p==='/'||p==='/index'?'Início':p==='/presentes'?'Presentes':p.startsWith('/catalogo')?'Catálogos':'Outros links internos';
- }else if(dest.hostname.endsWith('.chatgpt.site')&&path==='/acervo'&&["PlayStation Oficial Brasil","PlayStation Magazine","Herói / Herói Gold","Demon Slayer / Kimetsu no Yaiba","Diários de uma Apotecária","Livros variados","Solo Leveling","Toy Story em mangá","Black Clover","Naruto","Cavaleiros do Zodíaco","Harry Potter","WarpZone","Old Games","Nintendo World","O Senhor dos Anéis","Livros SUD"].includes(el.textContent.trim())){send('album',el.textContent.trim());return}
+ }else if(dest.hostname.endsWith('.chatgpt.site')&&path==='/acervo'&&["PlayStation Oficial Brasil","PlayStation Magazine","Herói / Herói Gold","Demon Slayer / Kimetsu no Yaiba","Diários de uma Apotecária","Livros variados","Solo Leveling","Toy Story em mangá","Black Clover","Naruto","Cavaleiros do Zodíaco","Harry Potter","WarpZone","Old Games","Nintendo World","O Senhor dos Anéis","Livros SUD","Stephen King"].includes(el.textContent.trim())){send('album',el.textContent.trim());return}
  }
  if(action)send('click',section(el)+' · '+action);
  },true);

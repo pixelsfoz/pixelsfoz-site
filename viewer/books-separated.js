@@ -53,6 +53,7 @@ export async function mountBooks(grid,query='',collection='general'){
   card.append(cover,el('strong','',name),el('small','',file.name.split('.').pop().toUpperCase()),read,remove);grid.append(card);
  }
  for(const item of driveBooks){
+  if(item.folder==='Stephen King')continue;
   if(/harry[ _-]*potter/i.test([item.group,item.folder,item.filename].join(' ')))continue;
   const original=books[item.index];
   const book=original||{title:item.title||item.filename.replace(/\.[^.]+$/,''),author:item.author||'',description:item.description||'Livro disponível na biblioteca do Drive.',group:item.group};
